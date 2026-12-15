@@ -1639,9 +1639,10 @@ async function fetchSettingsSheet(sId) {
       const cols = splitCSVLine(lines[i]);
       const key = String(cols[0] || '').trim().toUpperCase();
       const val = String(cols[1] || '').trim();
-      if (key === 'ADMIN_PIN' && /^\d{4}$/.test(val)) {
-        adminPin = val;
-        try { localStorage.setItem(STORAGE_KEYS.ADMIN_PIN, val); } catch(e) {}
+      if (key === 'ADMIN_PIN' && /^\d{1,4}$/.test(val)) {
+        const normalizedPin = val.padStart(4, '0');
+        adminPin = normalizedPin;
+        try { localStorage.setItem(STORAGE_KEYS.ADMIN_PIN, normalizedPin); } catch(e) {}
       }
     }
     return true;
@@ -3011,11 +3012,29 @@ function changeAdminPin() {
     try { localStorage.setItem(STORAGE_KEYS.ADMIN_PIN,newPin); } catch(e) {}
     document.getElementById('cfg-new-pin').value='';
     const cfg = loadConfig();
-    if (cfg.webAppUrl && cfg.webAppUrl.startsWith('http')) {
-      const ok = await sendToAppsScript(cfg.webAppUrl, { action: 'update_admin_pin', newPin: newPin }, true);
-      if (ok) {
-        showToast(`PIN Admin berhasil diubah ke ${newPin} & disimpan ke Spreadsheet`,'success');
-        return;
+    const targetUrl = (cfg.webAppUrl && cfg.webAppUrl.startsWith('http')) ? cfg.webAppUrl : DEFAULT_WEBAPP_URL;
+    if (targetUrl) {
+      try {
+        const res = await fetch(targetUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'update_admin_pin', newPin: newPin })
+        });
+        const json = await res.json().catch(() => null);
+        if (res.ok && json && json.status === 'success') {
+          showToast(`PIN Admin (${newPin}) tersimpan di Spreadsheet (sheet PENGATURAN)!`, 'success');
+          return;
+        }
+        if (json && json.status === 'ignored') {
+          showToast('PIN tersimpan lokal, tapi Apps Script belum di-update! Salin & Deploy ulang script di Pengaturan.', 'warning');
+          return;
+        }
+      } catch (err) {
+        const ok = await sendToAppsScript(targetUrl, { action: 'update_admin_pin', newPin: newPin }, true);
+        if (ok) {
+          showToast(`PIN Admin (${newPin}) dikirim ke Spreadsheet!`, 'success');
+          return;
+        }
       }
     }
     showToast(`PIN Admin berhasil diubah ke ${newPin} (lokal)`,'success');
