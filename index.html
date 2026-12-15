@@ -946,7 +946,26 @@
           <div class="p-4 border-t-2 border-[#111111] space-y-3 text-xs text-[var(--muted-foreground)]">
             <p>Paste kode berikut di <strong>Extensions → Apps Script</strong> Spreadsheet Anda (lalu Deploy ulang Web App):</p>
             <div class="relative">
-              <pre id="appsScriptSnippet" class="p-3 bg-[#111111] text-[#B9D256] font-mono text-[10px] rounded-xl overflow-x-auto whitespace-pre">function doPost(e) {
+              <pre id="appsScriptSnippet" class="p-3 bg-[#111111] text-[#B9D256] font-mono text-[10px] rounded-xl overflow-x-auto whitespace-pre">function doGet(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var cfgSheet = ss.getSheetByName('PENGATURAN');
+  var pin = '1234';
+  if (cfgSheet &amp;&amp; cfgSheet.getLastRow() &gt;= 2) {
+    var rows = cfgSheet.getRange(2, 1, cfgSheet.getLastRow() - 1, 2).getValues();
+    for (var i = 0; i &lt; rows.length; i++) {
+      if (String(rows[i][0]).trim().toUpperCase() === 'ADMIN_PIN') {
+        var raw = String(rows[i][1] !== undefined &amp;&amp; rows[i][1] !== null ? rows[i][1] : '').trim();
+        if (/^\d{1,4}$/.test(raw)) {
+          pin = raw.padStart(4, '0');
+        }
+        break;
+      }
+    }
+  }
+  return ContentService.createTextOutput(JSON.stringify({status: 'success', adminPin: pin})).setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
   var data = JSON.parse(e.postData.contents);
   var ss = SpreadsheetApp.getActiveSpreadsheet();
 
@@ -1592,7 +1611,7 @@ async function quickSyncSheets(isInitial=false) {
       fetchSingleColumnList(sId, 'LIST NAMA BARANG'),
       fetchSingleColumnList(sId, 'LIST SATUAN'),
       fetchSingleColumnList(sId, 'LIST DIVISI'),
-      fetchSettingsSheet(sId)
+      syncAdminPinFromCloud(sId)
     ]);
 
     if (activeSheet.startsWith('SR')) await fetchSheetCsv(activeSheet, false);
@@ -1624,9 +1643,44 @@ async function quickSyncSheets(isInitial=false) {
   }
 }
 
+let activePinSyncPromise = null;
+async function syncAdminPinFromCloud(explicitSId = null) {
+  const cfg = loadConfig();
+  const sId = explicitSId || parseSpreadsheetId(cfg.sheetUrl);
+  const targetUrl = (cfg.webAppUrl && cfg.webAppUrl.startsWith('http')) ? cfg.webAppUrl : DEFAULT_WEBAPP_URL;
+
+  const task = (async () => {
+    // 1. Prioritaskan doGet Apps Script (real-time tanpa cache gviz)
+    if (targetUrl) {
+      try {
+        const res = await fetch(`${targetUrl}?action=get_admin_pin&t=${Date.now()}`);
+        if (res.ok) {
+          const json = await res.json().catch(() => null);
+          if (json && json.adminPin && /^\d{1,4}$/.test(String(json.adminPin).trim())) {
+            const normalizedPin = String(json.adminPin).trim().padStart(4, '0');
+            adminPin = normalizedPin;
+            try { localStorage.setItem(STORAGE_KEYS.ADMIN_PIN, normalizedPin); } catch(e) {}
+            return true;
+          }
+        }
+      } catch(e) {}
+    }
+    // 2. Fallback ke gviz sheet PENGATURAN
+    if (sId) {
+      return await fetchSettingsSheet(sId);
+    }
+    return false;
+  })();
+
+  activePinSyncPromise = task;
+  try { return await task; } finally {
+    if (activePinSyncPromise === task) activePinSyncPromise = null;
+  }
+}
+
 async function fetchSettingsSheet(sId) {
   try {
-    const url = `https://docs.google.com/spreadsheets/d/${sId}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent('PENGATURAN')}`;
+    const url = `https://docs.google.com/spreadsheets/d/${sId}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent('PENGATURAN')}&t=${Date.now()}`;
     const res = await fetch(url);
     if (!res.ok) return false;
     const csv = await res.text();
@@ -2976,6 +3030,7 @@ function requestAdminAccess(onSuccess) {
   pinInputBuffer=''; updatePinDots();
   document.getElementById('pinStatusText').textContent='Masukkan 4 Digit PIN Admin';
   document.getElementById('pinStatusText').classList.remove('text-[var(--error)]');
+  syncAdminPinFromCloud();
   openModal('pin');
 }
 function pressPinKey(digit) {
@@ -2991,7 +3046,10 @@ function updatePinDots() {
     else { d.classList.remove('bg-[#F25019]','scale-110'); d.classList.add('bg-[var(--card)]'); }
   });
 }
-function verifyEnteredPin() {
+async function verifyEnteredPin() {
+  if (activePinSyncPromise) {
+    await Promise.race([activePinSyncPromise, new Promise(r => setTimeout(r, 1500))]);
+  }
   if (pinInputBuffer===adminPin) {
     isAdminMode=true; updateAdminLockUI(); closeModal('pin');
     const act=pendingAdminAction; pendingAdminAction=null; if(act) act();
