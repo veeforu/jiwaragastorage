@@ -478,7 +478,7 @@
         <svg class="absolute left-3.5 w-4 h-4 text-[#0E4194] dark:text-[#FFD426] pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
         </svg>
-        <input id="searchInput" type="text" placeholder="Cari nama, kode, atau divisi... (Ctrl+K)"
+        <input id="searchInput" type="text" placeholder="Cari nama, kode, divisi, atau device... (Ctrl+K)"
           class="w-full pl-10 pr-9 py-2 text-xs sm:text-sm font-semibold rounded-full liquid-pill text-[var(--foreground)] placeholder:text-[var(--placeholder)] ios-spring"
           oninput="filterData()" />
         <button id="clearBtn" onclick="clearSearch()" class="absolute right-2.5 w-6 h-6 rounded-full bg-[#F25019] text-white border border-[#111111] flex items-center justify-center text-xs font-bold cursor-pointer hidden">&times;</button>
@@ -591,7 +591,7 @@
       <div class="flex items-center justify-between px-5 sm:px-6 py-3.5 sm:py-4 border-b-[2.5px] border-[#111111] bg-[#FFD426] text-[#111111] flex-shrink-0">
         <div>
           <h2 class="font-display text-base sm:text-lg font-bold">Input Barang Masuk</h2>
-          <p class="text-[11px] sm:text-xs font-semibold text-[#111111]/80">Mencatat ke <strong>FORM BARANG MASUK</strong> &amp; auto-simpan item baru ke sheet <strong>LIST</strong></p>
+          <p class="text-[11px] sm:text-xs font-semibold text-[#111111]/80">Mencatat ke <strong>FORM BARANG MASUK</strong> • Timestamp (G) &amp; Device (H) otomatis</p>
         </div>
         <div class="flex items-center gap-1.5">
           <button type="button" onclick="toggleMaximizeModal('form-masuk', this)" class="w-8 h-8 rounded-full bg-white/80 border-2 border-[#111111] flex items-center justify-center cursor-pointer text-[#111111] ios-spring" title="Perbesar / Kecilkan">
@@ -727,7 +727,7 @@
       </div>
 
       <div class="p-4 sm:p-5 border-t-[2.5px] border-[#111111] bg-[var(--content)] flex flex-col sm:flex-row items-center justify-between gap-3 safe-bottom flex-shrink-0">
-        <p class="text-[11px] text-[var(--muted-foreground)] font-medium hidden sm:block">Item baru otomatis tersimpan ke sheet <strong>LIST</strong>.</p>
+        <p class="text-[11px] text-[var(--muted-foreground)] font-medium hidden sm:block">Timestamp (G) &amp; Device (H) dicatat otomatis. Offline? Auto-sync saat online.</p>
         <div class="flex items-center gap-2 w-full sm:w-auto">
           <button type="button" onclick="closeModal('form-masuk')" class="flex-1 sm:flex-initial px-4 py-2.5 text-xs font-extrabold rounded-full liquid-pill cursor-pointer ios-spring">Batal</button>
           <button id="saveFbmBtn" onclick="submitFormBarangMasuk()" class="flex-1 sm:flex-initial px-5 py-2.5 text-xs font-black rounded-full liquid-pill-accent cursor-pointer flex items-center justify-center gap-1.5 ios-spring">
@@ -747,7 +747,7 @@
       <div class="flex items-center justify-between px-5 sm:px-6 py-3.5 sm:py-4 border-b-[2.5px] border-[#111111] bg-[#F25019] text-white flex-shrink-0">
         <div>
           <h2 class="font-display text-base sm:text-lg font-bold jr-title-shadow">Input Pengeluaran Barang SR</h2>
-          <p class="text-[11px] sm:text-xs font-semibold text-white/90">Input Kolom B &amp; D (Kolom A, C, E Otomatis Rumus Semicolon <code class="bg-[#111111] text-[#FFD426] px-1 rounded">;</code>)</p>
+          <p class="text-[11px] sm:text-xs font-semibold text-white/90">Kolom B &amp; D • Rumus A/C/E (<code class="bg-[#111111] text-[#FFD426] px-1 rounded">;</code>) • Timestamp (G) &amp; Device (H)</p>
         </div>
         <div class="flex items-center gap-1.5">
           <button type="button" onclick="toggleMaximizeModal('input-sr', this)" class="w-8 h-8 rounded-full bg-white/90 border-2 border-[#111111] flex items-center justify-center cursor-pointer text-[#111111] ios-spring" title="Perbesar / Kecilkan">
@@ -856,7 +856,7 @@
       </div>
 
       <div class="p-4 sm:p-5 border-t-[2.5px] border-[#111111] bg-[var(--content)] flex flex-col sm:flex-row items-center justify-between gap-3 safe-bottom flex-shrink-0">
-        <p class="text-[11px] text-[var(--muted-foreground)] font-medium hidden sm:block">Hanya menulis di Kolom B &amp; D. Kolom A, C, E mengikuti formula <code class="text-[#F25019] font-black">;</code></p>
+        <p class="text-[11px] text-[var(--muted-foreground)] font-medium hidden sm:block">Timestamp (G) &amp; Device (H) dicatat otomatis. Offline? Auto-sync saat online.</p>
         <div class="flex items-center gap-2 w-full sm:w-auto">
           <button type="button" onclick="closeModal('input-sr')" class="flex-1 sm:flex-initial px-4 py-2.5 text-xs font-extrabold rounded-full liquid-pill cursor-pointer ios-spring">Batal</button>
           <button id="saveSrBtn" onclick="submitSrInput()" class="flex-1 sm:flex-initial px-5 py-2.5 text-xs font-black rounded-full liquid-pill-success cursor-pointer flex items-center justify-center gap-1.5 ios-spring">
@@ -940,7 +940,7 @@
 
         <details class="rounded-2xl border-2 border-[#111111] bg-[var(--content)] overflow-hidden">
           <summary class="px-4 py-3 text-xs font-extrabold cursor-pointer hover:bg-[var(--card)] flex items-center justify-between">
-            <span>Kode Apps Script Terbaru (Auto-Save LIST &amp; Semicolon ;)</span>
+            <span>Kode Apps Script Terbaru (Timestamp G, Device H &amp; Auto-Save LIST)</span>
             <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-[#FFD426] text-[#111111] border border-[#111111]">Lihat Script</span>
           </summary>
           <div class="p-4 border-t-2 border-[#111111] space-y-3 text-xs text-[var(--muted-foreground)]">
@@ -968,6 +968,8 @@
 function doPost(e) {
   var data = JSON.parse(e.postData.contents);
   var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var tz = ss.getSpreadsheetTimeZone() || 'Asia/Jakarta';
+  var fallbackTimestamp = Utilities.formatDate(new Date(), tz, 'dd/MM/yyyy HH:mm:ss');
 
   function appendIfNotExists(sheetName, headerText, newValue) {
     if (!newValue) return false;
@@ -991,6 +993,13 @@ function doPost(e) {
     return true;
   }
 
+  function writeMetaCols(sheet, row, ts, device) {
+    var tsCell = sheet.getRange(row, 7); // Kolom G: Timestamp
+    tsCell.setNumberFormat('@');
+    tsCell.setValue(ts || fallbackTimestamp);
+    sheet.getRange(row, 8).setValue(device || '-'); // Kolom H: Device
+  }
+
   if (data.action === 'input_fbm') {
     var sheet = ss.getSheetByName('FORM BARANG MASUK');
     if (!sheet) sheet = ss.insertSheet('FORM BARANG MASUK');
@@ -1000,6 +1009,7 @@ function doPost(e) {
     sheet.getRange(row, 4).setValue(data.satuan);
     sheet.getRange(row, 5).setValue(data.inQty);
     sheet.getRange(row, 6).setValue(data.divisi);
+    writeMetaCols(sheet, row, data.timestamp, data.device);
     
     var fbmFormula = '=IF(C' + row + '="";"";("("&amp;F' + row + '&amp;")"&amp;C' + row + '&amp;"("&amp;D' + row + '&amp;")"&amp;TEXT(COUNTA(B$2:B' + row + ');"0000")))';
     try {
@@ -1012,7 +1022,7 @@ function doPost(e) {
     appendIfNotExists('LIST SATUAN', 'LIST SATUAN', data.satuan);
     appendIfNotExists('LIST DIVISI', 'LIST DIVISI', data.divisi);
 
-    return ContentService.createTextOutput(JSON.stringify({status: 'success', row: row})).setMimeType(ContentService.MimeType.JSON);
+    return ContentService.createTextOutput(JSON.stringify({status: 'success', row: row, timestamp: data.timestamp || fallbackTimestamp})).setMimeType(ContentService.MimeType.JSON);
   }
 
   if (data.action === 'input_sr') {
@@ -1022,6 +1032,7 @@ function doPost(e) {
     var row = sheet.getLastRow() + 1;
     sheet.getRange(row, 2).setValue(data.kodeBarang);
     sheet.getRange(row, 4).setValue(data.out);
+    writeMetaCols(sheet, row, data.timestamp, data.device);
     
     var formA = '=IFNA(XLOOKUP(B' + row + ';INVENTORY!A:A;INVENTORY!B:B;"-";0);"")';
     var formC = '=IFNA(XLOOKUP(B' + row + ';INVENTORY!A:A;INVENTORY!I:I;0;0);"")';
@@ -1036,7 +1047,7 @@ function doPost(e) {
       sheet.getRange(row, 3).setFormula('=IFNA(XLOOKUP(B' + row + ',INVENTORY!A:A,INVENTORY!I:I,0,0),"")');
       sheet.getRange(row, 5).setFormula('=IF(D' + row + '&lt;&gt;"","' + sheetName + '","")');
     }
-    return ContentService.createTextOutput(JSON.stringify({status: 'success', row: row})).setMimeType(ContentService.MimeType.JSON);
+    return ContentService.createTextOutput(JSON.stringify({status: 'success', row: row, timestamp: data.timestamp || fallbackTimestamp})).setMimeType(ContentService.MimeType.JSON);
   }
 
   if (data.action === 'update_admin_pin' && data.newPin) {
@@ -1085,6 +1096,16 @@ function doPost(e) {
             <input id="cfg-new-pin" type="password" maxlength="4" placeholder="PIN Baru (4 Digit)" class="w-1/2 px-3 py-2 text-xs rounded-xl" />
             <button onclick="changeAdminPin()" class="flex-1 py-2 text-xs font-extrabold rounded-full liquid-pill-accent cursor-pointer">Simpan PIN</button>
           </div>
+        </div>
+
+        <div class="p-3.5 rounded-2xl border-2 border-[#111111] bg-[var(--content)] flex items-center justify-between gap-3">
+          <div>
+            <p class="text-xs font-extrabold text-[var(--foreground)]">Status Antrian Offline &amp; Auto-Sync</p>
+            <p id="pendingSyncInfoText" class="text-[11px] text-[var(--muted-foreground)]">Tidak ada antrian tertunda.</p>
+          </div>
+          <button type="button" onclick="flushPendingSyncNow()" class="px-3.5 py-2 text-xs font-black rounded-full bg-[#0E4194] text-white border-2 border-[#111111] shadow-[2px_2px_0px_#111111] ios-spring cursor-pointer flex-shrink-0">
+            Sync Antrian
+          </button>
         </div>
 
         <div class="p-3.5 rounded-2xl border-2 border-[#111111] bg-[var(--content)] flex items-center justify-between gap-3">
@@ -1140,17 +1161,18 @@ const DEFAULT_SPREADSHEET_URL = 'https://docs.google.com/spreadsheets/d/1gId8wgY
 const DEFAULT_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycby5qMP5jBPMxRT30WManZHxjeXlm9xN4LZ5gXUpS65PoR8Eg_9tw9h9lHOxbGXzZuu-MQ/exec';
 
 const STORAGE_KEYS = {
-  INVENTORY:   'sr_inventory_v6',
-  FORM_MASUK:  'sr_form_masuk_v6',
-  SUMMARY_SR:  'sr_summary_sr_v6',
-  SR_SHEETS:   'sr_sheets_records_v6',
-  LIST_NAMA:   'sr_list_nama_v6',
-  LIST_SATUAN: 'sr_list_satuan_v6',
-  LIST_DIVISI: 'sr_list_divisi_v6',
-  CONFIG:      'sr_config_v6',
-  THEME:       'sr_inventory_theme',
-  ADMIN_PIN:   'sr_admin_pin_v6',
-  VIEW_MODE:   'sr_view_mode_pref'
+  INVENTORY:    'sr_inventory_v6',
+  FORM_MASUK:   'sr_form_masuk_v6',
+  SUMMARY_SR:   'sr_summary_sr_v6',
+  SR_SHEETS:    'sr_sheets_records_v6',
+  LIST_NAMA:    'sr_list_nama_v6',
+  LIST_SATUAN:  'sr_list_satuan_v6',
+  LIST_DIVISI:  'sr_list_divisi_v6',
+  CONFIG:       'sr_config_v6',
+  THEME:        'sr_inventory_theme',
+  ADMIN_PIN:    'sr_admin_pin_v6',
+  VIEW_MODE:    'sr_view_mode_pref',
+  PENDING_SYNC: 'sr_pending_sync_v6'
 };
 
 const FALLBACK_NAMA_BARANG = [
@@ -1173,7 +1195,7 @@ let currentDisplayItems = [];
 let selectedIndices  = new Set();
 let inSelectMode     = false;
 
-// Antrian Batch Input & Background Sync Queue
+// Antrian Batch Input & Background Sync Queue (Persisted Offline Queue)
 let fbmBatchQueue    = [];
 let srBatchQueue     = [];
 let bgSyncQueue      = [];
@@ -1252,6 +1274,46 @@ function uniqueSortedList(arr) {
   return Array.from(seen.values()).sort((a, b) => a.localeCompare(b, 'id', { sensitivity: 'base' }));
 }
 
+// ═══ TIMESTAMP & DEVICE HELPERS ═══
+function getCurrentTimestampStr() {
+  const now = new Date();
+  const d = String(now.getDate()).padStart(2, '0');
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const y = now.getFullYear();
+  const hh = String(now.getHours()).padStart(2, '0');
+  const mm = String(now.getMinutes()).padStart(2, '0');
+  const ss = String(now.getSeconds()).padStart(2, '0');
+  return `${d}/${m}/${y} ${hh}:${mm}:${ss}`;
+}
+
+function getDeviceInfo() {
+  const ua = (navigator.userAgent || '');
+  let os = 'Perangkat Lain';
+  if (/iPhone/i.test(ua)) os = 'iPhone';
+  else if (/iPad/i.test(ua)) os = 'iPad';
+  else if (/Android/i.test(ua)) {
+    const m = ua.match(/Android\s+[\d.]+;\s*([^;)]+)/i);
+    if (m && m[1] && !/^wv$/i.test(m[1].trim()) && m[1].trim().length <= 24) {
+      os = `Android (${m[1].trim().replace(/\s*Build\/.*$/i, '')})`;
+    } else {
+      os = 'Android';
+    }
+  } else if (/Macintosh|Mac OS X/i.test(ua)) os = 'Mac';
+  else if (/Windows NT/i.test(ua)) os = 'Windows';
+  else if (/CrOS/i.test(ua)) os = 'Chromebook';
+  else if (/Linux/i.test(ua)) os = 'Linux';
+
+  let browser = '';
+  if (/Edg\//i.test(ua)) browser = 'Edge';
+  else if (/OPR\/|Opera/i.test(ua)) browser = 'Opera';
+  else if (/SamsungBrowser/i.test(ua)) browser = 'Samsung';
+  else if (/Firefox\//i.test(ua)) browser = 'Firefox';
+  else if (/Chrome\//i.test(ua)) browser = 'Chrome';
+  else if (/Safari\//i.test(ua)) browser = 'Safari';
+
+  return browser ? `${os} • ${browser}` : os;
+}
+
 // ═══ DATE HELPERS ═══
 function formatDateIndo(dateObj) {
   const d = String(dateObj.getDate()).padStart(2,'0');
@@ -1327,6 +1389,34 @@ function updateSettingsSpreadsheetIdDisplay() {
   if (label) label.textContent = sId || '(ID tidak ditemukan dalam URL)';
 }
 
+function savePendingSyncQueue() {
+  try {
+    localStorage.setItem(STORAGE_KEYS.PENDING_SYNC, JSON.stringify(bgSyncQueue));
+  } catch(e) {}
+  updatePendingSyncInfoUI();
+}
+function loadPendingSyncQueue() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEYS.PENDING_SYNC);
+    if (raw) {
+      const arr = JSON.parse(raw);
+      if (Array.isArray(arr)) bgSyncQueue = arr;
+    }
+  } catch(e) {}
+  updatePendingSyncInfoUI();
+}
+function updatePendingSyncInfoUI() {
+  const infoEl = document.getElementById('pendingSyncInfoText');
+  if (!infoEl) return;
+  if (bgSyncQueue.length > 0) {
+    infoEl.textContent = `${bgSyncQueue.length} input menunggu dikirim ke Google Sheets${navigator.onLine ? '.' : ' (sedang offline).'}`;
+  } else {
+    infoEl.textContent = navigator.onLine
+      ? 'Semua input sudah tersinkron. Auto-sync aktif.'
+      : 'Sedang offline — input baru akan disimpan & dikirim otomatis saat online.';
+  }
+}
+
 function loadLocalData() {
   try {
     const rPin = localStorage.getItem(STORAGE_KEYS.ADMIN_PIN);
@@ -1348,6 +1438,7 @@ function loadLocalData() {
     const rDiv = localStorage.getItem(STORAGE_KEYS.LIST_DIVISI);
     if (rDiv) listDivisi = JSON.parse(rDiv);
   } catch(e) {}
+  loadPendingSyncQueue();
 }
 function saveLocalData() {
   try {
@@ -1379,7 +1470,10 @@ function executeConfirmModal() {
 }
 
 function clearAppCache() {
-  showConfirmModal('Hapus Cache Lokal', 'Hapus semua cache data lokal? Data akan ditarik ulang dari Google Sheets.', async () => {
+  const extraWarn = bgSyncQueue.length > 0
+    ? ` (${bgSyncQueue.length} antrian offline TIDAK akan dihapus agar tetap aman.)`
+    : '';
+  showConfirmModal('Hapus Cache Lokal', `Hapus semua cache data lokal? Data akan ditarik ulang dari Google Sheets.${extraWarn}`, async () => {
     try {
       [
         STORAGE_KEYS.INVENTORY, STORAGE_KEYS.FORM_MASUK, STORAGE_KEYS.SUMMARY_SR,
@@ -1441,13 +1535,57 @@ function init() {
   switchSheet('INVENTORY');
   renderDateSuggestions();
 
-  if (cfg.sheetUrl && parseSpreadsheetId(cfg.sheetUrl)) {
-    quickSyncSheets(true);
+  // Pantau status koneksi untuk auto-sync saat online kembali
+  window.addEventListener('online', handleNetworkOnline);
+  window.addEventListener('offline', handleNetworkOffline);
+
+  if (!navigator.onLine) {
+    handleNetworkOffline(true);
   } else {
-    document.getElementById('syncStatusText').textContent = 'Belum ada URL spreadsheet — atur di Pengaturan';
-    buildDynamicColumnFilterBar();
-    filterData();
+    if (bgSyncQueue.length > 0) {
+      updateBgSyncPillUI('syncing', `Auto-sync ${bgSyncQueue.length} antrian...`);
+      processBgSyncQueue(true);
+    }
+    if (cfg.sheetUrl && parseSpreadsheetId(cfg.sheetUrl)) {
+      quickSyncSheets(true);
+    } else {
+      document.getElementById('syncStatusText').textContent = 'Belum ada URL spreadsheet — atur di Pengaturan';
+      buildDynamicColumnFilterBar();
+      filterData();
+    }
   }
+}
+
+function handleNetworkOffline(silent = false) {
+  updatePendingSyncInfoUI();
+  const count = bgSyncQueue.length;
+  updateBgSyncPillUI('offline', count > 0 ? `Offline • ${count} antrian` : 'Offline');
+  if (!silent) {
+    showToast('Koneksi terputus. Input tetap tersimpan lokal & otomatis sinkron saat online.', 'warning');
+  }
+}
+
+async function handleNetworkOnline() {
+  updatePendingSyncInfoUI();
+  if (bgSyncQueue.length > 0) {
+    showToast(`Koneksi kembali! Auto-sync ${bgSyncQueue.length} data tertunda...`, 'info');
+    await processBgSyncQueue(true);
+  } else {
+    showToast('Koneksi tersambung kembali! Menyinkronkan data...', 'success');
+    await quickSyncSheets(true);
+  }
+}
+
+function flushPendingSyncNow() {
+  if (!bgSyncQueue.length) {
+    showToast('Tidak ada antrian offline yang perlu dikirim.', 'info');
+    return;
+  }
+  if (!navigator.onLine) {
+    showToast('Masih offline. Data akan otomatis terkirim saat koneksi kembali.', 'warning');
+    return;
+  }
+  processBgSyncQueue(false);
 }
 
 function populateSrSelectOptions() {
@@ -1540,7 +1678,7 @@ function switchSheet(sheetName) {
   else if (sheetName === 'FORM BARANG MASUK') { typeLabel.textContent='FORM BARANG MASUK'; qtyLabel.textContent='Total Masuk (IN)'; }
   else { typeLabel.textContent=`PENGELUARAN ${sheetName}`; qtyLabel.textContent='Total OUT'; }
 
-  if (sheetName.startsWith('SR') && (!srSheetsData[sheetName] || !srSheetsData[sheetName].length)) {
+  if (sheetName.startsWith('SR') && (!srSheetsData[sheetName] || !srSheetsData[sheetName].length) && navigator.onLine) {
     fetchSheetCsv(sheetName);
   }
   buildDynamicColumnFilterBar();
@@ -1598,6 +1736,16 @@ async function quickSyncSheets(isInitial=false) {
     return;
   }
 
+  if (!navigator.onLine) {
+    handleNetworkOffline(isInitial);
+    return;
+  }
+
+  // Kirim dulu antrian offline yang tertunda sebelum tarik data terbaru
+  if (bgSyncQueue.length > 0 && !bgSyncRunning) {
+    await processBgSyncQueue(false);
+  }
+
   const syncIcon = document.getElementById('syncIcon');
   const statusEl = document.getElementById('syncStatusText');
   if (syncIcon) syncIcon.classList.add('animate-spin-fast');
@@ -1636,7 +1784,7 @@ async function quickSyncSheets(isInitial=false) {
     if (statusEl) statusEl.textContent = `Tersinkron • ${now} (${listNamaBarang.length} item master)`;
     if (!isInitial) showToast('Data & Master List berhasil diperbarui dari Google Sheets', 'success');
   } catch(err) {
-    if (statusEl) statusEl.textContent = 'Gagal Sinkron / Privat';
+    if (statusEl) statusEl.textContent = bgSyncQueue.length > 0 ? `Offline / Menunggu (${bgSyncQueue.length} antrian)` : 'Gagal Sinkron / Privat';
     if (!isInitial) showToast(err.message || 'Gagal sinkron spreadsheet', 'error');
   } finally {
     if (syncIcon) syncIcon.classList.remove('animate-spin-fast');
@@ -1650,7 +1798,6 @@ async function syncAdminPinFromCloud(explicitSId = null) {
   const targetUrl = (cfg.webAppUrl && cfg.webAppUrl.startsWith('http')) ? cfg.webAppUrl : DEFAULT_WEBAPP_URL;
 
   const task = (async () => {
-    // 1. Prioritaskan doGet Apps Script (real-time tanpa cache gviz)
     if (targetUrl) {
       try {
         const res = await fetch(`${targetUrl}?action=get_admin_pin&t=${Date.now()}`);
@@ -1665,7 +1812,6 @@ async function syncAdminPinFromCloud(explicitSId = null) {
         }
       } catch(e) {}
     }
-    // 2. Fallback ke gviz sheet PENGATURAN
     if (sId) {
       return await fetchSettingsSheet(sId);
     }
@@ -1744,8 +1890,14 @@ async function fetchFormMasukSheet(sId) {
       if (cols.length < 3) continue;
       const kode = cols[0]; if (!kode) continue;
       items.push({
-        kodeBarang: kode, tglMasuk: cols[1]||'', namaBarang: cols[2]||'',
-        satuan: cols[3]||'PCS', inQty: parseIndoNumber(cols[4]), divisi: cols[5]||'KITCHEN'
+        kodeBarang: kode,
+        tglMasuk: cols[1]||'',
+        namaBarang: cols[2]||'',
+        satuan: cols[3]||'PCS',
+        inQty: parseIndoNumber(cols[4]),
+        divisi: cols[5]||'KITCHEN',
+        timestamp: cols[6]||'',
+        device: cols[7]||''
       });
     }
     formMasukData = items;
@@ -1809,7 +1961,9 @@ async function fetchSheetCsv(sheetName, triggerRender=true) {
         satuan:     inv ? inv.satuan     : parsed.satuan,
         sisaStock: parseIndoNumber(cols[2]),
         out:       parseIndoNumber(cols[3]),
-        tglSr:     cols[4] || sheetName
+        tglSr:     cols[4] || sheetName,
+        timestamp: cols[6] || '',
+        device:    cols[7] || ''
       });
     }
     srSheetsData[sheetName] = records;
@@ -1997,7 +2151,9 @@ function filterData() {
       (item.divisi&&item.divisi.toLowerCase().includes(q))||
       (item.satuan&&item.satuan.toLowerCase().includes(q))||
       (item.tglMasuk&&item.tglMasuk.toLowerCase().includes(q))||
-      (item.tglSr&&item.tglSr.toLowerCase().includes(q));
+      (item.tglSr&&item.tglSr.toLowerCase().includes(q))||
+      (item.timestamp&&item.timestamp.toLowerCase().includes(q))||
+      (item.device&&item.device.toLowerCase().includes(q));
     const matchDiv  = !columnFilters.divisi     || item.divisi     === columnFilters.divisi;
     const matchSat  = !columnFilters.satuan     || item.satuan     === columnFilters.satuan;
     const matchNama = !columnFilters.namaBarang || item.namaBarang === columnFilters.namaBarang;
@@ -2077,7 +2233,7 @@ function renderTableView(container, q) {
       </tr>`;
     }).join('');
   } else if (activeSheet==='FORM BARANG MASUK') {
-    theadHtml=`<tr><th class="w-10 text-center">No</th><th>Kode Barang (Kolom A - Rumus ;)</th><th>Tgl Masuk (B)</th><th>Nama Barang (C)</th><th class="text-center">Satuan (D)</th><th class="text-right">IN (E)</th><th>Divisi (F)</th><th class="text-center w-24">Aksi</th></tr>`;
+    theadHtml=`<tr><th class="w-10 text-center">No</th><th>Kode Barang (A)</th><th>Tgl Masuk (B)</th><th>Nama Barang (C)</th><th class="text-center">Satuan (D)</th><th class="text-right">IN (E)</th><th>Divisi (F)</th><th class="text-center">Timestamp (G)</th><th class="text-center">Device (H)</th><th class="text-center w-24">Aksi</th></tr>`;
     tbodyHtml = currentDisplayItems.map((item,idx) => {
       const col=divisiColors[item.divisi]||{bg:'#EDE6D4',text:'#111111'};
       return `<tr class="border-b border-[#111111]/15 dark:border-white/10 transition-colors">
@@ -2088,6 +2244,8 @@ function renderTableView(container, q) {
         <td class="text-center text-xs font-bold">${escapeHtml(item.satuan||'PCS')}</td>
         <td class="text-right font-mono font-black text-sm text-[var(--success)]">${formatIndoQty(item.inQty)}</td>
         <td><span class="inline-flex items-center justify-center text-center leading-tight px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase liquid-badge" style="background:${col.bg};color:${col.text}">${escapeHtml(item.divisi||'UMUM')}</span></td>
+        <td class="text-center font-mono text-[11px] text-[var(--muted-foreground)] whitespace-nowrap">${item.timestamp ? highlightText(item.timestamp,q) : '-'}</td>
+        <td class="text-center text-[11px] font-semibold text-[var(--foreground)] whitespace-nowrap">${item.device ? highlightText(item.device,q) : '-'}</td>
         <td class="text-center"><button onclick="prefillInputSr('${escapeHtml(item.kodeBarang)}')" class="px-3 py-1 text-xs font-extrabold rounded-full liquid-pill ios-spring cursor-pointer">+ Catat SR</button></td>
       </tr>`;
     }).join('');
@@ -2107,7 +2265,7 @@ function renderTableView(container, q) {
       </tr>`;
     }).join('');
   } else {
-    theadHtml=`<tr><th class="w-10 text-center">No</th><th>Divisi</th><th>Kode Barang (B)</th><th>Nama Barang</th><th class="text-center">Satuan</th><th class="text-center">Batch Masuk (A)</th><th class="text-right">Sisa Stok (C)</th><th class="text-right">Pengeluaran - OUT (D)</th><th class="text-center">TGL SR (E)</th><th class="text-center w-28">Aksi</th></tr>`;
+    theadHtml=`<tr><th class="w-10 text-center">No</th><th>Divisi</th><th>Kode Barang (B)</th><th>Nama Barang</th><th class="text-center">Satuan</th><th class="text-center">Batch Masuk (A)</th><th class="text-right">Sisa Stok (C)</th><th class="text-right">OUT (D)</th><th class="text-center">TGL SR (E)</th><th class="text-center">Timestamp (G)</th><th class="text-center">Device (H)</th><th class="text-center w-24">Aksi</th></tr>`;
     tbodyHtml = currentDisplayItems.map((item,idx) => {
       const col=divisiColors[item.divisi]||{bg:'#EDE6D4',text:'#111111'};
       return `<tr class="border-b border-[#111111]/15 dark:border-white/10 transition-colors">
@@ -2120,6 +2278,8 @@ function renderTableView(container, q) {
         <td class="text-right font-mono font-bold text-xs text-[var(--muted-foreground)]">${formatIndoQty(item.sisaStock)}</td>
         <td class="text-right font-mono font-black text-sm text-[#F25019] dark:text-[#FFD426]">${formatIndoQty(item.out)}</td>
         <td class="text-center text-xs font-extrabold text-[var(--link)]">${escapeHtml(item.tglSr||activeSheet)}</td>
+        <td class="text-center font-mono text-[11px] text-[var(--muted-foreground)] whitespace-nowrap">${item.timestamp ? highlightText(item.timestamp,q) : '-'}</td>
+        <td class="text-center text-[11px] font-semibold text-[var(--foreground)] whitespace-nowrap">${item.device ? highlightText(item.device,q) : '-'}</td>
         <td class="text-center"><button onclick="showDetail(${idx})" class="px-3 py-1 text-xs font-extrabold rounded-full liquid-pill ios-spring cursor-pointer">Detail</button></td>
       </tr>`;
     }).join('');
@@ -2128,7 +2288,7 @@ function renderTableView(container, q) {
   container.innerHTML = `
     ${prefixHtml}
     <div class="rounded-2xl ios-glass overflow-clip">
-      <div class="overflow-auto max-h-[68dvh] md:max-h-none md:overflow-visible">
+      <div class="overflow-auto max-h-[68dvh] md:max-h-none md:overflow-x-auto">
         <table class="w-full text-left border-collapse table-dense">
           <thead class="bg-[#0E4194] text-white border-b-[2.5px] border-[#111111] sticky top-0 z-20">${theadHtml}</thead>
           <tbody class="divide-y divide-[#111111]/15">${tbodyHtml}</tbody>
@@ -2181,6 +2341,9 @@ function renderCardGridView(container, q) {
         </div>
       </div>`;
     } else if (activeSheet==='FORM BARANG MASUK') {
+      const metaLine = (item.timestamp || item.device)
+        ? `<p class="text-[10px] font-mono text-[var(--muted-foreground)] mt-1 truncate">${item.timestamp ? escapeHtml(item.timestamp) : '-'}${item.device ? ' • ' + escapeHtml(item.device) : ''}</p>`
+        : '';
       return `<div class="fade-in rounded-2xl ios-glass ios-card-fluid overflow-hidden flex flex-col justify-between">
         <div class="px-3.5 py-2 border-b-2 border-[#111111] flex items-center justify-between gap-2" style="background:${col.bg};color:${col.text}">
           <span class="text-[10px] font-black uppercase tracking-wider">${escapeHtml(item.divisi||'UMUM')}</span>
@@ -2190,6 +2353,7 @@ function renderCardGridView(container, q) {
           <div>
             <h3 class="text-xs sm:text-sm font-extrabold leading-snug line-clamp-2">${highlightText(item.namaBarang,q)}</h3>
             <p class="text-[11px] font-mono font-bold text-[var(--link)] mt-1 break-all">${highlightText(item.kodeBarang,q)}</p>
+            ${metaLine}
           </div>
           <div class="pt-2.5 mt-2.5 border-t border-[#111111]/15 flex items-center justify-between text-xs text-[var(--muted-foreground)]">
             <span class="text-[11px] font-semibold">Tgl: <strong class="text-[var(--foreground)]">${escapeHtml(item.tglMasuk||'-')}</strong></span>
@@ -2198,6 +2362,9 @@ function renderCardGridView(container, q) {
         </div>
       </div>`;
     } else {
+      const metaLine = (item.timestamp || item.device)
+        ? `<p class="text-[10px] font-mono text-[var(--muted-foreground)] mt-1 truncate">${item.timestamp ? escapeHtml(item.timestamp) : '-'}${item.device ? ' • ' + escapeHtml(item.device) : ''}</p>`
+        : '';
       return `<div class="fade-in rounded-2xl ios-glass ios-card-fluid overflow-hidden cursor-pointer flex flex-col justify-between" onclick="${inSelectMode?`toggleSelect(${idx})`:`showDetail(${idx})`}">
         <div class="px-3.5 py-2 border-b-2 border-[#111111] flex items-center justify-between gap-2" style="background:${col.bg};color:${col.text}">
           <span class="text-[10px] font-black uppercase tracking-wider">${escapeHtml(item.divisi||'UMUM')}</span>
@@ -2207,6 +2374,7 @@ function renderCardGridView(container, q) {
           <div>
             <h3 class="text-xs sm:text-sm font-extrabold leading-snug line-clamp-2">${highlightText(item.namaBarang,q)}</h3>
             <p class="text-[11px] font-mono text-[var(--muted-foreground)] mt-1 truncate">${highlightText(item.kodeBarang,q)}</p>
+            ${metaLine}
           </div>
           <div class="pt-2.5 mt-2.5 border-t border-[#111111]/15 flex items-center justify-between text-xs text-[var(--muted-foreground)]">
             <span class="text-[11px] font-semibold">Batch: <strong class="text-[var(--foreground)]">${escapeHtml(item.tglMasuk||'-')}</strong></span>
@@ -2358,7 +2526,9 @@ function readCurrentFbmFormValues() {
     namaBarang: document.getElementById('fbm-nama').value.trim(),
     satuan:     document.getElementById('fbm-satuan').value.trim().toUpperCase(),
     inQty:      parseFloat(document.getElementById('fbm-qty').value) || 0,
-    divisi:     document.getElementById('fbm-divisi').value.trim().toUpperCase()
+    divisi:     document.getElementById('fbm-divisi').value.trim().toUpperCase(),
+    timestamp:  getCurrentTimestampStr(),
+    device:     getDeviceInfo()
   };
 }
 
@@ -2495,13 +2665,17 @@ function submitFormBarangMasuk() {
 
     const nextNum    = (formMasukData.length + 1).toString().padStart(4, '0');
     const kodeBarang = `(${item.divisi})${item.namaBarang}(${item.satuan})${nextNum}`;
+    const timestamp  = item.timestamp || getCurrentTimestampStr();
+    const device     = item.device || getDeviceInfo();
     const newEntry   = {
       kodeBarang,
       tglMasuk: item.tglMasuk,
       namaBarang: item.namaBarang,
       satuan: item.satuan,
       inQty: item.inQty,
-      divisi: item.divisi
+      divisi: item.divisi,
+      timestamp,
+      device
     };
     formMasukData.unshift(newEntry);
 
@@ -2555,7 +2729,9 @@ function submitFormBarangMasuk() {
         satuan: rec.satuan,
         inQty: rec.inQty,
         divisi: rec.divisi,
-        kodeBarang: rec.kodeBarang
+        kodeBarang: rec.kodeBarang,
+        timestamp: rec.timestamp,
+        device: rec.device
       }
     }));
     enqueueBackgroundSync(payloads, startRect, `${createdRecords.length} barang masuk`);
@@ -2695,7 +2871,9 @@ function readCurrentSrFormValues() {
     satuan:     document.getElementById('in-satuan').value.trim(),
     tglMasuk:   document.getElementById('in-tgl-masuk').value.trim(),
     sisaStock:  parseFloat(document.getElementById('in-sisa-stock').value) || 0,
-    out:        parseFloat(document.getElementById('in-qty-out').value) || 0
+    out:        parseFloat(document.getElementById('in-qty-out').value) || 0,
+    timestamp:  getCurrentTimestampStr(),
+    device:     getDeviceInfo()
   };
 }
 
@@ -2816,6 +2994,8 @@ function submitSrInput() {
   itemsToSave.forEach((item, idx) => {
     const inv = inventoryData.find(m => m.kodeBarang === item.kodeBarang);
     const liveSisa = inv ? inv.stock : item.sisaStock;
+    const timestamp = item.timestamp || getCurrentTimestampStr();
+    const device = item.device || getDeviceInfo();
     const newRecord = {
       id: `${item.targetSr}_${Date.now()}_${idx}`,
       tglMasuk: item.tglMasuk,
@@ -2825,7 +3005,9 @@ function submitSrInput() {
       satuan: item.satuan,
       sisaStock: liveSisa,
       out: item.out,
-      tglSr: item.targetSr
+      tglSr: item.targetSr,
+      timestamp,
+      device
     };
     if (!srSheetsData[item.targetSr]) srSheetsData[item.targetSr] = [];
     srSheetsData[item.targetSr].unshift(newRecord);
@@ -2868,7 +3050,9 @@ function submitSrInput() {
         action: 'input_sr',
         sheetName: rec.tglSr,
         kodeBarang: rec.kodeBarang,
-        out: rec.out
+        out: rec.out,
+        timestamp: rec.timestamp,
+        device: rec.device
       }
     }));
     enqueueBackgroundSync(payloads, startRect, `${createdRecords.length} pengeluaran SR`);
@@ -2877,7 +3061,7 @@ function submitSrInput() {
   }
 }
 
-// ═══ MINIMIZE ANIMATION & BACKGROUND SYNC QUEUE ═══
+// ═══ MINIMIZE ANIMATION & PERSISTED OFFLINE AUTO-SYNC QUEUE ═══
 function animateMinimizeToTopStatus(startRect, labelText) {
   const targetEl = document.getElementById('bgSyncPill') || document.getElementById('syncStatusText');
   if (!targetEl) return;
@@ -2927,13 +3111,21 @@ function updateBgSyncPillUI(state, text) {
   if (wasHidden) pill.classList.add('pill-enter');
 
   if (state === 'syncing') {
-    pill.classList.remove('hidden', 'bg-[#15803D]', 'bg-[#FFD426]', 'text-[#111111]');
+    pill.classList.remove('hidden', 'bg-[#15803D]', 'bg-[#FFD426]', 'bg-[#0E4194]', 'text-[#111111]');
     pill.classList.add('inline-flex', 'bg-[#F25019]', 'text-white');
     if (spinner) spinner.classList.remove('hidden');
     pillText.textContent = text;
     if (statusEl) statusEl.textContent = `Menyimpan di latar belakang (${bgSyncDone}/${bgSyncTotal}) • Silakan lanjut input`;
+  } else if (state === 'offline') {
+    pill.classList.remove('hidden', 'bg-[#F25019]', 'bg-[#15803D]', 'bg-[#0E4194]', 'text-white');
+    pill.classList.add('inline-flex', 'bg-[#FFD426]', 'text-[#111111]');
+    if (spinner) spinner.classList.add('hidden');
+    pillText.textContent = text;
+    if (statusEl) statusEl.textContent = bgSyncQueue.length > 0
+      ? `Offline • ${bgSyncQueue.length} input tersimpan lokal, auto-sync saat online`
+      : 'Offline • Input akan otomatis sinkron saat koneksi kembali';
   } else if (state === 'done') {
-    pill.classList.remove('hidden', 'bg-[#F25019]', 'bg-[#FFD426]', 'text-[#111111]');
+    pill.classList.remove('hidden', 'bg-[#F25019]', 'bg-[#FFD426]', 'bg-[#0E4194]', 'text-[#111111]');
     pill.classList.add('inline-flex', 'bg-[#15803D]', 'text-white');
     if (spinner) spinner.classList.add('hidden');
     pillText.textContent = text;
@@ -2944,15 +3136,11 @@ function updateBgSyncPillUI(state, text) {
       setTimeout(() => { pill.classList.add('hidden'); pill.classList.remove('inline-flex', 'pill-leave'); }, 240);
     }, 2800);
   } else if (state === 'partial') {
-    pill.classList.remove('hidden', 'bg-[#F25019]', 'bg-[#15803D]', 'text-white');
+    pill.classList.remove('hidden', 'bg-[#F25019]', 'bg-[#15803D]', 'bg-[#0E4194]', 'text-white');
     pill.classList.add('inline-flex', 'bg-[#FFD426]', 'text-[#111111]');
     if (spinner) spinner.classList.add('hidden');
     pillText.textContent = text;
-    if (statusEl) statusEl.textContent = `Sebagian tersimpan lokal (${bgSyncSuccess}/${bgSyncTotal} terkirim)`;
-    bgSyncHideTimer = setTimeout(() => {
-      pill.classList.add('pill-leave');
-      setTimeout(() => { pill.classList.add('hidden'); pill.classList.remove('inline-flex', 'pill-leave'); }, 240);
-    }, 4200);
+    if (statusEl) statusEl.textContent = `${bgSyncQueue.length} input menunggu koneksi • otomatis sinkron saat online`;
   }
 
   if (wasHidden) requestAnimationFrame(() => pill.classList.remove('pill-enter'));
@@ -2964,26 +3152,72 @@ function enqueueBackgroundSync(items, startRect, label) {
   }
   bgSyncTotal += items.length;
   bgSyncQueue.push(...items);
+  savePendingSyncQueue();
+
+  if (!navigator.onLine) {
+    updateBgSyncPillUI('offline', `Offline • ${bgSyncQueue.length} antrian`);
+    showToast(`${items.length} data disimpan lokal. Auto-sync saat online.`, 'warning');
+    return;
+  }
 
   animateMinimizeToTopStatus(startRect, `Menyimpan ${label}...`);
   updateBgSyncPillUI('syncing', `Menyimpan ${bgSyncDone}/${bgSyncTotal}...`);
 
-  if (!bgSyncRunning) processBgSyncQueue();
+  if (!bgSyncRunning) processBgSyncQueue(false);
 }
 
-async function processBgSyncQueue() {
-  if (bgSyncRunning) return;
-  bgSyncRunning = true;
-  while (bgSyncQueue.length > 0) {
-    const job = bgSyncQueue.shift();
-    updateBgSyncPillUI('syncing', `Menyimpan ${bgSyncDone + 1}/${bgSyncTotal}...`);
-    const ok = await sendToAppsScript(job.url, job.payload, true);
-    bgSyncDone++;
-    if (ok) bgSyncSuccess++;
+async function processBgSyncQueue(fromReconnect = false) {
+  if (bgSyncRunning || bgSyncQueue.length === 0) return;
+  if (!navigator.onLine) {
+    updateBgSyncPillUI('offline', `Offline • ${bgSyncQueue.length} antrian`);
+    return;
   }
+
+  bgSyncRunning = true;
+  bgSyncTotal = Math.max(bgSyncTotal, bgSyncDone + bgSyncQueue.length);
+  if (bgSyncDone >= bgSyncTotal) {
+    bgSyncDone = 0;
+    bgSyncSuccess = 0;
+    bgSyncTotal = bgSyncQueue.length;
+  }
+
+  const failedItems = [];
+  while (bgSyncQueue.length > 0) {
+    if (!navigator.onLine) break;
+    const job = bgSyncQueue[0];
+    updateBgSyncPillUI('syncing', `Auto-sync ${bgSyncDone + 1}/${bgSyncTotal}...`);
+    const ok = await sendToAppsScript(job.url, job.payload, true);
+    if (ok) {
+      bgSyncQueue.shift();
+      savePendingSyncQueue();
+      bgSyncDone++;
+      bgSyncSuccess++;
+    } else {
+      bgSyncQueue.shift();
+      failedItems.push(job);
+      bgSyncDone++;
+    }
+  }
+
+  if (failedItems.length > 0) {
+    bgSyncQueue = [...failedItems, ...bgSyncQueue];
+    savePendingSyncQueue();
+  }
+
   bgSyncRunning = false;
-  if (bgSyncSuccess === bgSyncTotal) updateBgSyncPillUI('done', `✓ Tersimpan (${bgSyncSuccess}/${bgSyncTotal})`);
-  else updateBgSyncPillUI('partial', `⚠ ${bgSyncSuccess}/${bgSyncTotal} terkirim`);
+  if (bgSyncQueue.length === 0) {
+    const syncedCount = bgSyncSuccess;
+    bgSyncTotal = 0; bgSyncDone = 0; bgSyncSuccess = 0;
+    updateBgSyncPillUI('done', `✓ Tersimpan (${syncedCount})`);
+    if (fromReconnect && syncedCount > 0) {
+      showToast(`Auto-sync selesai! ${syncedCount} data berhasil dikirim ke Google Sheets.`, 'success');
+      quickSyncSheets(true);
+    }
+  } else if (!navigator.onLine) {
+    updateBgSyncPillUI('offline', `Offline • ${bgSyncQueue.length} antrian`);
+  } else {
+    updateBgSyncPillUI('partial', `⚠ ${bgSyncQueue.length} antrian tersisa`);
+  }
 }
 
 async function sendToAppsScript(url, payload, silent=false) {
@@ -2997,7 +3231,7 @@ async function sendToAppsScript(url, payload, silent=false) {
     if (!silent) showToast('Terkirim ke Google Sheets!','success');
     return true;
   } catch(e) {
-    if (!silent) showToast('Gagal koneksi Apps Script (tersimpan lokal)','warning');
+    if (!silent) showToast('Gagal koneksi Apps Script (tersimpan di antrian offline)','warning');
     return false;
   }
 }
@@ -3145,6 +3379,8 @@ function showDetail(idx) {
         <div class="p-3 rounded-xl bg-[var(--content)] border-2 border-[#111111]"><p class="text-[10px] font-bold text-[var(--muted-foreground)]">Satuan</p><p class="text-sm font-extrabold mt-0.5">${escapeHtml(item.satuan||'PCS')}</p></div>
         <div class="p-3 rounded-xl bg-[var(--content)] border-2 border-[#111111]"><p class="text-[10px] font-bold text-[var(--muted-foreground)]">Pengeluaran (Kolom D)</p><p class="text-sm font-black text-[#F25019] dark:text-[#FFD426] mt-0.5">${formatIndoQty(item.out)}</p></div>
         <div class="p-3 rounded-xl bg-[var(--content)] border-2 border-[#111111]"><p class="text-[10px] font-bold text-[var(--muted-foreground)]">Sisa Stok (Kolom C)</p><p class="text-sm font-black text-[var(--success)] mt-0.5">${formatIndoQty(item.sisaStock)}</p></div>
+        <div class="p-3 rounded-xl bg-[var(--content)] border-2 border-[#111111]"><p class="text-[10px] font-bold text-[var(--muted-foreground)]">Timestamp (Kolom G)</p><p class="text-xs font-mono font-extrabold mt-0.5">${escapeHtml(item.timestamp||'-')}</p></div>
+        <div class="p-3 rounded-xl bg-[var(--content)] border-2 border-[#111111]"><p class="text-[10px] font-bold text-[var(--muted-foreground)]">Device (Kolom H)</p><p class="text-xs font-extrabold mt-0.5 break-words">${escapeHtml(item.device||'-')}</p></div>
       </div>
       <div class="flex gap-2 pt-2">
         <button onclick="closeModal('detail'); deleteSingleRecordWithPin(${idx});" class="flex-1 py-3 text-xs font-black rounded-full bg-[#DC2626] text-white border-2 border-[#111111] shadow-[2.5px_2.5px_0px_#111111] cursor-pointer ios-spring flex items-center justify-center gap-1.5">
@@ -3286,7 +3522,10 @@ function openModal(id) {
     renderFbmBatchQueue();
     updateFbmCodePreview();
   }
-  if (id==='settings') updateSettingsSpreadsheetIdDisplay();
+  if (id==='settings') {
+    updateSettingsSpreadsheetIdDisplay();
+    updatePendingSyncInfoUI();
+  }
 }
 
 function closeModal(id) {
