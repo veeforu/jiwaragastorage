@@ -296,77 +296,199 @@
       background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23FBF7EE' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
     }
   
-    /* ═══ FLUID GLOW CURSOR EFFECT (TOP LAYER, ULTRA-SOFT FEATHERED RED) ═══ */
-    #fluidGlowCanvas {
-      display: none !important;
+  
+    /* ═══ UX MOTION SYSTEM: SHARED ELEMENT, SPRING, MORPH & STAGGER ═══ */
+    :root {
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-spring-soft: cubic-bezier(0.22, 1.25, 0.36, 1);
+      --ease-morph: cubic-bezier(0.4, 0, 0.2, 1);
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    /* Pastikan container UI bisa menampung lapisan glow tanpa merusak sticky/fixed/absolute */
-    .ios-glass:not(.fixed):not(.sticky):not(.absolute),
-    .ios-glass-strong:not(.fixed):not(.sticky):not(.absolute),
-    .liquid-pill:not(.fixed):not(.sticky):not(.absolute) {
-      position: relative;
-    }
-
-    /* Glow merah terang dengan falloff Gaussian ultra-halus (tanpa tepi membulat terlihat) */
-    .ios-glass::after,
-    .ios-glass-strong::after,
-    .liquid-pill::after,
-    header::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      pointer-events: none;
-      z-index: 9999;
-      background: radial-gradient(
-        118px circle at var(--ui-gx, -400px) var(--ui-gy, -400px),
-        rgba(255, 92, 92, calc(var(--ui-go, 0) * 0.34)) 0%,
-        rgba(255, 76, 76, calc(var(--ui-go, 0) * 0.22)) 14%,
-        rgba(255, 64, 64, calc(var(--ui-go, 0) * 0.12)) 28%,
-        rgba(255, 64, 64, calc(var(--ui-go, 0) * 0.05)) 46%,
-        rgba(255, 77, 77, calc(var(--ui-go, 0) * 0.018)) 66%,
-        rgba(255, 77, 77, calc(var(--ui-go, 0) * 0.004)) 84%,
-        transparent 100%
-      );
-      transition: opacity 0.18s ease;
-    }
-    html.dark .ios-glass::after,
-    html.dark .ios-glass-strong::after,
-    html.dark .liquid-pill::after,
-    html.dark header::after {
-      mix-blend-mode: screen;
-      background: radial-gradient(
-        124px circle at var(--ui-gx, -400px) var(--ui-gy, -400px),
-        rgba(255, 108, 108, calc(var(--ui-go, 0) * 0.42)) 0%,
-        rgba(255, 82, 82, calc(var(--ui-go, 0) * 0.26)) 14%,
-        rgba(255, 68, 68, calc(var(--ui-go, 0) * 0.14)) 28%,
-        rgba(255, 60, 60, calc(var(--ui-go, 0) * 0.058)) 46%,
-        rgba(255, 56, 56, calc(var(--ui-go, 0) * 0.02)) 66%,
-        rgba(255, 56, 56, calc(var(--ui-go, 0) * 0.005)) 84%,
-        transparent 100%
-      );
-    }
-
-    /* Baris tabel: falloff Gaussian ultra-halus mengikuti kursor */
-    .table-dense tbody tr {
-      background-image: radial-gradient(
-        118px circle at var(--ui-gx, -400px) var(--ui-gy, -400px),
-        rgba(255, 92, 92, calc(var(--ui-go, 0) * 0.28)) 0%,
-        rgba(255, 72, 72, calc(var(--ui-go, 0) * 0.16)) 18%,
-        rgba(255, 64, 64, calc(var(--ui-go, 0) * 0.07)) 38%,
-        rgba(255, 64, 64, calc(var(--ui-go, 0) * 0.02)) 62%,
-        transparent 100%
-      );
-      background-repeat: no-repeat;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .ios-glass::after, .ios-glass-strong::after, .liquid-pill::after, header::after {
-        display: none !important;
+    /* Native View Transition API (Shared Element Morph) */
+    @supports (view-transition-name: none) {
+      ::view-transition-old(root),
+      ::view-transition-new(root) {
+        animation-duration: 0.28s;
+        animation-timing-function: var(--ease-morph);
       }
-      .table-dense tbody tr {
-        background-image: none !important;
+      ::view-transition-old(header-badge),
+      ::view-transition-new(header-badge) {
+        animation-duration: 0.34s;
+        animation-timing-function: var(--ease-spring-soft);
+      }
+      #headerSrBadge {
+        view-transition-name: header-badge;
+      }
+      #productList {
+        view-transition-name: main-content;
+      }
+      ::view-transition-old(main-content) {
+        animation: vtFadeOutScale 0.2s var(--ease-morph) both;
+      }
+      ::view-transition-new(main-content) {
+        animation: vtFadeInSpring 0.36s var(--ease-spring-soft) both;
+      }
+    }
+
+    @keyframes vtFadeOutScale {
+      from { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+      to { opacity: 0; transform: translate3d(0, -6px, 0) scale(0.985); }
+    }
+    @keyframes vtFadeInSpring {
+      from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.97); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    /* Spring Interactions */
+    .ios-spring {
+      transition: transform 0.32s var(--ease-spring), box-shadow 0.24s var(--ease-morph), opacity 0.2s ease, background-color 0.22s ease, border-radius 0.28s var(--ease-morph);
+      will-change: transform;
+    }
+    .ios-spring:hover {
+      transform: translate3d(-1px, -1.5px, 0) scale(1.015);
+    }
+    .ios-spring:active {
+      transform: translate3d(1.5px, 1.5px, 0) scale(0.95);
+    }
+
+    .ios-card-fluid {
+      transition: transform 0.36s var(--ease-spring), box-shadow 0.28s var(--ease-morph), border-radius 0.32s var(--ease-morph), background-color 0.24s ease;
+      will-change: transform;
+    }
+    .ios-card-fluid:hover {
+      transform: translate3d(-2px, -3px, 0) scale(1.012);
+      box-shadow: 6px 6px 0px #111111;
+    }
+    html.dark .ios-card-fluid:hover {
+      box-shadow: 6px 6px 0px #050914;
+    }
+    .ios-card-fluid:active {
+      transform: translate3d(1.5px, 1.5px, 0) scale(0.975);
+      box-shadow: 2px 2px 0px #111111;
+    }
+
+    /* Morphing Filter Panel */
+    #filterPanelWrapper {
+      display: grid;
+      grid-template-rows: 1fr;
+      opacity: 1;
+      transition: grid-template-rows 0.34s var(--ease-morph), opacity 0.24s ease, padding 0.32s var(--ease-morph), transform 0.34s var(--ease-spring-soft);
+      transform-origin: top center;
+    }
+    #filterPanelWrapper > div {
+      overflow: hidden;
+      min-height: 0;
+    }
+    #filterPanelWrapper.hidden {
+      display: grid !important;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      padding-bottom: 0 !important;
+      pointer-events: none;
+      transform: translate3d(0, -8px, 0) scale(0.98);
+    }
+
+    /* Shared Element / Sidebar Active Pill Morph */
+    .sb-nav-indicator {
+      position: absolute;
+      left: 0;
+      right: 0;
+      border-radius: 16px;
+      background: #F25019;
+      border: 2px solid #111111;
+      box-shadow: 3px 3px 0px #111111;
+      transition: transform 0.38s var(--ease-spring), height 0.32s var(--ease-morph), width 0.32s var(--ease-morph), opacity 0.2s ease;
+      z-index: 0;
+      pointer-events: none;
+    }
+    html.dark .sb-nav-indicator {
+      background: #FFD426;
+      box-shadow: 3px 3px 0px #050914;
+    }
+
+    /* Morphing Modal Transitions */
+    .responsive-modal-box {
+      transition:
+        transform 0.38s var(--ease-spring-soft),
+        opacity 0.24s var(--ease-morph),
+        max-width 0.36s var(--ease-morph),
+        width 0.36s var(--ease-morph),
+        max-height 0.36s var(--ease-morph),
+        height 0.36s var(--ease-morph),
+        border-radius 0.34s var(--ease-morph) !important;
+      will-change: transform, opacity;
+    }
+    @media (min-width: 640px) {
+      .responsive-modal-box {
+        animation: modalSpringPop 0.36s var(--ease-spring-soft) both !important;
+      }
+      .responsive-modal-box.is-closing {
+        animation: none !important;
+        opacity: 0 !important;
+        transform: translate3d(0, 14px, 0) scale3d(0.92, 0.92, 1) !important;
+      }
+    }
+    @keyframes modalSpringPop {
+      0% { opacity: 0; transform: translate3d(0, 22px, 0) scale3d(0.91, 0.91, 1); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale3d(1, 1, 1); }
+    }
+
+    /* Stagger Entrance Animations */
+    @keyframes staggerEnter {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 16px, 0) scale3d(0.96, 0.96, 1);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+      }
+    }
+    .stagger-item {
+      opacity: 0;
+      animation: staggerEnter 0.42s var(--ease-spring-soft) both;
+      animation-delay: calc(var(--stagger-idx, 0) * 38ms);
+      will-change: transform, opacity;
+    }
+
+    /* Table Row Stagger */
+    .table-dense tbody tr.stagger-row {
+      opacity: 0;
+      animation: staggerRowEnter 0.34s var(--ease-out-expo) both;
+      animation-delay: calc(var(--stagger-idx, 0) * 24ms);
+    }
+    @keyframes staggerRowEnter {
+      0% { opacity: 0; transform: translate3d(-10px, 0, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    /* Badge Morph on Switch */
+    .badge-morph {
+      transition: transform 0.34s var(--ease-spring), background-color 0.28s ease, color 0.2s ease, border-radius 0.28s var(--ease-morph);
+    }
+    .badge-morph.is-morphing {
+      transform: scale(1.12);
+    }
+
+    /* Button Tap / Toast Spring */
+    .toast {
+      animation: toastSpringIn 0.38s var(--ease-spring) both !important;
+    }
+    @keyframes toastSpringIn {
+      0% { opacity: 0; transform: translate3d(0, -18px, 0) scale(0.88); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    /* Respect reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      .stagger-item, .table-dense tbody tr.stagger-row {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      #filterPanelWrapper {
+        transition: none !important;
       }
     }
   </style>
@@ -382,7 +504,6 @@
   </script>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-0 m-0 flex flex-row h-screen h-[100dvh] overflow-hidden safe-top">
-  <canvas id="fluidGlowCanvas" aria-hidden="true"></canvas>
 
 
   <!-- ═══ FLOATING LEFT SIDEBAR RAIL (JIWA RAGA ARCADE STYLE) ═══ -->
@@ -467,7 +588,7 @@
         <div class="min-w-0">
           <div class="flex items-center gap-1.5 flex-wrap">
             <h1 class="font-display text-sm font-bold tracking-tight leading-none truncate md:hidden text-[#0E4194] dark:text-[#FFD426]">Jiwa raga®</h1>
-            <span id="headerSrBadge" class="px-3 py-0.5 rounded-full text-[10px] font-black bg-[#0E4194] text-white border-2 border-[#111111] shadow-[2px_2px_0px_#111111] flex-shrink-0 uppercase">INVENTORY</span>
+            <span id="headerSrBadge" class="badge-morph px-3 py-0.5 rounded-full text-[10px] font-black bg-[#0E4194] text-white border-2 border-[#111111] shadow-[2px_2px_0px_#111111] flex-shrink-0 uppercase">INVENTORY</span>
             
             <span id="bgSyncPill" class="hidden items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#F25019] text-white border-2 border-[#111111] shadow-[2px_2px_0px_#111111] flex-shrink-0 transition-all">
               <svg id="bgSyncSpinner" class="w-3 h-3 animate-spin-fast" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
@@ -3796,373 +3917,92 @@ document.addEventListener('keydown', e => {
 window.addEventListener('DOMContentLoaded', init);
 </script>
 
+
+
 <script>
-// ═══ FLUID GLOW CURSOR ENGINE ═══
+// ═══ UX MOTION ENGINE: SHARED ELEMENT, SPRING, MORPH & STAGGER ═══
 (function() {
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  const canvas = document.getElementById('fluidGlowCanvas');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d', { alpha: true });
-  if (!ctx) return;
-
-  let width = 0;
-  let height = 0;
-  let dpr = 1;
-  let rafId = null;
-  let isActive = false;
-  let lastMoveTime = 0;
-  let pointerInside = false;
-  let globalAlpha = 0;
-  let huePhase = 0;
-
-  // Target & spring-physics head position
-  const target = { x: window.innerWidth * 0.5, y: window.innerHeight * 0.5 };
-  const head = { x: target.x, y: target.y, vx: 0, vy: 0 };
-
-  // Trailing fluid nodes for smooth directional ribbon
-  const TRAIL_COUNT = 14;
-  const trail = Array.from({ length: TRAIL_COUNT }, () => ({
-    x: target.x,
-    y: target.y,
-    vx: 0,
-    vy: 0
-  }));
-
-  // Floating fluid glow puffs & click ripples
-  const puffs = [];
-  const ripples = [];
-  const MAX_PUFFS = 42;
-  const MAX_RIPPLES = 8;
-
-  // Red fluid glow palette (crimson / scarlet / soft red)
-  const DARK_COLORS = [
-    [255, 42, 42],   // Vivid Red
-    [239, 68, 68],   // Scarlet Red
-    [220, 38, 38],   // Crimson
-    [255, 75, 58]    // Warm Red
-  ];
-  const LIGHT_COLORS = [
-    [255, 42, 42],   // Vivid Red
-    [220, 38, 38],   // Crimson
-    [239, 68, 68],   // Scarlet
-    [185, 28, 28]    // Deep Red
-  ];
-
-  function lerp(a, b, t) { return a + (b - a) * t; }
-
-  function samplePalette(t) {
-    const isDark = document.documentElement.classList.contains('dark');
-    const pal = isDark ? DARK_COLORS : LIGHT_COLORS;
-    const n = pal.length;
-    const idx = ((t % 1) + 1) % 1 * n;
-    const i0 = Math.floor(idx);
-    const i1 = (i0 + 1) % n;
-    const f = idx - i0;
-    const c0 = pal[i0];
-    const c1 = pal[i1];
-    return [
-      Math.round(lerp(c0[0], c1[0], f)),
-      Math.round(lerp(c0[1], c1[1], f)),
-      Math.round(lerp(c0[2], c1[2], f))
-    ];
+  // 1. Wrap switchSheet & toggleViewMode with View Transitions API (Shared Element Morph)
+  function runWithViewTransition(fn) {
+    if (document.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      try {
+        document.startViewTransition(() => fn());
+        return;
+      } catch (e) {}
+    }
+    fn();
   }
 
-  function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    width = window.innerWidth;
-    height = window.innerHeight;
-    canvas.width = Math.max(1, Math.floor(width * dpr));
-    canvas.height = Math.max(1, Math.floor(height * dpr));
-    canvas.style.width = width + 'px';
-    canvas.style.height = height + 'px';
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  // Morph pulse on header badge when sheet changes
+  function pulseHeaderBadge() {
+    const badge = document.getElementById('headerSrBadge');
+    if (!badge) return;
+    badge.classList.remove('is-morphing');
+    void badge.offsetWidth;
+    badge.classList.add('is-morphing');
+    setTimeout(() => badge.classList.remove('is-morphing'), 340);
   }
 
-  function spawnPuff(x, y, vx, vy, speed) {
-    if (puffs.length >= MAX_PUFFS) puffs.shift();
-    const angle = Math.atan2(vy, vx) + (Math.random() - 0.5) * 0.9;
-    const drift = Math.min(speed * 0.16, 4.5) * (0.4 + Math.random() * 0.6);
-    puffs.push({
-      x,
-      y,
-      vx: Math.cos(angle) * drift + (Math.random() - 0.5) * 0.8,
-      vy: Math.sin(angle) * drift + (Math.random() - 0.5) * 0.8,
-      radius: 28 + Math.min(speed * 1.4, 46) + Math.random() * 20,
-      life: 1,
-      decay: 0.018 + Math.random() * 0.018,
-      hue: (huePhase + Math.random() * 0.14) % 1,
-      spin: (Math.random() - 0.5) * 0.06
+  // 2. Patch switchSheet for Shared Element Morph
+  const origSwitchSheet = window.switchSheet;
+  if (typeof origSwitchSheet === 'function') {
+    window.switchSheet = function(sheetName) {
+      runWithViewTransition(() => {
+        origSwitchSheet(sheetName);
+        pulseHeaderBadge();
+      });
+    };
+  }
+
+  // 3. Patch toggleViewMode for Shared Element Morph (Table <-> Cards)
+  const origToggleViewMode = window.toggleViewMode;
+  if (typeof origToggleViewMode === 'function') {
+    window.toggleViewMode = function() {
+      runWithViewTransition(() => {
+        origToggleViewMode();
+      });
+    };
+  }
+
+  // 4. Stagger Entrance Helper for Cards & Table Rows
+  function applyStaggerAnimations() {
+    const list = document.getElementById('productList');
+    if (!list) return;
+
+    // Cards
+    const cards = list.querySelectorAll('.fade-in, .ios-card-fluid');
+    cards.forEach((el, idx) => {
+      if (idx < 18) {
+        el.classList.add('stagger-item');
+        el.style.setProperty('--stagger-idx', idx);
+      } else {
+        el.style.opacity = '1';
+      }
+    });
+
+    // Table rows
+    const rows = list.querySelectorAll('.table-dense tbody tr');
+    rows.forEach((tr, idx) => {
+      if (idx < 20) {
+        tr.classList.add('stagger-row');
+        tr.style.setProperty('--stagger-idx', idx);
+      }
     });
   }
 
-  function spawnRipple(x, y) {
-    if (ripples.length >= MAX_RIPPLES) ripples.shift();
-    ripples.push({
-      x,
-      y,
-      radius: 14,
-      maxRadius: 150 + Math.random() * 50,
-      life: 1,
-      hue: huePhase
-    });
-    // Burst of small fluid puffs around click
-    for (let i = 0; i < 4; i++) {
-      const a = (Math.PI * 2 * i) / 6 + Math.random() * 0.4;
-      const spd = 2.4 + Math.random() * 2.2;
-      spawnPuff(x, y, Math.cos(a) * spd * 4, Math.sin(a) * spd * 4, spd * 6);
-    }
-    ensureLoop();
+  // 5. Patch renderView to automatically trigger stagger animations on every render
+  const origRenderView = window.renderView;
+  if (typeof origRenderView === 'function') {
+    window.renderView = function(q) {
+      origRenderView(q);
+      applyStaggerAnimations();
+    };
   }
 
-  function handleMove(x, y) {
-    const prevX = target.x;
-    const prevY = target.y;
-    const dx = x - prevX;
-    const dy = y - prevY;
-    const dist = Math.hypot(dx, dy);
-
-    target.x = x;
-    target.y = y;
-    lastMoveTime = performance.now();
-
-    if (!pointerInside) {
-      pointerInside = true;
-      head.x = x;
-      head.y = y;
-      head.vx = 0;
-      head.vy = 0;
-      for (let i = 0; i < TRAIL_COUNT; i++) {
-        trail[i].x = x;
-        trail[i].y = y;
-        trail[i].vx = 0;
-        trail[i].vy = 0;
-      }
-    }
-
-    if (dist > 3) {
-      huePhase = (huePhase + Math.min(dist * 0.0012, 0.028)) % 1;
-      spawnPuff(x, y, dx, dy, dist);
-      // Fill extra puffs on very fast sweeps so the glow stays continuous
-      if (dist > 32) {
-        const steps = Math.min(Math.floor(dist / 22), 3);
-        for (let s = 1; s <= steps; s++) {
-          const f = s / (steps + 1);
-          spawnPuff(lerp(prevX, x, f), lerp(prevY, y, f), dx, dy, dist * 0.7);
-        }
-      }
-    }
-
-    ensureLoop();
-  }
-
-  function drawGlowBlob(x, y, radius, rgb, alpha, scaleX, scaleY, angle) {
-    if (alpha <= 0.004 || radius <= 1) return;
-    ctx.save();
-    ctx.translate(x, y);
-    if (angle) ctx.rotate(angle);
-    if (scaleX !== 1 || scaleY !== 1) ctx.scale(scaleX, scaleY);
-    const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, radius);
-    grad.addColorStop(0, `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${alpha})`);
-    grad.addColorStop(0.42, `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${alpha * 0.52})`);
-    grad.addColorStop(0.76, `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${alpha * 0.14})`);
-    grad.addColorStop(1, `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, 0)`);
-    ctx.fillStyle = grad;
-    ctx.beginPath();
-    ctx.arc(0, 0, radius, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-  }
-
-  function render() {
-    const now = performance.now();
-    const isDark = document.documentElement.classList.contains('dark');
-    const idleMs = now - lastMoveTime;
-
-    // Fade master opacity smoothly when idle or pointer leaves viewport
-    const wantVisible = pointerInside && idleMs < 2200;
-    globalAlpha = lerp(globalAlpha, wantVisible ? 1 : 0, wantVisible ? 0.14 : 0.045);
-
-    ctx.clearRect(0, 0, width, height);
-
-    // Subtle hue breathing over time
-    huePhase = (huePhase + 0.0012) % 1;
-
-    // Spring physics for fluid head orb
-    const spring = 0.18;
-    const damping = 0.72;
-    head.vx = (head.vx + (target.x - head.x) * spring) * damping;
-    head.vy = (head.vy + (target.y - head.y) * spring) * damping;
-    head.x += head.vx;
-    head.y += head.vy;
-
-    // Propagate smooth chain along trail nodes
-    trail[0].x = lerp(trail[0].x, head.x, 0.52);
-    trail[0].y = lerp(trail[0].y, head.y, 0.52);
-    for (let i = 1; i < TRAIL_COUNT; i++) {
-      const prev = trail[i - 1];
-      const cur = trail[i];
-      const follow = Math.max(0.24, 0.52 - i * 0.02);
-      cur.vx = lerp(cur.vx, prev.x - cur.x, 0.35);
-      cur.vy = lerp(cur.vy, prev.y - cur.y, 0.35);
-      cur.x = lerp(cur.x, prev.x, follow);
-      cur.y = lerp(cur.y, prev.y, follow);
-    }
-
-    ctx.globalCompositeOperation = isDark ? 'lighter' : 'source-over';
-
-    const baseStrength = isDark ? 0.11 : 0.07;
-
-    // 1. Draw drifting fluid puffs
-    for (let i = puffs.length - 1; i >= 0; i--) {
-      const p = puffs[i];
-      p.life -= p.decay;
-      if (p.life <= 0) {
-        puffs.splice(i, 1);
-        continue;
-      }
-      p.x += p.vx;
-      p.y += p.vy;
-      p.vx *= 0.94;
-      p.vy *= 0.94;
-      // Gentle swirling organic drift
-      p.x += Math.sin(now * 0.002 + i) * 0.35;
-      p.y += Math.cos(now * 0.0018 + i) * 0.35;
-      p.radius += 0.9;
-
-      const rgb = samplePalette(p.hue);
-      const a = Math.pow(p.life, 1.6) * (isDark ? 0.075 : 0.048);
-      drawGlowBlob(p.x, p.y, p.radius, rgb, a, 1, 1, 0);
-    }
-
-    // 2. Draw directional fluid trail ribbon
-    if (globalAlpha > 0.01) {
-      for (let i = TRAIL_COUNT - 1; i >= 0; i--) {
-        const node = trail[i];
-        const t = i / (TRAIL_COUNT - 1);
-        const rgb = samplePalette((huePhase - t * 0.26 + 1) % 1);
-        const r = lerp(128, 36, t);
-        const a = lerp(baseStrength * 0.58, 0.012, t) * globalAlpha;
-        drawGlowBlob(node.x, node.y, r, rgb, a, 1, 1, 0);
-      }
-
-      // 3. Draw main velocity-stretched fluid aura orb
-      const speed = Math.hypot(head.vx, head.vy);
-      const angle = Math.atan2(head.vy, head.vx);
-      const stretch = 1 + Math.min(speed * 0.022, 0.58);
-      const squash = 1 / Math.sqrt(stretch);
-      const coreRgb = samplePalette(huePhase);
-      const haloRgb = samplePalette((huePhase + 0.18) % 1);
-
-      // Outer wide ambient backlight halo
-      drawGlowBlob(head.x, head.y, 220, haloRgb, baseStrength * 0.52 * globalAlpha, stretch * 0.95, squash, angle);
-      // Soft inner fluid aura
-      drawGlowBlob(head.x, head.y, 110, coreRgb, baseStrength * 0.78 * globalAlpha, stretch, squash, angle);
-      // Very subtle warm center glow
-      drawGlowBlob(head.x, head.y, 44, [255, 90, 90], (isDark ? 0.08 : 0.05) * globalAlpha, 1, 1, 0);
-    }
-
-    // 3b. Project smooth fluid spotlight glow onto nearby UI elements
-    updateUiSpotlight(head.x, head.y, globalAlpha);
-
-    // 4. Draw tactile click ripples
-    for (let i = ripples.length - 1; i >= 0; i--) {
-      const rp = ripples[i];
-      rp.life -= 0.028;
-      if (rp.life <= 0) {
-        ripples.splice(i, 1);
-        continue;
-      }
-      rp.radius = lerp(rp.radius, rp.maxRadius, 0.085);
-      const rgb = samplePalette(rp.hue);
-      ctx.save();
-      ctx.beginPath();
-      ctx.arc(rp.x, rp.y, rp.radius, 0, Math.PI * 2);
-      ctx.strokeStyle = `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${rp.life * (isDark ? 0.2 : 0.12)})`;
-      ctx.lineWidth = Math.max(1.2, rp.life * 5);
-      ctx.stroke();
-      ctx.restore();
-    }
-
-    // Keep animating only while there is visible motion/particles
-    if (globalAlpha > 0.01 || puffs.length > 0 || ripples.length > 0 || wantVisible) {
-      rafId = requestAnimationFrame(render);
-    } else {
-      rafId = null;
-      isActive = false;
-      ctx.clearRect(0, 0, width, height);
-    }
-  }
-
-  const UI_GLOW_SELECTOR = '.ios-glass, .ios-glass-strong, .liquid-pill, header, .table-dense tbody tr';
-  let activeGlowEls = new Set();
-  let lastUiUpdate = 0;
-
-  function clearUiSpotlight() {
-    activeGlowEls.forEach(el => {
-      el.style.setProperty('--ui-go', '0');
-    });
-    activeGlowEls.clear();
-  }
-
-  function updateUiSpotlight(fx, fy, masterAlpha) {
-    const now = performance.now();
-    if (now - lastUiUpdate < 16) return;
-    lastUiUpdate = now;
-
-    if (masterAlpha <= 0.02) {
-      if (activeGlowEls.size > 0) clearUiSpotlight();
-      return;
-    }
-
-    const els = document.querySelectorAll(UI_GLOW_SELECTOR);
-    const nextActive = new Set();
-    for (let i = 0; i < els.length; i++) {
-      const el = els[i];
-      if (!el.offsetParent && el.tagName !== 'HEADER' && el.style.position !== 'fixed') continue;
-      const r = el.getBoundingClientRect();
-      if (r.width === 0 || r.height === 0) continue;
-
-      // Hanya aktif saat kursor berada di dalam batas border elemen (tidak tumpah keluar)
-      const isInside = fx >= r.left && fx <= r.right && fy >= r.top && fy <= r.bottom;
-      if (isInside) {
-        el.style.setProperty('--ui-gx', (fx - r.left).toFixed(1) + 'px');
-        el.style.setProperty('--ui-gy', (fy - r.top).toFixed(1) + 'px');
-        el.style.setProperty('--ui-go', masterAlpha.toFixed(3));
-        nextActive.add(el);
-      }
-    }
-
-    // Fade off elements no longer in proximity
-    activeGlowEls.forEach(el => {
-      if (!nextActive.has(el)) {
-        el.style.setProperty('--ui-go', '0');
-      }
-    });
-    activeGlowEls = nextActive;
-  }
-
-  function ensureLoop() {
-    if (!isActive) {
-      isActive = true;
-      rafId = requestAnimationFrame(render);
-    }
-  }
-
-  resize();
-  window.addEventListener('resize', resize, { passive: true });
-  window.addEventListener('pointermove', e => handleMove(e.clientX, e.clientY), { passive: true });
-  window.addEventListener('pointerdown', e => {
-    handleMove(e.clientX, e.clientY);
-    spawnRipple(e.clientX, e.clientY);
-  }, { passive: true });
-  window.addEventListener('touchmove', e => {
-    if (e.touches && e.touches[0]) handleMove(e.touches[0].clientX, e.touches[0].clientY);
-  }, { passive: true });
-  document.addEventListener('mouseleave', () => { pointerInside = false; });
-  window.addEventListener('scroll', () => {
-    if (pointerInside) { lastMoveTime = performance.now(); ensureLoop(); }
-  }, { passive: true, capture: true });
+  // 6. Run stagger on initial load once DOM is ready
+  window.addEventListener('DOMContentLoaded', () => {
+    setTimeout(applyStaggerAnimations, 120);
+  });
 })();
 </script>
 </body>
