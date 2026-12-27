@@ -195,14 +195,14 @@
     }
 
     .ios-spring {
-      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, opacity 0.18s ease, background-color 0.18s ease;
+      transition: transform 0.1s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.1s ease, opacity 0.1s ease, background-color 0.1s ease;
     }
     .ios-spring:active {
       transform: translate(1.5px, 1.5px);
     }
 
     .ios-card-fluid {
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+      transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.12s ease;
     }
     .ios-card-fluid:hover {
       transform: translate(-1.5px, -1.5px);
@@ -225,16 +225,16 @@
     #desktopSrDropdown option, #desktopSrDropdown optgroup { background-color: #FFFDF7; color: #111111; }
     html.dark #desktopSrDropdown option, html.dark #desktopSrDropdown optgroup { background-color: #132652; color: #FBF7EE; }
 
-    .fade-in { animation: fadeIn 0.18s cubic-bezier(0.22, 1, 0.36, 1); }
+    .fade-in { animation: fadeIn 0.12s cubic-bezier(0.22, 1, 0.36, 1); }
     @keyframes fadeIn { from { opacity: 0; transform: translate3d(0, 6px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
-    @keyframes slideUp { from { opacity: 0.4; transform: translate3d(0, 100%, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
-    @keyframes popIn { from { opacity: 0; transform: translate3d(0, 8px, 0) scale3d(0.96, 0.96, 1); } to { opacity: 1; transform: translate3d(0, 0, 0) scale3d(1, 1, 1); } }
+    @keyframes slideUp { from { opacity: 0.6; transform: translate3d(0, 36%, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+    @keyframes popIn { from { opacity: 0.4; transform: translate3d(0, 6px, 0) scale3d(0.96, 0.96, 1); } to { opacity: 1; transform: translate3d(0, 0, 0) scale3d(1, 1, 1); } }
     @keyframes shake { 0%, 100% { transform: translate3d(0, 0, 0); } 20%, 60% { transform: translate3d(-8px, 0, 0); } 40%, 80% { transform: translate3d(8px, 0, 0); } }
     .animate-shake { animation: shake 0.32s cubic-bezier(0.36, 0.07, 0.19, 0.97); }
     @keyframes spin { to { transform: rotate3d(0, 0, 1, 360deg); } }
     .animate-spin-fast { animation: spin 0.65s linear infinite; }
 
-    .modal-backdrop { transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1); }
+    .modal-backdrop { transition: opacity 0.12s cubic-bezier(0.22, 1, 0.36, 1); }
     .modal-backdrop.is-closing { opacity: 0 !important; }
     .modal-backdrop.is-opening { opacity: 0; }
 
@@ -243,7 +243,7 @@
     }
     @media (max-width: 639px) {
       .responsive-modal-box {
-        animation: slideUp 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+        animation: slideUp 0.14s cubic-bezier(0.22, 1, 0.36, 1);
         border-bottom-left-radius: 0 !important;
         border-bottom-right-radius: 0 !important;
         max-height: 92vh !important;
@@ -254,16 +254,16 @@
       .responsive-modal-box.modal-maximized { max-height: 98vh !important; height: 98vh !important; border-top-left-radius: 20px !important; border-top-right-radius: 20px !important; }
     }
     @media (min-width: 640px) {
-      .responsive-modal-box { animation: popIn 0.24s cubic-bezier(0.22, 1, 0.36, 1); max-height: 88vh !important; margin: auto !important; }
+      .responsive-modal-box { animation: popIn 0.13s cubic-bezier(0.22, 1, 0.36, 1); max-height: 88vh !important; margin: auto !important; }
       .responsive-modal-box.is-closing { animation: none !important; opacity: 0 !important; transform: translate3d(0, 10px, 0) scale3d(0.93, 0.93, 1) !important; }
       .responsive-modal-box.modal-maximized { max-width: min(96vw, 1280px) !important; width: min(96vw, 1280px) !important; max-height: 93vh !important; height: 91vh !important; border-radius: 24px !important; }
     }
 
-    #bgSyncPill { transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, background-color 0.22s ease; }
+    #bgSyncPill { transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.14s ease, background-color 0.14s ease; transform-origin: center; }
     #bgSyncPill.pill-enter { transform: translate3d(0, 0, 0) scale3d(0.75, 0.75, 1); opacity: 0; }
     #bgSyncPill.pill-leave { transform: translate3d(0, -4px, 0) scale3d(0.82, 0.82, 1); opacity: 0; }
 
-    #leftSidebar { transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+    #leftSidebar { transition: width 0.15s cubic-bezier(0.22, 1, 0.36, 1); }
     #leftSidebar.sidebar-collapsed { width: 72px; }
     #leftSidebar.sidebar-collapsed .sb-label { display: none; }
     #leftSidebar.sidebar-collapsed .sb-full-only { display: none; }
@@ -275,7 +275,7 @@
 
     .scrollbar-hide::-webkit-scrollbar { display: none; }
     .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
-    .toast { animation: fadeIn 0.25s ease-out; }
+    .toast { animation: fadeIn 0.14s ease-out; }
     .bg-sync-fly { position: fixed; z-index: 80; pointer-events: none; }
 
     .safe-top { padding-top: max(env(safe-area-inset-top, 0px), 0px); }
@@ -305,59 +305,22 @@
       --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    /* Native View Transition API (Shared Element Morph) */
-    @supports (view-transition-name: none) {
-      ::view-transition-old(root),
-      ::view-transition-new(root) {
-        animation-duration: 0.28s;
-        animation-timing-function: var(--ease-morph);
-      }
-      ::view-transition-old(header-badge),
-      ::view-transition-new(header-badge) {
-        animation-duration: 0.34s;
-        animation-timing-function: var(--ease-spring-soft);
-      }
-      #headerSrBadge {
-        view-transition-name: header-badge;
-      }
-      #productList {
-        view-transition-name: main-content;
-      }
-      ::view-transition-old(main-content) {
-        animation: vtFadeOutScale 0.2s var(--ease-morph) both;
-      }
-      ::view-transition-new(main-content) {
-        animation: vtFadeInSpring 0.36s var(--ease-spring-soft) both;
-      }
-    }
-
-    @keyframes vtFadeOutScale {
-      from { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-      to { opacity: 0; transform: translate3d(0, -6px, 0) scale(0.985); }
-    }
-    @keyframes vtFadeInSpring {
-      from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.97); }
-      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-    }
-
-    /* Spring Interactions */
+    /* Fast Snappy Spring Interactions (Low Latency) */
     .ios-spring {
-      transition: transform 0.32s var(--ease-spring), box-shadow 0.24s var(--ease-morph), opacity 0.2s ease, background-color 0.22s ease, border-radius 0.28s var(--ease-morph);
-      will-change: transform;
+      transition: transform 0.1s var(--ease-spring), box-shadow 0.09s var(--ease-morph), opacity 0.08s ease, background-color 0.09s ease;
     }
     .ios-spring:hover {
-      transform: translate3d(-1px, -1.5px, 0) scale(1.015);
+      transform: translate3d(-1px, -1px, 0) scale(1.015);
     }
     .ios-spring:active {
       transform: translate3d(1.5px, 1.5px, 0) scale(0.95);
     }
 
     .ios-card-fluid {
-      transition: transform 0.36s var(--ease-spring), box-shadow 0.28s var(--ease-morph), border-radius 0.32s var(--ease-morph), background-color 0.24s ease;
-      will-change: transform;
+      transition: transform 0.12s var(--ease-spring), box-shadow 0.1s var(--ease-morph), background-color 0.09s ease;
     }
     .ios-card-fluid:hover {
-      transform: translate3d(-2px, -3px, 0) scale(1.012);
+      transform: translate3d(-1.5px, -2px, 0) scale(1.01);
       box-shadow: 6px 6px 0px #111111;
     }
     html.dark .ios-card-fluid:hover {
@@ -368,12 +331,12 @@
       box-shadow: 2px 2px 0px #111111;
     }
 
-    /* Morphing Filter Panel */
+    /* Fast Morphing Filter Panel */
     #filterPanelWrapper {
       display: grid;
       grid-template-rows: 1fr;
       opacity: 1;
-      transition: grid-template-rows 0.34s var(--ease-morph), opacity 0.24s ease, padding 0.32s var(--ease-morph), transform 0.34s var(--ease-spring-soft);
+      transition: grid-template-rows 0.14s var(--ease-morph), opacity 0.1s ease, padding 0.14s var(--ease-morph), transform 0.14s var(--ease-out-expo);
       transform-origin: top center;
     }
     #filterPanelWrapper > div {
@@ -386,103 +349,106 @@
       opacity: 0;
       padding-bottom: 0 !important;
       pointer-events: none;
-      transform: translate3d(0, -8px, 0) scale(0.98);
+      transform: translate3d(0, -4px, 0) scale(0.99);
     }
 
-    /* Shared Element / Sidebar Active Pill Morph */
-    .sb-nav-indicator {
-      position: absolute;
-      left: 0;
-      right: 0;
-      border-radius: 16px;
-      background: #F25019;
-      border: 2px solid #111111;
-      box-shadow: 3px 3px 0px #111111;
-      transition: transform 0.38s var(--ease-spring), height 0.32s var(--ease-morph), width 0.32s var(--ease-morph), opacity 0.2s ease;
-      z-index: 0;
-      pointer-events: none;
-    }
-    html.dark .sb-nav-indicator {
-      background: #FFD426;
-      box-shadow: 3px 3px 0px #050914;
-    }
-
-    /* Morphing Modal Transitions */
+    /* Fast Modal Transitions */
     .responsive-modal-box {
       transition:
-        transform 0.38s var(--ease-spring-soft),
-        opacity 0.24s var(--ease-morph),
-        max-width 0.36s var(--ease-morph),
-        width 0.36s var(--ease-morph),
-        max-height 0.36s var(--ease-morph),
-        height 0.36s var(--ease-morph),
-        border-radius 0.34s var(--ease-morph) !important;
-      will-change: transform, opacity;
+        transform 0.14s var(--ease-out-expo),
+        opacity 0.1s var(--ease-morph),
+        max-width 0.18s var(--ease-morph),
+        width 0.18s var(--ease-morph),
+        max-height 0.18s var(--ease-morph),
+        height 0.18s var(--ease-morph),
+        border-radius 0.16s var(--ease-morph) !important;
     }
     @media (min-width: 640px) {
       .responsive-modal-box {
-        animation: modalSpringPop 0.36s var(--ease-spring-soft) both !important;
+        animation: modalSpringPop 0.14s var(--ease-spring-soft) both !important;
       }
       .responsive-modal-box.is-closing {
         animation: none !important;
         opacity: 0 !important;
-        transform: translate3d(0, 14px, 0) scale3d(0.92, 0.92, 1) !important;
+        transform: translate3d(0, 8px, 0) scale3d(0.95, 0.95, 1) !important;
       }
     }
     @keyframes modalSpringPop {
-      0% { opacity: 0; transform: translate3d(0, 22px, 0) scale3d(0.91, 0.91, 1); }
+      0% { opacity: 0.35; transform: translate3d(0, 10px, 0) scale3d(0.94, 0.94, 1); }
       100% { opacity: 1; transform: translate3d(0, 0, 0) scale3d(1, 1, 1); }
     }
 
-    /* Stagger Entrance Animations */
+    /* Quick Stagger (instant feel — only micro-polish, zero delay) */
     @keyframes staggerEnter {
-      0% {
-        opacity: 0;
-        transform: translate3d(0, 16px, 0) scale3d(0.96, 0.96, 1);
-      }
-      100% {
-        opacity: 1;
-        transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
-      }
+      0% { opacity: 0.4; transform: translate3d(0, 6px, 0) scale3d(0.985, 0.985, 1); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale3d(1, 1, 1); }
     }
     .stagger-item {
-      opacity: 0;
-      animation: staggerEnter 0.42s var(--ease-spring-soft) both;
-      animation-delay: calc(var(--stagger-idx, 0) * 38ms);
-      will-change: transform, opacity;
+      animation: staggerEnter 0.14s var(--ease-out-expo) both;
+      animation-delay: calc(var(--stagger-idx, 0) * 8ms);
     }
 
-    /* Table Row Stagger */
     .table-dense tbody tr.stagger-row {
-      opacity: 0;
-      animation: staggerRowEnter 0.34s var(--ease-out-expo) both;
-      animation-delay: calc(var(--stagger-idx, 0) * 24ms);
+      animation: staggerRowEnter 0.12s var(--ease-out-expo) both;
+      animation-delay: calc(var(--stagger-idx, 0) * 5ms);
     }
     @keyframes staggerRowEnter {
-      0% { opacity: 0; transform: translate3d(-10px, 0, 0); }
+      0% { opacity: 0.5; transform: translate3d(-4px, 0, 0); }
       100% { opacity: 1; transform: translate3d(0, 0, 0); }
     }
 
     /* Badge Morph on Switch */
     .badge-morph {
-      transition: transform 0.34s var(--ease-spring), background-color 0.28s ease, color 0.2s ease, border-radius 0.28s var(--ease-morph);
+      transition: transform 0.16s var(--ease-spring), background-color 0.12s ease, color 0.1s ease;
     }
     .badge-morph.is-morphing {
-      transform: scale(1.12);
+      transform: scale(1.1);
     }
 
-    /* Button Tap / Toast Spring */
+    /* Minimize-to-Bounce Landing Animations (Simpan SR & Form Barang Masuk) */
+    @keyframes pillLandingBounce {
+      0%   { transform: scale3d(1, 1, 1); }
+      22%  { transform: scale3d(1.26, 0.78, 1) translate3d(0, 2px, 0); }
+      45%  { transform: scale3d(0.90, 1.16, 1) translate3d(0, -3px, 0); }
+      68%  { transform: scale3d(1.10, 0.94, 1) translate3d(0, 1px, 0); }
+      85%  { transform: scale3d(0.97, 1.03, 1); }
+      100% { transform: scale3d(1, 1, 1); }
+    }
+    .is-bounce-land {
+      animation: pillLandingBounce 0.42s cubic-bezier(0.22, 1.4, 0.36, 1) both !important;
+      transform-origin: center;
+    }
+
+    @keyframes saveRowBounceIn {
+      0%   { opacity: 0.5; transform: scale3d(0.96, 0.92, 1) translate3d(0, -6px, 0); }
+      45%  { opacity: 1; transform: scale3d(1.02, 1.03, 1) translate3d(0, 1px, 0); }
+      75%  { transform: scale3d(0.99, 0.99, 1); }
+      100% { opacity: 1; transform: scale3d(1, 1, 1); }
+    }
+    .save-bounce-row {
+      animation: saveRowBounceIn 0.36s cubic-bezier(0.34, 1.56, 0.64, 1) both !important;
+    }
+
+    .bg-sync-fly {
+      position: fixed;
+      z-index: 95;
+      pointer-events: none;
+      transform-origin: center;
+      will-change: transform, opacity;
+    }
+
+    /* Fast Toast Spring */
     .toast {
-      animation: toastSpringIn 0.38s var(--ease-spring) both !important;
+      animation: toastSpringIn 0.16s var(--ease-spring) both !important;
     }
     @keyframes toastSpringIn {
-      0% { opacity: 0; transform: translate3d(0, -18px, 0) scale(0.88); }
+      0% { opacity: 0; transform: translate3d(0, -10px, 0) scale(0.92); }
       100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
     }
 
     /* Respect reduced motion */
     @media (prefers-reduced-motion: reduce) {
-      .stagger-item, .table-dense tbody tr.stagger-row {
+      .stagger-item, .table-dense tbody tr.stagger-row, .is-bounce-land, .save-bounce-row {
         animation: none !important;
         opacity: 1 !important;
         transform: none !important;
@@ -2976,8 +2942,11 @@ function submitFormBarangMasuk() {
   renderDateSuggestions();
   buildDynamicColumnFilterBar();
 
-  const btnEl = document.getElementById('saveFbmBtn');
-  const startRect = btnEl ? btnEl.getBoundingClientRect() : null;
+  const fbmModalBox = document.querySelector('#modal-form-masuk .responsive-modal-box');
+  const startRect = fbmModalBox ? fbmModalBox.getBoundingClientRect() : null;
+  const firstLabel = createdRecords.length === 1
+    ? `${createdRecords[0].namaBarang} (+${formatIndoQty(createdRecords[0].inQty)})`
+    : `${createdRecords.length} Barang Masuk`;
 
   fbmBatchQueue = [];
   renderFbmBatchQueue();
@@ -2986,10 +2955,12 @@ function submitFormBarangMasuk() {
   document.getElementById('fbm-qty').value = '1';
   updateNewItemBadges();
   updateFbmSaveButtonLabel();
-  closeModal('form-masuk');
+  closeModal('form-masuk', true);
 
   if (activeSheet === 'FORM BARANG MASUK' || activeSheet === 'INVENTORY') filterData();
   else switchSheet('FORM BARANG MASUK');
+
+  triggerMinimizeToBounce(startRect, firstLabel, 'fbm');
 
   const cfg = loadConfig();
   if (cfg.webAppUrl && cfg.webAppUrl.startsWith('http')) {
@@ -3007,7 +2978,7 @@ function submitFormBarangMasuk() {
         device: rec.device
       }
     }));
-    enqueueBackgroundSync(payloads, startRect, `${createdRecords.length} barang masuk`);
+    enqueueBackgroundSync(payloads, null, `${createdRecords.length} barang masuk`, true);
   } else {
     const extraMsg = addedListNotes.size ? ` • Baru: ${[...addedListNotes].join(', ')}` : '';
     showToast(`${createdRecords.length} barang masuk tersimpan lokal${extraMsg}`, addedListNotes.size ? 'warning' : 'success');
@@ -3024,7 +2995,7 @@ function openInputModal() {
   clearInputFields();
   renderSrBatchQueue();
   openModal('input-sr');
-  setTimeout(()=>document.getElementById('in-search-item').focus(),300);
+  setTimeout(()=>document.getElementById('in-search-item').focus(),60);
 }
 function onTargetSrChanged(val) {
   const todaySr = getTodaySrName();
@@ -3147,7 +3118,7 @@ function selectItemForInput(kodeBarang) {
   document.getElementById('selectedItemPreview').classList.remove('hidden');
   calculateStockRemaining();
   updateSrSaveButtonLabel();
-  setTimeout(()=>{ const qEl = document.getElementById('in-qty-out'); qEl.focus(); qEl.select(); }, 50);
+  requestAnimationFrame(()=>{ const qEl = document.getElementById('in-qty-out'); qEl.focus(); qEl.select(); });
 }
 function setOutQty(n) { document.getElementById('in-qty-out').value=n; calculateStockRemaining(); }
 function adjustOutQty(delta) { const el=document.getElementById('in-qty-out'); el.value=Math.max(0.1,(parseFloat(el.value)||0)+delta); calculateStockRemaining(); }
@@ -3346,17 +3317,22 @@ function submitSrInput() {
   saveLocalData();
   buildDynamicColumnFilterBar();
 
-  const btnEl = document.getElementById('saveSrBtn');
-  const startRect = btnEl ? btnEl.getBoundingClientRect() : null;
+  const srModalBox = document.querySelector('#modal-input-sr .responsive-modal-box');
+  const startRect = srModalBox ? srModalBox.getBoundingClientRect() : null;
+  const firstLabel = createdRecords.length === 1
+    ? `${createdRecords[0].namaBarang} (-${formatIndoQty(createdRecords[0].out)})`
+    : `${createdRecords.length} Item ${createdRecords[createdRecords.length - 1].tglSr}`;
 
   const lastTargetSr = createdRecords[createdRecords.length - 1].tglSr;
   srBatchQueue = [];
   clearInputFields();
   renderSrBatchQueue();
-  closeModal('input-sr');
+  closeModal('input-sr', true);
 
   if (activeSheet !== lastTargetSr) switchSheet(lastTargetSr);
   else filterData();
+
+  triggerMinimizeToBounce(startRect, firstLabel, 'sr');
 
   const cfg = loadConfig();
   if (cfg.webAppUrl && cfg.webAppUrl.startsWith('http')) {
@@ -3371,46 +3347,89 @@ function submitSrInput() {
         device: rec.device
       }
     }));
-    enqueueBackgroundSync(payloads, startRect, `${createdRecords.length} pengeluaran SR`);
+    enqueueBackgroundSync(payloads, null, `${createdRecords.length} pengeluaran SR`, true);
   } else {
     showToast(`${createdRecords.length} pengeluaran barang tersimpan lokal (${lastTargetSr})`, 'success');
   }
 }
 
 // ═══ MINIMIZE ANIMATION & PERSISTED OFFLINE AUTO-SYNC QUEUE ═══
-function animateMinimizeToTopStatus(startRect, labelText) {
-  const targetEl = document.getElementById('bgSyncPill') || document.getElementById('syncStatusText');
+function pulseBounceElement(el) {
+  if (!el) return;
+  el.classList.remove('is-bounce-land');
+  void el.offsetWidth;
+  el.classList.add('is-bounce-land');
+  setTimeout(() => el.classList.remove('is-bounce-land'), 440);
+}
+
+function triggerMinimizeToBounce(startRect, labelText, kind = 'sr') {
+  const pillEl = document.getElementById('bgSyncPill');
+  const targetEl = (pillEl && !pillEl.classList.contains('hidden') && pillEl.getBoundingClientRect().width > 0)
+    ? pillEl
+    : (document.getElementById('headerSrBadge') || document.getElementById('quickSyncBtn'));
   if (!targetEl) return;
+
   const endRect = targetEl.getBoundingClientRect();
-  const fromX = startRect ? (startRect.left + startRect.width / 2) : (window.innerWidth / 2);
-  const fromY = startRect ? (startRect.top + startRect.height / 2) : (window.innerHeight * 0.7);
-  const toX = endRect.left + Math.min(endRect.width / 2, 60);
+  const fromX = startRect && startRect.width > 0 ? (startRect.left + startRect.width / 2) : (window.innerWidth / 2);
+  const fromY = startRect && startRect.height > 0 ? (startRect.top + startRect.height / 2) : (window.innerHeight * 0.55);
+  const toX = endRect.left + endRect.width / 2;
   const toY = endRect.top + endRect.height / 2;
   const dx = toX - fromX;
   const dy = toY - fromY;
 
+  const bgClass = kind === 'fbm' ? 'bg-[#FFD426] text-[#111111]' : 'bg-[#F25019] text-white';
+  const badgeText = kind === 'fbm' ? 'MASUK' : 'SR';
+  const flyerW = Math.min(Math.max(startRect ? startRect.width * 0.65 : 220, 170), 300);
+
   const flyer = document.createElement('div');
-  flyer.className = 'bg-sync-fly flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F25019] text-white border-2 border-[#111111] text-xs font-extrabold shadow-[3px_3px_0px_#111111]';
-  flyer.innerHTML = `<svg class="w-3.5 h-3.5 animate-spin-fast" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg><span>${escapeHtml(labelText)}</span>`;
-  flyer.style.left = `${fromX}px`;
-  flyer.style.top = `${fromY}px`;
-  flyer.style.marginLeft = '-75px';
-  flyer.style.marginTop = '-16px';
-  flyer.style.transform = 'translate3d(0, 0, 0) scale3d(1, 1, 1)';
+  flyer.className = `bg-sync-fly flex items-center gap-2 px-3.5 py-2 rounded-2xl ${bgClass} border-2 border-[#111111] shadow-[4px_4px_0px_#111111]`;
+  flyer.style.width = `${flyerW}px`;
+  flyer.style.left = `${fromX - flyerW / 2}px`;
+  flyer.style.top = `${fromY - 20}px`;
+  flyer.innerHTML = `
+    <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-[#111111] text-[#FFD426] flex-shrink-0">${badgeText}</span>
+    <span class="text-xs font-extrabold truncate flex-1">${escapeHtml(labelText)}</span>
+    <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+  `;
   document.body.appendChild(flyer);
 
+  // Also bounce the newly added first row/card in the table/grid
   requestAnimationFrame(() => {
-    if (flyer.animate) {
-      const anim = flyer.animate([
-        { transform: 'translate3d(0, 0, 0) scale3d(1, 1, 1)', opacity: 1 },
-        { transform: `translate3d(${dx * 0.58}px, ${dy * 0.58}px, 0) scale3d(0.82, 0.82, 1)`, opacity: 0.96, offset: 0.58 },
-        { transform: `translate3d(${dx}px, ${dy}px, 0) scale3d(0.55, 0.55, 1)`, opacity: 0.1 }
-      ], { duration: 420, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' });
-      anim.onfinish = () => flyer.remove();
-    } else {
-      setTimeout(() => flyer.remove(), 420);
+    const firstRow = document.querySelector('#productList .table-dense tbody tr:first-child, #productList .ios-card-fluid:first-child');
+    if (firstRow) {
+      firstRow.classList.add('save-bounce-row');
+      setTimeout(() => firstRow.classList.remove('save-bounce-row'), 400);
     }
   });
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !flyer.animate) {
+    flyer.remove();
+    pulseBounceElement(targetEl);
+    return;
+  }
+
+  // Minimize with slight upward arc, shrink into badge target, then trigger spring bounce on target
+  const arcY = Math.min(dy * 0.45, -24);
+  const anim = flyer.animate([
+    { transform: 'translate3d(0, 0, 0) scale3d(1.06, 1.06, 1)', opacity: 1 },
+    { transform: `translate3d(${dx * 0.35}px, ${arcY}px, 0) scale3d(0.72, 0.72, 1)`, opacity: 0.98, offset: 0.38 },
+    { transform: `translate3d(${dx * 0.88}px, ${dy * 0.9}px, 0) scale3d(0.32, 0.32, 1)`, opacity: 0.9, offset: 0.82 },
+    { transform: `translate3d(${dx}px, ${dy}px, 0) scale3d(0.16, 0.16, 1)`, opacity: 0.15 }
+  ], {
+    duration: 320,
+    easing: 'cubic-bezier(0.32, 0.0, 0.2, 1)',
+    fill: 'forwards'
+  });
+
+  anim.onfinish = () => {
+    flyer.remove();
+    pulseBounceElement(document.getElementById('bgSyncPill') && !document.getElementById('bgSyncPill').classList.contains('hidden') ? document.getElementById('bgSyncPill') : targetEl);
+    pulseBounceElement(document.getElementById('headerSrBadge'));
+  };
+}
+
+function animateMinimizeToTopStatus(startRect, labelText) {
+  triggerMinimizeToBounce(startRect, labelText, 'sr');
 }
 
 function updateBgSyncPillUI(state, text) {
@@ -3462,7 +3481,7 @@ function updateBgSyncPillUI(state, text) {
   if (wasHidden) requestAnimationFrame(() => pill.classList.remove('pill-enter'));
 }
 
-function enqueueBackgroundSync(items, startRect, label) {
+function enqueueBackgroundSync(items, startRect, label, skipFlyer = false) {
   if (!bgSyncRunning) {
     bgSyncTotal = 0; bgSyncDone = 0; bgSyncSuccess = 0;
   }
@@ -3476,7 +3495,7 @@ function enqueueBackgroundSync(items, startRect, label) {
     return;
   }
 
-  animateMinimizeToTopStatus(startRect, `Menyimpan ${label}...`);
+  if (!skipFlyer) animateMinimizeToTopStatus(startRect, `Menyimpan ${label}...`);
   updateBgSyncPillUI('syncing', `Menyimpan ${bgSyncDone}/${bgSyncTotal}...`);
 
   if (!bgSyncRunning) processBgSyncQueue(false);
@@ -3603,7 +3622,7 @@ function requestAdminAccess(onSuccess, customLabel) {
 function pressPinKey(digit) {
   if (pinInputBuffer.length>=4) return;
   pinInputBuffer+=digit; updatePinDots();
-  if (pinInputBuffer.length===4) setTimeout(verifyEnteredPin,100);
+  if (pinInputBuffer.length===4) setTimeout(verifyEnteredPin,20);
 }
 function backspacePinKey() { if(pinInputBuffer.length>0){pinInputBuffer=pinInputBuffer.slice(0,-1); updatePinDots();} }
 function clearPinInput()   { pinInputBuffer=''; updatePinDots(); }
@@ -3861,7 +3880,7 @@ function openModal(id) {
   }
 }
 
-function closeModal(id) {
+function closeModal(id, instant = false) {
   const modal = document.getElementById(`modal-${id}`);
   if (!modal || modal.classList.contains('hidden')) return;
   closeAllFbmSuggestions();
@@ -3869,16 +3888,23 @@ function closeModal(id) {
   if (itemSug) itemSug.classList.add('hidden');
   const box = modal.querySelector('.responsive-modal-box');
   const backdrop = modal.querySelector('.modal-backdrop');
+  if (modalCloseTimers[id]) { clearTimeout(modalCloseTimers[id]); delete modalCloseTimers[id]; }
+  if (instant) {
+    modal.classList.add('hidden');
+    if (box) box.classList.remove('is-closing');
+    if (backdrop) backdrop.classList.remove('is-closing');
+    document.body.style.overflow='';
+    return;
+  }
   if (box) box.classList.add('is-closing');
   if (backdrop) backdrop.classList.add('is-closing');
-  if (modalCloseTimers[id]) clearTimeout(modalCloseTimers[id]);
   modalCloseTimers[id] = setTimeout(() => {
     modal.classList.add('hidden');
     if (box) box.classList.remove('is-closing');
     if (backdrop) backdrop.classList.remove('is-closing');
     document.body.style.overflow='';
     delete modalCloseTimers[id];
-  }, 230);
+  }, 115);
 }
 
 document.addEventListener('click', e => {
@@ -3920,89 +3946,55 @@ window.addEventListener('DOMContentLoaded', init);
 
 
 <script>
-// ═══ UX MOTION ENGINE: SHARED ELEMENT, SPRING, MORPH & STAGGER ═══
+// ═══ FAST UX MOTION ENGINE: INSTANT RESPONSE & MICRO-BOUNCE ═══
 (function() {
-  // 1. Wrap switchSheet & toggleViewMode with View Transitions API (Shared Element Morph)
-  function runWithViewTransition(fn) {
-    if (document.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      try {
-        document.startViewTransition(() => fn());
-        return;
-      } catch (e) {}
-    }
-    fn();
-  }
-
-  // Morph pulse on header badge when sheet changes
   function pulseHeaderBadge() {
     const badge = document.getElementById('headerSrBadge');
     if (!badge) return;
     badge.classList.remove('is-morphing');
     void badge.offsetWidth;
     badge.classList.add('is-morphing');
-    setTimeout(() => badge.classList.remove('is-morphing'), 340);
+    setTimeout(() => badge.classList.remove('is-morphing'), 170);
   }
 
-  // 2. Patch switchSheet for Shared Element Morph
+  // Instant sheet switch without View Transition snapshot blocking
   const origSwitchSheet = window.switchSheet;
   if (typeof origSwitchSheet === 'function') {
     window.switchSheet = function(sheetName) {
-      runWithViewTransition(() => {
-        origSwitchSheet(sheetName);
-        pulseHeaderBadge();
-      });
+      origSwitchSheet(sheetName);
+      pulseHeaderBadge();
     };
   }
 
-  // 3. Patch toggleViewMode for Shared Element Morph (Table <-> Cards)
-  const origToggleViewMode = window.toggleViewMode;
-  if (typeof origToggleViewMode === 'function') {
-    window.toggleViewMode = function() {
-      runWithViewTransition(() => {
-        origToggleViewMode();
-      });
-    };
-  }
-
-  // 4. Stagger Entrance Helper for Cards & Table Rows
-  function applyStaggerAnimations() {
+  // Quick micro-stagger only for first few visible items (never on search typing)
+  function applyStaggerAnimations(skip) {
+    if (skip) return;
     const list = document.getElementById('productList');
     if (!list) return;
 
-    // Cards
     const cards = list.querySelectorAll('.fade-in, .ios-card-fluid');
-    cards.forEach((el, idx) => {
-      if (idx < 18) {
-        el.classList.add('stagger-item');
-        el.style.setProperty('--stagger-idx', idx);
-      } else {
-        el.style.opacity = '1';
-      }
-    });
+    const maxCards = Math.min(cards.length, 10);
+    for (let i = 0; i < maxCards; i++) {
+      cards[i].classList.add('stagger-item');
+      cards[i].style.setProperty('--stagger-idx', i);
+    }
 
-    // Table rows
     const rows = list.querySelectorAll('.table-dense tbody tr');
-    rows.forEach((tr, idx) => {
-      if (idx < 20) {
-        tr.classList.add('stagger-row');
-        tr.style.setProperty('--stagger-idx', idx);
-      }
-    });
+    const maxRows = Math.min(rows.length, 10);
+    for (let i = 0; i < maxRows; i++) {
+      rows[i].classList.add('stagger-row');
+      rows[i].style.setProperty('--stagger-idx', i);
+    }
   }
 
-  // 5. Patch renderView to automatically trigger stagger animations on every render
   const origRenderView = window.renderView;
   if (typeof origRenderView === 'function') {
     window.renderView = function(q) {
       origRenderView(q);
-      applyStaggerAnimations();
+      // Skip entrance animation while user is actively typing search query
+      applyStaggerAnimations(Boolean(q && q.length > 0));
     };
   }
-
-  // 6. Run stagger on initial load once DOM is ready
-  window.addEventListener('DOMContentLoaded', () => {
-    setTimeout(applyStaggerAnimations, 120);
-  });
 })();
 </script>
 </body>
