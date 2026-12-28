@@ -825,9 +825,74 @@
       image-rendering: pixelated;
     }
     .px-icon svg {
-      width: 22px;
-      height: 22px;
-      shape-rendering: crispEdges;
+      width: 20px;
+      height: 20px;
+      shape-rendering: geometricPrecision;
+      overflow: visible;
+    }
+    .px-bar .px-icon svg {
+      filter: drop-shadow(0 1.5px 0 rgba(0, 0, 0, 0.30));
+    }
+
+    /* ═══ ANIMATED MONOLINE ICONS (INSPIRED BY VIDEO REFERENCE) ═══ */
+    .ml-ico {
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    /* Inventory box: gentle float + tilt on hover */
+    @keyframes mlBoxPop {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      40% { transform: translateY(-2px) rotate(-6deg); }
+      75% { transform: translateY(0.5px) rotate(3deg); }
+    }
+    button:hover .ml-box, button.is-active .ml-box {
+      animation: mlBoxPop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    /* Total Stok grid: staggered tile pulse */
+    @keyframes mlGridPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(0.72); opacity: 0.72; }
+    }
+    button:hover .ml-tile-1 { animation: mlGridPulse 0.45s ease 0ms; transform-box: fill-box; transform-origin: center; }
+    button:hover .ml-tile-2 { animation: mlGridPulse 0.45s ease 75ms; transform-box: fill-box; transform-origin: center; }
+    button:hover .ml-tile-3 { animation: mlGridPulse 0.45s ease 150ms; transform-box: fill-box; transform-origin: center; }
+    button:hover .ml-tile-4 { animation: mlGridPulse 0.45s ease 225ms; transform-box: fill-box; transform-origin: center; }
+    /* Summary SR chart: bars wave up smoothly */
+    @keyframes mlBarWave {
+      0%, 100% { transform: scaleY(1); }
+      45% { transform: scaleY(0.45); }
+      75% { transform: scaleY(1.15); }
+    }
+    button:hover .ml-bar-1 { animation: mlBarWave 0.5s ease 0ms; transform-box: fill-box; transform-origin: bottom; }
+    button:hover .ml-bar-2 { animation: mlBarWave 0.5s ease 90ms; transform-box: fill-box; transform-origin: bottom; }
+    button:hover .ml-bar-3 { animation: mlBarWave 0.5s ease 180ms; transform-box: fill-box; transform-origin: bottom; }
+    /* Form Masuk: arrow drops into tray */
+    @keyframes mlArrowDrop {
+      0%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-2.5px); }
+      75% { transform: translateY(2px); }
+    }
+    button:hover .ml-drop-arrow { animation: mlArrowDrop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    /* Calendar: subtle nod */
+    @keyframes mlCalNod {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      35% { transform: scale(1.08) rotate(-5deg); }
+      70% { transform: scale(1.04) rotate(4deg); }
+    }
+    button:hover .ml-cal { animation: mlCalNod 0.45s ease; }
+    /* Sync & Gear: smooth rotation */
+    @keyframes mlSpinOnce {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(180deg); }
+    }
+    button:hover .ml-sync { animation: mlSpinOnce 0.55s cubic-bezier(0.4, 0, 0.2, 1); transform-origin: center; }
+    button:hover .ml-gear { transform: rotate(60deg); transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    @media (prefers-reduced-motion: reduce) {
+      button:hover .ml-box, button.is-active .ml-box,
+      button:hover .ml-tile-1, button:hover .ml-tile-2, button:hover .ml-tile-3, button:hover .ml-tile-4,
+      button:hover .ml-bar-1, button:hover .ml-bar-2, button:hover .ml-bar-3,
+      button:hover .ml-drop-arrow, button:hover .ml-cal, button:hover .ml-sync {
+        animation: none !important;
+      }
     }
 
     /* Compact variant for header action buttons */
@@ -1180,6 +1245,64 @@
         inset 0 -1.5px 0 rgba(0, 0, 0, 0.18),
         2px 2px 0 rgba(20, 20, 20, 0.28) !important;
     }
+
+    /* ═══ PERFORMANCE & LIGHTWEIGHT NAVIGATION OPTIMIZATIONS ═══ */
+    body::before {
+      will-change: transform;
+      transform: translateZ(0);
+    }
+    main {
+      -webkit-overflow-scrolling: touch;
+      contain: layout style;
+    }
+    #productList {
+      contain: layout style;
+    }
+    /* Fast compositing on large tables: avoid repainting heavy shadows on 1000+ rows */
+    .table-dense tbody tr {
+      content-visibility: auto;
+      contain-intrinsic-size: 0 42px;
+    }
+    .table-dense td .liquid-badge,
+    .table-dense td .px-status-ok,
+    .table-dense td .px-status-empty,
+    .table-dense td .px-sr-tag,
+    .table-dense td .px-invalid-tag {
+      box-shadow: 1.5px 1.5px 0 rgba(20, 20, 20, 0.28) !important;
+    }
+    /* Remove heavy transition on hover/row rendering for crisp instant response */
+    .table-dense tbody tr {
+      transition: none !important;
+    }
+    /* Faster card hover without layout thrash */
+    .ios-card-fluid {
+      contain: layout style paint;
+      transition: transform 0.1s ease, box-shadow 0.1s ease !important;
+    }
+    /* Disable costly entrance stagger on large lists */
+    .table-dense tbody tr.stagger-row,
+    .stagger-item {
+      animation: none !important;
+    }
+    /* Lightweight pagination footer bar */
+    .px-load-more-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      padding: 10px 14px;
+      background: var(--card);
+      border: 2px solid #141414;
+      border-radius: 5px;
+      box-shadow: 3px 3px 0 rgba(20, 20, 20, 0.20);
+      font-size: 12px;
+    }
+    html.dark .px-load-more-bar {
+      border-color: rgba(251, 247, 238, 0.8);
+      box-shadow: 3px 3px 0 #050914;
+    }
   </style>
   <script>
     (function() {
@@ -1220,14 +1343,10 @@
       <button onclick="switchSheet('INVENTORY')" id="dtab-INVENTORY" title="INVENTORY" class="sb-btn px-bar px-bar-yellow is-active">
         <span class="flex items-center gap-2 min-w-0">
           <span class="px-icon" aria-hidden="true">
-            <svg viewBox="0 0 16 16" fill="none">
-              <path d="M6 1h4v1h2v1h2v1h1v8h-1v1h-2v1h-2v1H6v-1H4v-1H2v-1H1V4h1V3h2V2h2V1z" fill="#141414"/>
-              <path d="M6 2h4v1h2v1h1v1L8 7.5 3 5V4h1V3h2V2z" fill="#FFE082"/>
-              <path d="M2 5.5L7.5 8v5.5L4 12v-1H2V5.5z" fill="#FFFDF2"/>
-              <path d="M14 5.5L8.5 8v5.5L12 12v-1h2V5.5z" fill="#E6D8B8"/>
-              <path d="M7.5 8h1v5.5h-1z" fill="#141414"/>
-              <path d="M5 3.2L10.5 6v2L9.2 8.5v-2L4 3.8l1-.6z" fill="#D97706"/>
-              <rect x="3" y="9" width="2" height="1" fill="#A1887F"/>
+            <svg class="ml-ico ml-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+              <path d="m3.3 7 8.7 5 8.7-5"/>
+              <path d="M12 22V12"/>
             </svg>
           </span>
           <span class="sb-label truncate">Inventory</span>
@@ -1239,19 +1358,11 @@
       <button onclick="switchSheet('TOTAL STOK')" id="dtab-TOTALSTOK" title="TOTAL STOK" class="sb-btn px-bar px-bar-green">
         <span class="flex items-center gap-2 min-w-0">
           <span class="px-icon" aria-hidden="true">
-            <svg viewBox="0 0 16 16" fill="none">
-              <rect x="1" y="1" width="6" height="6" fill="#141414"/>
-              <rect x="2" y="2" width="4" height="4" fill="#FFFDF2"/>
-              <rect x="2" y="5" width="4" height="1" fill="#C8E6C9"/>
-              <rect x="9" y="1" width="6" height="6" fill="#141414"/>
-              <rect x="10" y="2" width="4" height="4" fill="#FFD426"/>
-              <rect x="10" y="5" width="4" height="1" fill="#E69A00"/>
-              <rect x="1" y="9" width="6" height="6" fill="#141414"/>
-              <rect x="2" y="10" width="4" height="4" fill="#FFD426"/>
-              <rect x="2" y="13" width="4" height="1" fill="#E69A00"/>
-              <rect x="9" y="9" width="6" height="6" fill="#141414"/>
-              <rect x="10" y="10" width="4" height="4" fill="#FFFDF2"/>
-              <rect x="10" y="13" width="4" height="1" fill="#C8E6C9"/>
+            <svg class="ml-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <rect class="ml-tile-1" x="3" y="3" width="7" height="7" rx="1.5"/>
+              <rect class="ml-tile-2" x="14" y="3" width="7" height="7" rx="1.5"/>
+              <rect class="ml-tile-3" x="14" y="14" width="7" height="7" rx="1.5"/>
+              <rect class="ml-tile-4" x="3" y="14" width="7" height="7" rx="1.5"/>
             </svg>
           </span>
           <span class="sb-label truncate">Total Stok</span>
@@ -1263,17 +1374,11 @@
       <button onclick="switchSheet('SUMMARY SR')" id="dtab-SUMMARY" title="SUMMARY SR" class="sb-btn px-bar px-bar-blue">
         <span class="flex items-center gap-2 min-w-0">
           <span class="px-icon" aria-hidden="true">
-            <svg viewBox="0 0 16 16" fill="none">
-              <path d="M1 13h14v2H1v-2z" fill="#141414"/>
-              <rect x="2" y="8" width="4" height="6" fill="#141414"/>
-              <rect x="3" y="9" width="2" height="4" fill="#FFFDF2"/>
-              <rect x="6" y="4" width="4" height="10" fill="#141414"/>
-              <rect x="7" y="5" width="2" height="8" fill="#FFD426"/>
-              <rect x="7" y="5" width="2" height="2" fill="#FFF59D"/>
-              <rect x="10" y="1" width="4" height="13" fill="#141414"/>
-              <rect x="11" y="2" width="2" height="11" fill="#B9D256"/>
-              <rect x="11" y="2" width="2" height="2" fill="#E6F5A3"/>
-              <rect x="2" y="13.5" width="12" height="0.8" fill="#FFFDF2"/>
+            <svg class="ml-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="4" y1="20" x2="20" y2="20"/>
+              <line class="ml-bar-1" x1="7" y1="20" x2="7" y2="14"/>
+              <line class="ml-bar-2" x1="12" y1="20" x2="12" y2="8"/>
+              <line class="ml-bar-3" x1="17" y1="20" x2="17" y2="4"/>
             </svg>
           </span>
           <span class="sb-label truncate">Summary SR</span>
@@ -1285,13 +1390,12 @@
       <button onclick="switchSheet('FORM BARANG MASUK')" id="dtab-FORM" title="FORM MASUK" class="sb-btn px-bar px-bar-red">
         <span class="flex items-center gap-2 min-w-0">
           <span class="px-icon" aria-hidden="true">
-            <svg viewBox="0 0 16 16" fill="none">
-              <path d="M6 1h4v4h3v2h-1v1h-1v1h-1v1H6V9H5V8H4V7H3V5h3V1z" fill="#141414"/>
-              <path d="M7 2h2v4h2v1h-1v1H9v1H7V8H6V7H5V6h2V2z" fill="#FFD426"/>
-              <rect x="7" y="2" width="1" height="4" fill="#FFF59D"/>
-              <path d="M1 9h3v2h8V9h3v6H1V9z" fill="#141414"/>
-              <path d="M2 10h1v2h10v-2h1v4H2v-4z" fill="#FFFDF2"/>
-              <rect x="2" y="13" width="12" height="1" fill="#DDD6C8"/>
+            <svg class="ml-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>
+              <g class="ml-drop-arrow">
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </g>
             </svg>
           </span>
           <span class="sb-label truncate">Form Masuk</span>
@@ -1311,14 +1415,12 @@
         <button onclick="jumpToTodaySr()" title="Buka SR Hari Ini" class="sb-btn px-bar px-bar-yellow !py-2">
           <span class="flex items-center gap-2 min-w-0">
             <span class="px-icon !w-5 !h-5" aria-hidden="true">
-              <svg viewBox="0 0 16 16" fill="none">
-                <path d="M2 3h12v11H2V3z" fill="#141414"/>
-                <path d="M3 6h10v7H3V6z" fill="#FFFDF2"/>
-                <path d="M3 4h10v2H3V4z" fill="#F25019"/>
-                <rect x="4" y="2" width="2" height="2" fill="#141414"/>
-                <rect x="10" y="2" width="2" height="2" fill="#141414"/>
-                <rect x="5" y="8" width="2" height="2" fill="#F25019"/>
-                <rect x="9" y="8" width="2" height="2" fill="#0E4194"/>
+              <svg class="ml-ico ml-cal !w-[18px] !h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="17" rx="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+                <circle cx="12" cy="15.5" r="1.2" fill="currentColor" stroke="none"/>
               </svg>
             </span>
             <span class="sb-label truncate text-[12.5px]">SR Hari Ini</span>
@@ -1330,23 +1432,21 @@
 
     <div class="p-2.5 border-t-2 border-[#111111]/15 dark:border-white/15 space-y-1.5 bg-[var(--content)]/50">
       <button onclick="quickSyncSheets()" title="Sinkronkan Google Sheets" class="sb-btn px-util-btn w-full">
-        <span class="px-icon !w-4 !h-4" aria-hidden="true">
-          <svg viewBox="0 0 16 16" fill="none" class="!w-4 !h-4">
-            <path d="M5 2h6v1h2v2h1v1h-2V5h-1V4H5v1H4v1H2V4h1V3h2V2z" fill="#0E4194"/>
-            <path d="M12 1h2v4h-4V3h2V1z" fill="#141414"/>
-            <path d="M11 14H5v-1H3v-2H2v-1h2v1h1v1h6v-1h1v-1h2v2h-1v1h-2v1z" fill="#239A1A"/>
-            <path d="M4 15H2v-4h4v2H4v2z" fill="#141414"/>
+        <span class="px-icon !w-[18px] !h-[18px]" aria-hidden="true">
+          <svg class="ml-ico ml-sync !w-[17px] !h-[17px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 0 1 15-6.7L21 8"/>
+            <polyline points="21 3 21 8 16 8"/>
+            <path d="M21 12a9 9 0 0 1-15 6.7L3 16"/>
+            <polyline points="3 21 3 16 8 16"/>
           </svg>
         </span>
         <span class="sb-label truncate">Sinkronkan</span>
       </button>
       <button onclick="openSettingsWithPin()" title="Pengaturan & Formula" class="sb-btn px-util-btn w-full">
-        <span class="px-icon !w-4 !h-4" aria-hidden="true">
-          <svg viewBox="0 0 16 16" fill="none" class="!w-4 !h-4">
-            <path d="M6 1h4v2h1v1h2v1h1v4h-1v1h-2v1h-1v2H6v-2H5v-1H3v-1H2V5h1V4h2V3h1V1z" fill="#141414"/>
-            <path d="M7 2h2v2h2v1h2v4h-2v1H9v2H7v-2H5V9H3V5h2V4h2V2z" fill="#CBD5E1"/>
-            <rect x="6" y="5" width="4" height="4" fill="#141414"/>
-            <rect x="7" y="6" width="2" height="2" fill="#FFD426"/>
+        <span class="px-icon !w-[18px] !h-[18px]" aria-hidden="true">
+          <svg class="ml-ico ml-gear !w-[17px] !h-[17px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
           </svg>
         </span>
         <span class="sb-label truncate">Pengaturan</span>
@@ -1359,7 +1459,7 @@
   <div class="relative z-10 flex-1 flex flex-col min-w-0 h-screen h-[100dvh] overflow-hidden">
 
   <!-- ═══ SLIM TOP BAR (JIWA RAGA HEADER) ═══ -->
-  <header class="sticky top-0 z-30 bg-[var(--background)]/95 backdrop-blur-md border-b-[2.5px] border-[#111111] dark:border-white/25 flex-shrink-0 pt-1">
+  <header class="sticky top-0 z-30 bg-[var(--background)] border-b-[2.5px] border-[#111111] dark:border-white/25 flex-shrink-0 pt-1">
     <div class="px-3 sm:px-5 py-2 sm:py-2.5 flex items-center justify-between gap-2 w-full">
       
       <div class="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
@@ -1468,7 +1568,7 @@
         </svg>
         <input id="searchInput" type="text" placeholder="Cari nama, kode, divisi, atau device... (Ctrl+K)"
           class="w-full pl-10 pr-9 py-2 text-xs sm:text-sm font-semibold rounded-full liquid-pill text-[var(--foreground)] placeholder:text-[var(--placeholder)] ios-spring"
-          oninput="filterData()" />
+          oninput="onSearchInputDebounced()" />
         <button id="clearBtn" onclick="clearSearch()" class="absolute right-2.5 w-6 h-6 rounded-full bg-[#F25019] text-white border border-[#111111] flex items-center justify-center text-xs font-bold cursor-pointer hidden">&times;</button>
       </div>
     </div>
@@ -3372,7 +3472,45 @@ function updateActiveFilterBadge() {
   }
 }
 
+const RENDER_CHUNK_SIZE = 120;
+let visibleRenderLimit = RENDER_CHUNK_SIZE;
+let searchDebounceTimer = null;
+
+function onSearchInputDebounced() {
+  const q = document.getElementById('searchInput').value.trim();
+  document.getElementById('clearBtn').classList.toggle('hidden', !q);
+  if (searchDebounceTimer) clearTimeout(searchDebounceTimer);
+  searchDebounceTimer = setTimeout(() => {
+    filterData();
+  }, 90);
+}
+
+function loadMoreRows(step) {
+  visibleRenderLimit = (step === -1)
+    ? currentDisplayItems.length
+    : Math.min(currentDisplayItems.length, visibleRenderLimit + step);
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  renderView(q);
+}
+
+function buildLoadMoreFooterHtml(shownCount, totalCount) {
+  if (totalCount <= shownCount) return '';
+  const remaining = totalCount - shownCount;
+  const nextStep = Math.min(150, remaining);
+  return `
+    <div class="px-load-more-bar">
+      <span class="font-semibold text-[var(--muted-foreground)]">
+        Menampilkan <strong class="text-[var(--foreground)] font-black">${shownCount.toLocaleString('id-ID')}</strong> dari <strong class="text-[var(--foreground)] font-black">${totalCount.toLocaleString('id-ID')}</strong> baris (mode ringan)
+      </span>
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="loadMoreRows(150)" class="px-bar px-bar-blue px-bar-sm">+${nextStep.toLocaleString('id-ID')} Baris</button>
+        <button type="button" onclick="loadMoreRows(-1)" class="px-bar px-bar-yellow px-bar-sm">Tampilkan Semua</button>
+      </div>
+    </div>`;
+}
+
 function filterData() {
+  visibleRenderLimit = RENDER_CHUNK_SIZE;
   const q = document.getElementById('searchInput').value.trim().toLowerCase();
   document.getElementById('clearBtn').classList.toggle('hidden', !q);
   const source = getActiveDataSource();
@@ -3424,12 +3562,13 @@ function renderView(q) {
 }
 
 function renderTableView(container, q) {
+  const visibleItems = currentDisplayItems.slice(0, visibleRenderLimit);
   let theadHtml='', tbodyHtml='';
   let prefixHtml = '';
   if (activeSheet==='TOTAL STOK') {
     prefixHtml = renderDivisionSummaryHtml(currentDisplayItems);
     theadHtml=`<tr><th class="w-10 text-center">No</th><th>Divisi</th><th>Nama Barang</th><th class="text-center">Satuan</th><th class="text-center">Jml Batch</th><th class="text-right">Total IN</th><th class="text-right">Total OUT</th><th class="text-right">Total Sisa Stok</th><th class="text-center">Status</th><th class="text-center w-28">Aksi</th></tr>`;
-    tbodyHtml = currentDisplayItems.map((item,idx) => {
+    tbodyHtml = visibleItems.map((item,idx) => {
       const col=divisiColors[item.divisi]||{bg:'#EDE6D4',text:'#111111'};
       const hasStock=item.stock>0;
       return `<tr class="border-b border-[#111111]/15 dark:border-white/10 transition-colors">
@@ -3447,7 +3586,7 @@ function renderTableView(container, q) {
     }).join('');
   } else if (activeSheet==='INVENTORY') {
     theadHtml=`<tr><th class="w-10 text-center">No</th><th>Divisi</th><th>Nama Barang</th><th>Kode Barang</th><th class="text-center">Satuan</th><th class="text-center">Batch Masuk</th><th class="text-right">IN</th><th class="text-right">OUT</th><th class="text-right">Sisa Stok</th><th class="text-center">Status</th><th class="text-center w-28">Aksi</th></tr>`;
-    tbodyHtml = currentDisplayItems.map((item,idx) => {
+    tbodyHtml = visibleItems.map((item,idx) => {
       const col=divisiColors[item.divisi]||{bg:'#EDE6D4',text:'#111111'};
       const hasStock=item.stock>0;
       return `<tr class="border-b border-[#111111]/15 dark:border-white/10 transition-colors">
@@ -3466,7 +3605,7 @@ function renderTableView(container, q) {
     }).join('');
   } else if (activeSheet==='FORM BARANG MASUK') {
     theadHtml=`<tr><th class="w-10 text-center">No</th><th>Kode Barang (A)</th><th>Tgl Masuk (B)</th><th>Nama Barang (C)</th><th class="text-center">Satuan (D)</th><th class="text-right">IN (E)</th><th>Divisi (F)</th><th class="text-center">Timestamp (G)</th><th class="text-center">Device (H)</th><th class="text-center w-24">Aksi</th></tr>`;
-    tbodyHtml = currentDisplayItems.map((item,idx) => {
+    tbodyHtml = visibleItems.map((item,idx) => {
       const col=divisiColors[item.divisi]||{bg:'#EDE6D4',text:'#111111'};
       return `<tr class="border-b border-[#111111]/15 dark:border-white/10 transition-colors">
         <td class="text-center font-mono text-[11px] font-bold text-[var(--muted-foreground)]">${idx+1}</td>
@@ -3483,7 +3622,7 @@ function renderTableView(container, q) {
     }).join('');
   } else if (activeSheet==='SUMMARY SR') {
     theadHtml=`<tr><th class="w-10 text-center">No</th><th>Divisi</th><th>Kode Barang</th><th>Nama Barang</th><th class="text-center">Satuan</th><th class="text-center">Batch Masuk</th><th class="text-center">Sheet Asal (Tgl SR)</th><th class="text-right">Total OUT</th></tr>`;
-    tbodyHtml = currentDisplayItems.map((item,idx) => {
+    tbodyHtml = visibleItems.map((item,idx) => {
       const col=divisiColors[item.divisi]||{bg:'#EDE6D4',text:'#111111'};
       return `<tr class="border-b border-[#111111]/15 dark:border-white/10 transition-colors">
         <td class="text-center font-mono text-[11px] font-bold text-[var(--muted-foreground)]">${idx+1}</td>
@@ -3498,7 +3637,7 @@ function renderTableView(container, q) {
     }).join('');
   } else {
     theadHtml=`<tr><th class="w-10 text-center">No</th><th>Divisi</th><th>Kode Barang (B)</th><th>Nama Barang</th><th class="text-center">Satuan</th><th class="text-center">Batch Masuk (A)</th><th class="text-right">Sisa Stok (C)</th><th class="text-right">OUT (D)</th><th class="text-center">TGL SR (E)</th><th class="text-center">Timestamp (G)</th><th class="text-center">Device (H)</th><th class="text-center w-24">Aksi</th></tr>`;
-    tbodyHtml = currentDisplayItems.map((item,idx) => {
+    tbodyHtml = visibleItems.map((item,idx) => {
       const col=divisiColors[item.divisi]||{bg:'#EDE6D4',text:'#111111'};
       return `<tr class="border-b border-[#111111]/15 dark:border-white/10 transition-colors">
         <td class="text-center font-mono text-[11px] font-bold text-[var(--muted-foreground)]">${idx+1}</td>
@@ -3526,7 +3665,8 @@ function renderTableView(container, q) {
           <tbody class="divide-y divide-[#111111]/15">${tbodyHtml}</tbody>
         </table>
       </div>
-    </div>`;
+    </div>
+    ${buildLoadMoreFooterHtml(visibleItems.length, currentDisplayItems.length)}`;
   syncUniformDivisiBadgeWidth(container);
 }
 
@@ -3534,26 +3674,38 @@ function syncUniformDivisiBadgeWidth(scopeEl) {
   const root = scopeEl || document;
   const badges = root.querySelectorAll('.table-dense td .liquid-badge');
   if (!badges.length) return;
+  // Measure only ONE badge per unique divisi text to prevent layout thrashing
+  const samples = [];
+  const seen = new Set();
+  for (let i = 0; i < badges.length; i++) {
+    const label = badges[i].textContent;
+    if (!seen.has(label)) {
+      seen.add(label);
+      samples.push(badges[i]);
+    }
+  }
   let maxW = 0;
-  badges.forEach(b => {
-    b.style.width = 'auto';
-    b.style.minWidth = '0px';
-    const w = Math.ceil(b.getBoundingClientRect().width);
+  for (let i = 0; i < samples.length; i++) {
+    samples[i].style.width = 'auto';
+    samples[i].style.minWidth = '0px';
+  }
+  for (let i = 0; i < samples.length; i++) {
+    const w = Math.ceil(samples[i].getBoundingClientRect().width);
     if (w > maxW) maxW = w;
-  });
-  // Add small padding buffer so even slight font-load shifts stay on one crisp line
+  }
   const finalW = Math.max(maxW + 6, 96);
   const tableEl = root.querySelector('.table-dense');
   if (tableEl) tableEl.style.setProperty('--divisi-badge-w', finalW + 'px');
-  badges.forEach(b => {
-    b.style.width = '';
-    b.style.minWidth = '';
-  });
+  for (let i = 0; i < samples.length; i++) {
+    samples[i].style.width = '';
+    samples[i].style.minWidth = '';
+  }
 }
 
 function renderCardGridView(container, q) {
+  const visibleItems = currentDisplayItems.slice(0, visibleRenderLimit);
   const prefixHtml = activeSheet==='TOTAL STOK' ? renderDivisionSummaryHtml(currentDisplayItems) : '';
-  const cardsHtml = currentDisplayItems.map((item,idx) => {
+  const cardsHtml = visibleItems.map((item,idx) => {
     const col=divisiColors[item.divisi]||{bg:'#EDE6D4',text:'#111111'};
     const sel=selectedIndices.has(idx);
     if (activeSheet==='TOTAL STOK') {
@@ -3638,7 +3790,7 @@ function renderCardGridView(container, q) {
       </div>`;
     }
   }).join('');
-  container.innerHTML = `${prefixHtml}<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-3.5">${cardsHtml}</div>`;
+  container.innerHTML = `${prefixHtml}<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-3.5">${cardsHtml}</div>${buildLoadMoreFooterHtml(visibleItems.length, currentDisplayItems.length)}`;
 }
 
 function updateStats() {
