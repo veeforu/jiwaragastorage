@@ -6,7 +6,7 @@
   <title>Jiwa Raga — Inventory & Store Requisition System (SR1 - SR31)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,600;1,600&family=Poppins:wght@700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,600;1,600&family=Chakra+Petch:wght@600;700&family=Poppins:wght@700;800;900&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script>tailwind.config = { darkMode: "class" };</script>
   <style>
@@ -605,6 +605,581 @@
       }
       .jr-led-sec { display: none; }
     }
+
+    /* ═══ PIXEL-ART RETRO BEVEL UI (INSPIRED BY REFERENCE) ═══ */
+    .font-pixel {
+      font-family: 'Chakra Petch', 'Fredoka', ui-monospace, monospace;
+      letter-spacing: 0.02em;
+    }
+
+    .px-bar {
+      --px-main: #F7B500;
+      --px-top: #FFD426;
+      --px-shine: #FFF08A;
+      --px-bottom: #C97D00;
+      --px-badge-bg: #D98200;
+      --px-badge-border: #1A1200;
+      --px-outline: #141414;
+      --px-shadow: rgba(20, 20, 20, 0.24);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      padding: 8px 10px;
+      border: 0;
+      border-radius: 3px;
+      color: #FFFFFF !important;
+      font-family: 'Chakra Petch', 'Fredoka', monospace;
+      font-weight: 800;
+      font-size: 13.5px;
+      line-height: 1;
+      text-shadow:
+        0 2px 0 rgba(0, 0, 0, 0.42),
+        1px 1px 0 rgba(0, 0, 0, 0.25),
+        -1px 1px 0 rgba(0, 0, 0, 0.22);
+      background: linear-gradient(180deg, var(--px-top) 0%, var(--px-top) 36%, var(--px-main) 36%, var(--px-main) 78%, var(--px-bottom) 78%, var(--px-bottom) 100%);
+      box-shadow:
+        /* Top & bottom stepped pixel outline */
+        0 -2.5px 0 0 var(--px-outline),
+        0  2.5px 0 0 var(--px-outline),
+        -2.5px 0 0 0 var(--px-outline),
+         2.5px 0 0 0 var(--px-outline),
+        /* Inner corner pixel fill */
+        -1.5px -1.5px 0 0 var(--px-outline),
+         1.5px -1.5px 0 0 var(--px-outline),
+        -1.5px  1.5px 0 0 var(--px-outline),
+         1.5px  1.5px 0 0 var(--px-outline),
+        /* Crisp inner top bevel highlight */
+        inset 0 2px 0 0 var(--px-shine),
+        /* Crisp inner bottom bevel shade */
+        inset 0 -3px 0 0 var(--px-bottom),
+        /* Subtle side inner edges */
+        inset 2px 0 0 0 rgba(255, 255, 255, 0.22),
+        inset -2px 0 0 0 rgba(0, 0, 0, 0.14),
+        /* Stepped pixel drop shadow */
+        4px 5px 0 0 var(--px-shadow);
+      cursor: pointer;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.12s ease;
+      image-rendering: pixelated;
+    }
+
+    /* Pixel dotted top-edge shine trail like reference */
+    .px-bar::before {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 10px;
+      right: 36px;
+      height: 2px;
+      pointer-events: none;
+      background-image:
+        linear-gradient(90deg, rgba(255, 255, 255, 0.85) 0 42%, transparent 42% 46%,
+          rgba(255, 255, 255, 0.85) 46% 49%, transparent 49% 52%,
+          rgba(255, 255, 255, 0.85) 52% 55%, transparent 55% 58%,
+          rgba(255, 255, 255, 0.72) 58% 61%, transparent 61% 100%);
+      opacity: 0.75;
+    }
+
+    .px-bar:hover {
+      filter: brightness(1.06);
+      transform: translate(-1px, -1px);
+      box-shadow:
+        0 -2.5px 0 0 var(--px-outline),
+        0  2.5px 0 0 var(--px-outline),
+        -2.5px 0 0 0 var(--px-outline),
+         2.5px 0 0 0 var(--px-outline),
+        -1.5px -1.5px 0 0 var(--px-outline),
+         1.5px -1.5px 0 0 var(--px-outline),
+        -1.5px  1.5px 0 0 var(--px-outline),
+         1.5px  1.5px 0 0 var(--px-outline),
+        inset 0 2px 0 0 var(--px-shine),
+        inset 0 -3px 0 0 var(--px-bottom),
+        inset 2px 0 0 0 rgba(255, 255, 255, 0.3),
+        inset -2px 0 0 0 rgba(0, 0, 0, 0.14),
+        5px 6px 0 0 var(--px-shadow);
+    }
+
+    .px-bar:active {
+      transform: translate(2px, 2px);
+      box-shadow:
+        0 -2.5px 0 0 var(--px-outline),
+        0  2.5px 0 0 var(--px-outline),
+        -2.5px 0 0 0 var(--px-outline),
+         2.5px 0 0 0 var(--px-outline),
+        -1.5px -1.5px 0 0 var(--px-outline),
+         1.5px -1.5px 0 0 var(--px-outline),
+        -1.5px  1.5px 0 0 var(--px-outline),
+         1.5px  1.5px 0 0 var(--px-outline),
+        inset 0 2px 0 0 rgba(0, 0, 0, 0.12),
+        inset 0 -1px 0 0 var(--px-bottom),
+        2px 2px 0 0 var(--px-shadow);
+    }
+
+    .px-bar.is-active {
+      filter: brightness(1.04);
+      transform: translate(-1px, -1px);
+      box-shadow:
+        0 -2.5px 0 0 var(--px-outline),
+        0  2.5px 0 0 var(--px-outline),
+        -2.5px 0 0 0 var(--px-outline),
+         2.5px 0 0 0 var(--px-outline),
+        -1.5px -1.5px 0 0 var(--px-outline),
+         1.5px -1.5px 0 0 var(--px-outline),
+        -1.5px  1.5px 0 0 var(--px-outline),
+         1.5px  1.5px 0 0 var(--px-outline),
+        0 0 0 4.5px #FFD426,
+        inset 0 2px 0 0 var(--px-shine),
+        inset 0 -3px 0 0 var(--px-bottom),
+        5px 6px 0 0 var(--px-shadow);
+    }
+    html.dark .px-bar {
+      --px-outline: #050914;
+      --px-shadow: rgba(0, 0, 0, 0.52);
+    }
+    html.dark .px-bar.is-active {
+      box-shadow:
+        0 -2.5px 0 0 var(--px-outline),
+        0  2.5px 0 0 var(--px-outline),
+        -2.5px 0 0 0 var(--px-outline),
+         2.5px 0 0 0 var(--px-outline),
+        -1.5px -1.5px 0 0 var(--px-outline),
+         1.5px -1.5px 0 0 var(--px-outline),
+        -1.5px  1.5px 0 0 var(--px-outline),
+         1.5px  1.5px 0 0 var(--px-outline),
+        0 0 0 4px #FFFFFF,
+        inset 0 2px 0 0 var(--px-shine),
+        inset 0 -3px 0 0 var(--px-bottom),
+        5px 6px 0 0 var(--px-shadow);
+    }
+
+    /* Reference Color Themes */
+    .px-bar-yellow {
+      --px-top: #FFC814;
+      --px-main: #EE9B00;
+      --px-shine: #FFEE85;
+      --px-bottom: #B86B00;
+      --px-badge-bg: #C47000;
+      --px-badge-border: #1A1200;
+    }
+    .px-bar-green {
+      --px-top: #3BBF24;
+      --px-main: #239A1A;
+      --px-shine: #8AE86B;
+      --px-bottom: #14630E;
+      --px-badge-bg: #116D15;
+      --px-badge-border: #0C2E08;
+    }
+    .px-bar-blue {
+      --px-top: #18B2E0;
+      --px-main: #068AB8;
+      --px-shine: #7EE3FF;
+      --px-bottom: #045C87;
+      --px-badge-bg: #0D509F;
+      --px-badge-border: #072245;
+    }
+    .px-bar-red {
+      --px-top: #F23829;
+      --px-main: #D21D13;
+      --px-shine: #FF8770;
+      --px-bottom: #8E110B;
+      --px-badge-bg: #A8140E;
+      --px-badge-border: #330604;
+    }
+
+    /* Recessed Pixel Count Badge inside each bar */
+    .px-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 3px;
+      background: var(--px-badge-bg);
+      color: #FFFFFF;
+      font-family: 'Chakra Petch', ui-monospace, monospace;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+      box-shadow:
+        0 -2px 0 0 var(--px-badge-border),
+        0  2px 0 0 var(--px-badge-border),
+        -2px 0 0 0 var(--px-badge-border),
+         2px 0 0 0 var(--px-badge-border),
+        inset 0 2px 0 0 rgba(0, 0, 0, 0.24),
+        inset 0 -1px 0 0 rgba(255, 255, 255, 0.16);
+      text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+    }
+
+    .px-icon {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      image-rendering: pixelated;
+    }
+    .px-icon svg {
+      width: 22px;
+      height: 22px;
+      shape-rendering: crispEdges;
+    }
+
+    /* Compact variant for header action buttons */
+    .px-bar-sm {
+      width: auto;
+      padding: 7px 12px;
+      font-size: 12px;
+      gap: 6px;
+      box-shadow:
+        0 -2px 0 0 var(--px-outline),
+        0  2px 0 0 var(--px-outline),
+        -2px 0 0 0 var(--px-outline),
+         2px 0 0 0 var(--px-outline),
+        -1px -1px 0 0 var(--px-outline),
+         1px -1px 0 0 var(--px-outline),
+        -1px  1px 0 0 var(--px-outline),
+         1px  1px 0 0 var(--px-outline),
+        inset 0 2px 0 0 var(--px-shine),
+        inset 0 -2px 0 0 var(--px-bottom),
+        3px 3px 0 0 var(--px-shadow);
+    }
+    .px-bar-sm::before {
+      left: 6px;
+      right: 14px;
+      top: 2px;
+    }
+
+    /* Collapsed sidebar adjustment for pixel bars */
+    #leftSidebar.sidebar-collapsed .px-bar {
+      padding: 8px 0;
+      justify-content: center;
+      width: 44px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    #leftSidebar.sidebar-collapsed .px-bar::before {
+      left: 6px;
+      right: 6px;
+    }
+    #leftSidebar.sidebar-collapsed .px-badge {
+      display: none;
+    }
+
+    /* Slightly roomier sidebar nav so pixel borders & shadows never clip */
+    .px-nav-stack {
+      padding: 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    /* ═══ GLOBAL RETRO PIXEL-ART UI OVERLAY ═══ */
+    .px-util-btn {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 10px;
+      border-radius: 3px;
+      font-family: 'Chakra Petch', 'Fredoka', monospace;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--foreground);
+      background: var(--card);
+      border: 2px solid #141414;
+      box-shadow: inset 0 2px 0 rgba(255,255,255,0.65), inset 0 -2px 0 rgba(0,0,0,0.08), 2px 2px 0 #141414;
+      cursor: pointer;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.08s ease;
+    }
+    html.dark .px-util-btn {
+      background: #1B336B;
+      border-color: rgba(251, 247, 238, 0.8);
+      box-shadow: inset 0 2px 0 rgba(255,255,255,0.12), inset 0 -2px 0 rgba(0,0,0,0.3), 2px 2px 0 #050914;
+    }
+    .px-util-btn:hover {
+      background: #FFD426;
+      color: #111111;
+      transform: translate(-1px, -1px);
+      box-shadow: inset 0 2px 0 #FFF399, inset 0 -2px 0 #C87B00, 3px 3px 0 #141414;
+    }
+    .px-util-btn:active {
+      transform: translate(1.5px, 1.5px);
+      box-shadow: 1px 1px 0 #141414;
+    }
+    #leftSidebar.sidebar-collapsed .px-util-btn {
+      justify-content: center;
+      padding: 7px 0;
+      width: 44px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Convert rounded glass surfaces into crisp beveled pixel-art frames */
+    #leftSidebar {
+      border-radius: 6px !important;
+      border: 2.5px solid #141414 !important;
+      box-shadow: 5px 5px 0 rgba(20, 20, 20, 0.25) !important;
+    }
+    #leftSidebar .sb-header {
+      position: relative;
+      background: linear-gradient(180deg, #1655B8 0%, #1655B8 40%, #0E4194 40%, #0E4194 82%, #092E6B 82%, #092E6B 100%) !important;
+      box-shadow: inset 0 2px 0 rgba(130, 190, 255, 0.55);
+    }
+    #leftSidebar .sb-header::before {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 10px;
+      right: 48px;
+      height: 2px;
+      pointer-events: none;
+      background-image: linear-gradient(90deg, rgba(255,255,255,0.6) 0 38%, transparent 38% 43%, rgba(255,255,255,0.6) 43% 47%, transparent 47% 100%);
+    }
+    #sidebarLogoBtn, #sidebarToggleBtn {
+      border-radius: 4px !important;
+    }
+
+    /* Cards & Glass Containers -> Pixel Beveled Frames */
+    .ios-glass {
+      border-radius: 6px !important;
+      border: 2.5px solid #141414 !important;
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.72), inset 0 -3px 0 rgba(0, 0, 0, 0.06), 4px 4px 0 rgba(20, 20, 20, 0.22) !important;
+    }
+    html.dark .ios-glass {
+      border: 2.5px solid rgba(251, 247, 238, 0.85) !important;
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.14), inset 0 -3px 0 rgba(0, 0, 0, 0.35), 4px 4px 0 #050914 !important;
+    }
+
+    .ios-glass-strong {
+      border-radius: 6px !important;
+      border: 3px solid #141414 !important;
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.65), 6px 6px 0 rgba(20, 20, 20, 0.32) !important;
+    }
+    html.dark .ios-glass-strong {
+      border: 3px solid #FBF7EE !important;
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.16), 6px 6px 0 #050914 !important;
+    }
+
+    /* Action Pills, Search Input & Selects -> Crisp Pixel Rectangles */
+    .liquid-pill {
+      border-radius: 4px !important;
+      border: 2px solid #141414 !important;
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.78), inset 0 -2px 0 rgba(0, 0, 0, 0.10), 2.5px 2.5px 0 rgba(20, 20, 20, 0.28) !important;
+    }
+    html.dark .liquid-pill {
+      border: 2px solid rgba(251, 247, 238, 0.8) !important;
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.14), inset 0 -2px 0 rgba(0, 0, 0, 0.35), 2.5px 2.5px 0 #050914 !important;
+    }
+
+    .liquid-pill-accent {
+      border-radius: 4px !important;
+      background: linear-gradient(180deg, #FF6B35 0%, #FF6B35 38%, #F25019 38%, #F25019 80%, #B83307 80%, #B83307 100%) !important;
+      border: 2px solid #141414 !important;
+      box-shadow: inset 0 2px 0 #FFA07A, inset 0 -2px 0 #9A2904, 3px 3px 0 rgba(20, 20, 20, 0.32) !important;
+      font-family: 'Chakra Petch', 'Fredoka', monospace;
+      font-weight: 700;
+      text-shadow: 0 1.5px 0 rgba(0,0,0,0.35);
+    }
+
+    .liquid-pill-success {
+      border-radius: 4px !important;
+      background: linear-gradient(180deg, #FFE047 0%, #FFE047 38%, #FFD426 38%, #FFD426 80%, #C88C00 80%, #C88C00 100%) !important;
+      border: 2px solid #141414 !important;
+      box-shadow: inset 0 2px 0 #FFF7B2, inset 0 -2px 0 #B37700, 3px 3px 0 rgba(20, 20, 20, 0.30) !important;
+      font-family: 'Chakra Petch', 'Fredoka', monospace;
+      font-weight: 700;
+    }
+
+    #headerSrBadge {
+      border-radius: 4px !important;
+      font-family: 'Chakra Petch', 'Fredoka', monospace !important;
+      background: linear-gradient(180deg, #1655B8 0%, #1655B8 40%, #0E4194 40%, #0E4194 80%, #082B66 80%, #082B66 100%) !important;
+      box-shadow: inset 0 1.5px 0 #6BB2FF, 2.5px 2.5px 0 rgba(20, 20, 20, 0.32) !important;
+      letter-spacing: 0.04em;
+    }
+
+    #bgSyncPill {
+      border-radius: 4px !important;
+      font-family: 'Chakra Petch', monospace !important;
+      box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.4), 2.5px 2.5px 0 rgba(20,20,20,0.32) !important;
+    }
+
+    /* Pixel-Art Table Header & Division Summary Cards */
+    .table-dense thead {
+      background: linear-gradient(180deg, #1655B8 0%, #1655B8 42%, #0E4194 42%, #0E4194 84%, #082B66 84%, #082B66 100%) !important;
+    }
+    .table-dense th {
+      font-family: 'Chakra Petch', 'Fredoka', monospace !important;
+      font-size: 11.5px !important;
+      letter-spacing: 0.04em !important;
+      text-shadow: 0 1.5px 0 rgba(0, 0, 0, 0.35);
+      border-right: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .table-dense th:last-child { border-right: none; }
+
+    /* Retro Pixel Card Header Shine & Radius */
+    .ios-card-fluid {
+      border-radius: 5px !important;
+    }
+    .ios-card-fluid > div:first-child {
+      position: relative;
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.55), inset 0 -2px 0 rgba(0, 0, 0, 0.18);
+      font-family: 'Chakra Petch', 'Fredoka', monospace;
+      letter-spacing: 0.03em;
+    }
+    .ios-card-fluid > div:first-child::before {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 8px;
+      width: 36%;
+      height: 2px;
+      pointer-events: none;
+      background-image: linear-gradient(90deg, rgba(255,255,255,0.72) 0 55%, transparent 55% 65%, rgba(255,255,255,0.65) 65% 75%, transparent 75% 84%, rgba(255,255,255,0.55) 84% 92%, transparent 92%);
+    }
+
+    /* Pixel-Art Badges & Filter Selects */
+    .liquid-badge, .validation-select {
+      border-radius: 4px !important;
+      font-family: 'Chakra Petch', 'Inter', monospace;
+    }
+    .validation-select {
+      font-family: 'Inter', system-ui, sans-serif;
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.55), 2px 2px 0 rgba(20, 20, 20, 0.18);
+    }
+
+    /* Modal Headers with retro pixel shine stripe */
+    .responsive-modal-box > div:nth-child(2) {
+      position: relative;
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.45), inset 0 -3px 0 rgba(0, 0, 0, 0.16);
+    }
+    .responsive-modal-box > div:nth-child(2) h2,
+    .responsive-modal-box > div:nth-child(2) h3 {
+      font-family: 'Chakra Petch', 'Fredoka', monospace !important;
+      letter-spacing: 0.02em;
+    }
+    .responsive-modal-box input,
+    .responsive-modal-box select,
+    .responsive-modal-box textarea {
+      border-radius: 4px !important;
+      box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.08);
+    }
+    #modal-pin .grid button {
+      border-radius: 5px !important;
+      font-family: 'Chakra Petch', monospace !important;
+      font-size: 20px !important;
+    }
+
+    /* Mobile Bottom Dock -> Retro Pixel Bar */
+    .fixed.bottom-2\.5.z-40 {
+      border-radius: 6px !important;
+    }
+    #bigCenterBtn {
+      border-radius: 6px !important;
+      background: linear-gradient(180deg, #FF6B35 0%, #FF6B35 38%, #F25019 38%, #F25019 80%, #B83307 80%, #B83307 100%) !important;
+      box-shadow: inset 0 2px 0 #FFA07A, 3px 4px 0 rgba(20, 20, 20, 0.42) !important;
+    }
+
+    /* Toasts & Empty State Icon */
+    .toast {
+      border-radius: 5px !important;
+      font-family: 'Chakra Petch', 'Inter', monospace !important;
+      box-shadow: inset 0 2px 0 rgba(255,255,255,0.45), 3px 3px 0 rgba(20,20,20,0.38) !important;
+    }
+    #emptyState > div:first-child {
+      border-radius: 6px !important;
+      box-shadow: inset 0 3px 0 #FFF399, inset 0 -3px 0 #C87B00, 4px 4px 0 rgba(20,20,20,0.28) !important;
+    }
+
+    /* Keep header LED clock beveled border cohesive */
+    .jr-led-clock {
+      border-radius: 5px !important;
+      border-width: 2.5px !important;
+      box-shadow: inset 0 2px 0 rgba(255,255,255,0.14), 3px 3px 0 rgba(20,20,20,0.32) !important;
+    }
+
+    /* Header utility button font match */
+    #viewModeBtn, #filterToggleBtn, #adminModeBtn {
+      font-family: 'Chakra Petch', 'Fredoka', monospace;
+      font-weight: 700;
+    }
+    /* Crisp search input */
+    #searchInput {
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    /* ═══ PIXEL-ART STATUS BADGES (ADA STOK / HABIS / SR TAG) ═══ */
+    .px-status-ok,
+    .px-status-empty,
+    .px-sr-tag,
+    .px-invalid-tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: 3px !important;
+      font-family: 'Chakra Petch', 'Inter', monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      border: 1.5px solid #141414 !important;
+    }
+    .px-status-ok {
+      color: #FFFFFF !important;
+      background: linear-gradient(180deg, #3BBF24 0%, #3BBF24 40%, #239A1A 40%, #239A1A 80%, #14630E 80%, #14630E 100%);
+      text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+      box-shadow: inset 0 1.5px 0 #8AE86B, inset 0 -1.5px 0 #14630E, 2px 2px 0 rgba(20, 20, 20, 0.28);
+    }
+    .px-status-empty {
+      color: #FFFFFF !important;
+      background: linear-gradient(180deg, #F23829 0%, #F23829 40%, #D21D13 40%, #D21D13 80%, #8E110B 80%, #8E110B 100%);
+      text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+      box-shadow: inset 0 1.5px 0 #FF8770, inset 0 -1.5px 0 #8E110B, 2px 2px 0 rgba(20, 20, 20, 0.28);
+    }
+    .px-sr-tag {
+      color: #FFFFFF !important;
+      background: linear-gradient(180deg, #FF6B35 0%, #FF6B35 40%, #F25019 40%, #F25019 80%, #B83307 80%, #B83307 100%);
+      text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+      box-shadow: inset 0 1.5px 0 #FFA07A, 2px 2px 0 rgba(20, 20, 20, 0.26);
+    }
+    .px-invalid-tag {
+      color: #FFFFFF !important;
+      background: linear-gradient(180deg, #EF4444 0%, #DC2626 75%, #991B1B 100%);
+      box-shadow: inset 0 1.5px 0 #FCA5A5, 1.5px 1.5px 0 rgba(20, 20, 20, 0.26);
+    }
+    /* Make card header status pills crisp pixel boxes too */
+    .ios-card-fluid > div:first-child span:last-child {
+      border-radius: 3px !important;
+      font-family: 'Chakra Petch', monospace;
+    }
+
+    /* ═══ UNIFORM WIDTH PIXEL DIVISI BADGES IN TABLE ═══ */
+    .table-dense td .liquid-badge {
+      width: var(--divisi-badge-w, 118px);
+      min-width: var(--divisi-badge-w, 118px);
+      max-width: 100%;
+      padding: 4px 8px;
+      border-radius: 3px !important;
+      white-space: nowrap;
+      text-align: center;
+      font-family: 'Chakra Petch', 'Inter', monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      border: 1.5px solid #141414 !important;
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.48),
+        inset 0 -1.5px 0 rgba(0, 0, 0, 0.18),
+        2px 2px 0 rgba(20, 20, 20, 0.28) !important;
+    }
   </style>
   <script>
     (function() {
@@ -621,7 +1196,7 @@
 
 
   <!-- ═══ FLOATING LEFT SIDEBAR RAIL (JIWA RAGA ARCADE STYLE) ═══ -->
-  <aside id="leftSidebar" class="hidden md:flex flex-col w-56 my-3 ml-3 rounded-3xl ios-glass flex-shrink-0 z-30 select-none overflow-hidden text-[var(--foreground)]">
+  <aside id="leftSidebar" class="hidden md:flex flex-col w-60 my-3 ml-3 rounded-3xl ios-glass flex-shrink-0 z-30 select-none overflow-hidden text-[var(--foreground)]">
     <div class="sb-header px-3 py-3 flex items-center justify-between gap-2 bg-[#0E4194] text-white border-b-[2.5px] border-[#111111]">
       <div class="flex items-center gap-2.5 min-w-0">
         <button type="button" id="sidebarLogoBtn" onclick="onSidebarLogoClick()" class="relative w-9 h-9 rounded-xl overflow-hidden flex-shrink-0 border-2 border-[#111111] shadow-[2px_2px_0px_#111111] ios-spring" title="Perluas Sidebar">
@@ -640,50 +1215,140 @@
       </button>
     </div>
 
-    <nav class="flex-1 p-2.5 space-y-2 overflow-y-auto scrollbar-hide">
-      <button onclick="switchSheet('INVENTORY')" id="dtab-INVENTORY" title="INVENTORY" class="sb-btn w-full px-3 py-2.5 rounded-2xl text-xs font-extrabold ios-spring cursor-pointer flex items-center gap-2.5 liquid-pill-accent">
-        <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
-        <span class="sb-label truncate">INVENTORY</span>
+    <nav class="flex-1 px-nav-stack overflow-y-auto scrollbar-hide">
+      <!-- 1. Yellow Pixel Bar: INVENTORY (Messages-style bubble/box icon) -->
+      <button onclick="switchSheet('INVENTORY')" id="dtab-INVENTORY" title="INVENTORY" class="sb-btn px-bar px-bar-yellow is-active">
+        <span class="flex items-center gap-2 min-w-0">
+          <span class="px-icon" aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="none">
+              <path d="M6 1h4v1h2v1h2v1h1v8h-1v1h-2v1h-2v1H6v-1H4v-1H2v-1H1V4h1V3h2V2h2V1z" fill="#141414"/>
+              <path d="M6 2h4v1h2v1h1v1L8 7.5 3 5V4h1V3h2V2z" fill="#FFE082"/>
+              <path d="M2 5.5L7.5 8v5.5L4 12v-1H2V5.5z" fill="#FFFDF2"/>
+              <path d="M14 5.5L8.5 8v5.5L12 12v-1h2V5.5z" fill="#E6D8B8"/>
+              <path d="M7.5 8h1v5.5h-1z" fill="#141414"/>
+              <path d="M5 3.2L10.5 6v2L9.2 8.5v-2L4 3.8l1-.6z" fill="#D97706"/>
+              <rect x="3" y="9" width="2" height="1" fill="#A1887F"/>
+            </svg>
+          </span>
+          <span class="sb-label truncate">Inventory</span>
+        </span>
+        <span id="badge-INVENTORY" class="px-badge">0</span>
       </button>
 
-      <button onclick="switchSheet('TOTAL STOK')" id="dtab-TOTALSTOK" title="TOTAL STOK" class="sb-btn w-full px-3 py-2.5 rounded-2xl text-xs font-extrabold ios-spring cursor-pointer flex items-center gap-2.5 hover:bg-[var(--content)] text-slate-700 dark:text-zinc-200 border-2 border-transparent hover:border-[#111111]">
-        <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
-        <span class="sb-label truncate">TOTAL STOK</span>
+      <!-- 2. Green Pixel Bar: TOTAL STOK (Tasks-style bubble/grid icon) -->
+      <button onclick="switchSheet('TOTAL STOK')" id="dtab-TOTALSTOK" title="TOTAL STOK" class="sb-btn px-bar px-bar-green">
+        <span class="flex items-center gap-2 min-w-0">
+          <span class="px-icon" aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="none">
+              <rect x="1" y="1" width="6" height="6" fill="#141414"/>
+              <rect x="2" y="2" width="4" height="4" fill="#FFFDF2"/>
+              <rect x="2" y="5" width="4" height="1" fill="#C8E6C9"/>
+              <rect x="9" y="1" width="6" height="6" fill="#141414"/>
+              <rect x="10" y="2" width="4" height="4" fill="#FFD426"/>
+              <rect x="10" y="5" width="4" height="1" fill="#E69A00"/>
+              <rect x="1" y="9" width="6" height="6" fill="#141414"/>
+              <rect x="2" y="10" width="4" height="4" fill="#FFD426"/>
+              <rect x="2" y="13" width="4" height="1" fill="#E69A00"/>
+              <rect x="9" y="9" width="6" height="6" fill="#141414"/>
+              <rect x="10" y="10" width="4" height="4" fill="#FFFDF2"/>
+              <rect x="10" y="13" width="4" height="1" fill="#C8E6C9"/>
+            </svg>
+          </span>
+          <span class="sb-label truncate">Total Stok</span>
+        </span>
+        <span id="badge-TOTALSTOK" class="px-badge">0</span>
       </button>
 
-      <button onclick="switchSheet('SUMMARY SR')" id="dtab-SUMMARY" title="SUMMARY SR" class="sb-btn w-full px-3 py-2.5 rounded-2xl text-xs font-extrabold ios-spring cursor-pointer flex items-center gap-2.5 hover:bg-[var(--content)] text-slate-700 dark:text-zinc-200 border-2 border-transparent hover:border-[#111111]">
-        <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
-        <span class="sb-label truncate">SUMMARY SR</span>
+      <!-- 3. Blue Pixel Bar: SUMMARY SR (Alerts-style golden star icon) -->
+      <button onclick="switchSheet('SUMMARY SR')" id="dtab-SUMMARY" title="SUMMARY SR" class="sb-btn px-bar px-bar-blue">
+        <span class="flex items-center gap-2 min-w-0">
+          <span class="px-icon" aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="none">
+              <path d="M1 13h14v2H1v-2z" fill="#141414"/>
+              <rect x="2" y="8" width="4" height="6" fill="#141414"/>
+              <rect x="3" y="9" width="2" height="4" fill="#FFFDF2"/>
+              <rect x="6" y="4" width="4" height="10" fill="#141414"/>
+              <rect x="7" y="5" width="2" height="8" fill="#FFD426"/>
+              <rect x="7" y="5" width="2" height="2" fill="#FFF59D"/>
+              <rect x="10" y="1" width="4" height="13" fill="#141414"/>
+              <rect x="11" y="2" width="2" height="11" fill="#B9D256"/>
+              <rect x="11" y="2" width="2" height="2" fill="#E6F5A3"/>
+              <rect x="2" y="13.5" width="12" height="0.8" fill="#FFFDF2"/>
+            </svg>
+          </span>
+          <span class="sb-label truncate">Summary SR</span>
+        </span>
+        <span id="badge-SUMMARY" class="px-badge">0</span>
       </button>
 
-      <button onclick="switchSheet('FORM BARANG MASUK')" id="dtab-FORM" title="FORM MASUK" class="sb-btn w-full px-3 py-2.5 rounded-2xl text-xs font-extrabold ios-spring cursor-pointer flex items-center gap-2.5 hover:bg-[var(--content)] text-slate-700 dark:text-zinc-200 border-2 border-transparent hover:border-[#111111]">
-        <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-        <span class="sb-label truncate">FORM MASUK</span>
+      <!-- 4. Red Pixel Bar: FORM MASUK (Piverts-style white pixel play/arrow icon) -->
+      <button onclick="switchSheet('FORM BARANG MASUK')" id="dtab-FORM" title="FORM MASUK" class="sb-btn px-bar px-bar-red">
+        <span class="flex items-center gap-2 min-w-0">
+          <span class="px-icon" aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="none">
+              <path d="M6 1h4v4h3v2h-1v1h-1v1h-1v1H6V9H5V8H4V7H3V5h3V1z" fill="#141414"/>
+              <path d="M7 2h2v4h2v1h-1v1H9v1H7V8H6V7H5V6h2V2z" fill="#FFD426"/>
+              <rect x="7" y="2" width="1" height="4" fill="#FFF59D"/>
+              <path d="M1 9h3v2h8V9h3v6H1V9z" fill="#141414"/>
+              <path d="M2 10h1v2h10v-2h1v4H2v-4z" fill="#FFFDF2"/>
+              <rect x="2" y="13" width="12" height="1" fill="#DDD6C8"/>
+            </svg>
+          </span>
+          <span class="sb-label truncate">Form Masuk</span>
+        </span>
+        <span id="badge-FORM" class="px-badge">0</span>
       </button>
 
-      <div class="pt-2.5 mt-2.5 border-t-2 border-dashed border-[var(--border)]/30 space-y-2">
-        <p class="sb-full-only px-2 text-[10px] font-black uppercase tracking-wider text-[#F25019] dark:text-[#FFD426]">Store Requisition</p>
+      <div class="pt-3 mt-1 border-t-2 border-dashed border-[var(--border)]/30 space-y-2.5">
+        <p class="sb-full-only px-1 text-[10px] font-pixel font-bold uppercase tracking-wider text-[#F25019] dark:text-[#FFD426]">Store Requisition</p>
         <div class="sb-full-only relative">
-          <select id="desktopSrDropdown" onchange="if(this.value) switchSheet(this.value)" class="w-full pl-3 pr-7 py-2 text-xs font-extrabold rounded-2xl liquid-pill text-[var(--foreground)] appearance-none cursor-pointer ios-spring">
+          <select id="desktopSrDropdown" onchange="if(this.value) switchSheet(this.value)" class="w-full pl-3 pr-7 py-2 text-xs font-extrabold rounded-xl liquid-pill text-[var(--foreground)] appearance-none cursor-pointer ios-spring">
             <option value="">Pilih SR (1-31)</option>
           </select>
           <svg class="absolute right-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[var(--foreground)] pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
         </div>
 
-        <button onclick="jumpToTodaySr()" title="Buka SR Hari Ini" class="sb-btn w-full px-3 py-2 rounded-2xl text-xs font-extrabold bg-[#FFD426] text-[#111111] border-2 border-[#111111] shadow-[2.5px_2.5px_0px_#111111] cursor-pointer ios-spring flex items-center gap-2.5">
-          <svg class="w-4 h-4 text-[#F25019] flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-          <span class="sb-label truncate">SR Hari Ini</span>
+        <button onclick="jumpToTodaySr()" title="Buka SR Hari Ini" class="sb-btn px-bar px-bar-yellow !py-2">
+          <span class="flex items-center gap-2 min-w-0">
+            <span class="px-icon !w-5 !h-5" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none">
+                <path d="M2 3h12v11H2V3z" fill="#141414"/>
+                <path d="M3 6h10v7H3V6z" fill="#FFFDF2"/>
+                <path d="M3 4h10v2H3V4z" fill="#F25019"/>
+                <rect x="4" y="2" width="2" height="2" fill="#141414"/>
+                <rect x="10" y="2" width="2" height="2" fill="#141414"/>
+                <rect x="5" y="8" width="2" height="2" fill="#F25019"/>
+                <rect x="9" y="8" width="2" height="2" fill="#0E4194"/>
+              </svg>
+            </span>
+            <span class="sb-label truncate text-[12.5px]">SR Hari Ini</span>
+          </span>
+          <span id="badge-TODAY-SR" class="px-badge !h-[18px] !min-w-[26px] !text-[10.5px]">SR</span>
         </button>
       </div>
     </nav>
 
     <div class="p-2.5 border-t-2 border-[#111111]/15 dark:border-white/15 space-y-1.5 bg-[var(--content)]/50">
-      <button onclick="quickSyncSheets()" title="Sinkronkan Google Sheets" class="sb-btn w-full px-3 py-2 rounded-xl text-xs font-bold text-[var(--foreground)] hover:bg-[#FFD426] hover:text-[#111111] cursor-pointer ios-spring flex items-center gap-2.5">
-        <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+      <button onclick="quickSyncSheets()" title="Sinkronkan Google Sheets" class="sb-btn px-util-btn w-full">
+        <span class="px-icon !w-4 !h-4" aria-hidden="true">
+          <svg viewBox="0 0 16 16" fill="none" class="!w-4 !h-4">
+            <path d="M5 2h6v1h2v2h1v1h-2V5h-1V4H5v1H4v1H2V4h1V3h2V2z" fill="#0E4194"/>
+            <path d="M12 1h2v4h-4V3h2V1z" fill="#141414"/>
+            <path d="M11 14H5v-1H3v-2H2v-1h2v1h1v1h6v-1h1v-1h2v2h-1v1h-2v1z" fill="#239A1A"/>
+            <path d="M4 15H2v-4h4v2H4v2z" fill="#141414"/>
+          </svg>
+        </span>
         <span class="sb-label truncate">Sinkronkan</span>
       </button>
-      <button onclick="openSettingsWithPin()" title="Pengaturan & Formula" class="sb-btn w-full px-3 py-2 rounded-xl text-xs font-bold text-[var(--foreground)] hover:bg-[#FFD426] hover:text-[#111111] cursor-pointer ios-spring flex items-center gap-2.5">
-        <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+      <button onclick="openSettingsWithPin()" title="Pengaturan & Formula" class="sb-btn px-util-btn w-full">
+        <span class="px-icon !w-4 !h-4" aria-hidden="true">
+          <svg viewBox="0 0 16 16" fill="none" class="!w-4 !h-4">
+            <path d="M6 1h4v2h1v1h2v1h1v4h-1v1h-2v1h-1v2H6v-2H5v-1H3v-1H2V5h1V4h2V3h1V1z" fill="#141414"/>
+            <path d="M7 2h2v2h2v1h2v4h-2v1H9v2H7v-2H5V9H3V5h2V4h2V2z" fill="#CBD5E1"/>
+            <rect x="6" y="5" width="4" height="4" fill="#141414"/>
+            <rect x="7" y="6" width="2" height="2" fill="#FFD426"/>
+          </svg>
+        </span>
         <span class="sb-label truncate">Pengaturan</span>
       </button>
       <p class="sb-full-only text-center text-[9px] font-serif-italic text-[var(--muted-foreground)] pt-0.5">Genuine for Good Cuisine</p>
@@ -726,12 +1391,12 @@
       </div>
 
       <div class="flex items-center gap-1 sm:gap-1.5 flex-shrink-0">
-        <button onclick="openModal('form-masuk')" class="hidden sm:flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-black rounded-full liquid-pill-success hover:brightness-105 ios-spring cursor-pointer" title="Input Barang Masuk (Ctrl+M)">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+        <button onclick="openModal('form-masuk')" class="hidden sm:inline-flex px-bar px-bar-green px-bar-sm" title="Input Barang Masuk (Ctrl+M)">
+          <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
           <span>Masuk</span>
         </button>
-        <button onclick="openInputModal()" class="hidden sm:flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-black rounded-full liquid-pill-accent hover:brightness-105 ios-spring cursor-pointer" title="Input Pengeluaran SR (Ctrl+S)">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+        <button onclick="openInputModal()" class="hidden sm:inline-flex px-bar px-bar-red px-bar-sm" title="Input Pengeluaran SR (Ctrl+S)">
+          <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
           <span>Input SR</span>
         </button>
 
@@ -2192,23 +2857,30 @@ function onSheetChange(sheetName) { switchSheet(sheetName); }
 function updateDesktopTabsHighlight(sheetName) {
   ['INVENTORY','TOTALSTOK','SUMMARY','FORM'].forEach(id => {
     const el = document.getElementById(`dtab-${id}`);
-    if (el) {
-      el.classList.remove('liquid-pill-accent');
-      el.classList.add('text-slate-700','dark:text-zinc-200','hover:bg-[var(--content)]','border-2','border-transparent','hover:border-[#111111]');
-    }
+    if (el) el.classList.remove('is-active');
   });
   const dSel = document.getElementById('desktopSrDropdown');
   const map = { 'INVENTORY':'dtab-INVENTORY', 'TOTAL STOK':'dtab-TOTALSTOK', 'SUMMARY SR':'dtab-SUMMARY', 'FORM BARANG MASUK':'dtab-FORM' };
   if (map[sheetName]) {
     const el = document.getElementById(map[sheetName]);
-    if (el) {
-      el.classList.add('liquid-pill-accent');
-      el.classList.remove('text-slate-700','dark:text-zinc-200','hover:bg-[var(--content)]','border-transparent');
-    }
-    dSel.value = '';
+    if (el) el.classList.add('is-active');
+    if (dSel) dSel.value = '';
   } else if (sheetName.startsWith('SR')) {
-    dSel.value = sheetName;
+    if (dSel) dSel.value = sheetName;
   }
+}
+
+function updateSidebarBadges() {
+  const bInv = document.getElementById('badge-INVENTORY');
+  const bTot = document.getElementById('badge-TOTALSTOK');
+  const bSum = document.getElementById('badge-SUMMARY');
+  const bFrm = document.getElementById('badge-FORM');
+  const bToday = document.getElementById('badge-TODAY-SR');
+  if (bInv) bInv.textContent = inventoryData.length.toLocaleString('id-ID');
+  if (bTot) bTot.textContent = getAggregatedStockData().length.toLocaleString('id-ID');
+  if (bSum) bSum.textContent = summarySrData.length.toLocaleString('id-ID');
+  if (bFrm) bFrm.textContent = formMasukData.length.toLocaleString('id-ID');
+  if (bToday) bToday.textContent = getTodaySrName();
 }
 
 function switchSheet(sheetName) {
@@ -2769,7 +3441,7 @@ function renderTableView(container, q) {
         <td class="text-right font-mono font-bold text-xs">${formatIndoQty(item.inQty)}</td>
         <td class="text-right font-mono font-bold text-xs text-[var(--link)]">${formatIndoQty(item.outQty)}</td>
         <td class="text-right font-mono font-black text-sm ${hasStock?'text-[var(--success)]':'text-[var(--error)]'}">${formatIndoQty(item.stock)}</td>
-        <td class="text-center"><span class="inline-flex items-center justify-center gap-1 text-center leading-tight px-2.5 py-0.5 rounded-full text-[10px] font-black border border-[#111111] ${hasStock?'bg-[#B9D256] text-[#111111]':'bg-[#DC2626] text-white'}"><span>${hasStock?'Ada Stok':'Habis'}</span></span></td>
+        <td class="text-center"><span class="${hasStock?'px-status-ok':'px-status-empty'}"><span>${hasStock?'Ada Stok':'Habis'}</span></span></td>
         <td class="text-center"><button onclick="inspectItemBatches('${escapeHtml(item.namaBarang).replace(/'/g,"\\'")}','${escapeHtml(item.divisi).replace(/'/g,"\\'")}')" class="px-3 py-1 text-xs font-extrabold rounded-full liquid-pill ios-spring cursor-pointer">Batch</button></td>
       </tr>`;
     }).join('');
@@ -2788,7 +3460,7 @@ function renderTableView(container, q) {
         <td class="text-right font-mono font-bold text-xs">${formatIndoQty(item.inQty)}</td>
         <td class="text-right font-mono font-bold text-xs text-[var(--link)]">${formatIndoQty(item.outQty)}</td>
         <td class="text-right font-mono font-black text-sm ${hasStock?'text-[var(--success)]':'text-[var(--error)]'}">${formatIndoQty(item.stock)}</td>
-        <td class="text-center"><span class="inline-flex items-center justify-center gap-1 text-center leading-tight px-2.5 py-0.5 rounded-full text-[10px] font-black border border-[#111111] ${hasStock?'bg-[#B9D256] text-[#111111]':'bg-[#DC2626] text-white'}"><span>${hasStock?'Ada Stok':'Habis'}</span></span></td>
+        <td class="text-center"><span class="${hasStock?'px-status-ok':'px-status-empty'}"><span>${hasStock?'Ada Stok':'Habis'}</span></span></td>
         <td class="text-center"><button onclick="prefillInputSr('${escapeHtml(item.kodeBarang)}')" class="px-3 py-1 text-xs font-black rounded-full liquid-pill-accent ios-spring cursor-pointer">+ Out SR</button></td>
       </tr>`;
     }).join('');
@@ -2819,8 +3491,8 @@ function renderTableView(container, q) {
         <td class="font-mono text-xs text-[var(--muted-foreground)]">${highlightText(item.kodeBarang,q)}</td>
         <td class="font-bold text-[13px]">${highlightText(item.namaBarang,q)}</td>
         <td class="text-center text-xs font-bold">${escapeHtml(item.satuan||'PCS')}</td>
-        <td class="text-center text-xs font-bold">${(!item.tglMasuk || item.tglMasuk==='-') ? '<span class="px-2 py-0.5 rounded-full text-[9px] font-black bg-[#DC2626] text-white border border-[#111111]">Kode Tdk Valid</span>' : '<span class="text-[var(--muted-foreground)]">'+escapeHtml(item.tglMasuk)+'</span>'}</td>
-        <td class="text-center"><span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-[#F25019] text-white border border-[#111111]">${escapeHtml(item.tglSr||'SR')}</span></td>
+        <td class="text-center text-xs font-bold">${(!item.tglMasuk || item.tglMasuk==='-') ? '<span class="px-invalid-tag">Kode Tdk Valid</span>' : '<span class="text-[var(--muted-foreground)]">'+escapeHtml(item.tglMasuk)+'</span>'}</td>
+        <td class="text-center"><span class="px-sr-tag">${escapeHtml(item.tglSr||'SR')}</span></td>
         <td class="text-right font-mono font-black text-sm text-[var(--link)]">${formatIndoQty(item.out)}</td>
       </tr>`;
     }).join('');
@@ -2855,6 +3527,28 @@ function renderTableView(container, q) {
         </table>
       </div>
     </div>`;
+  syncUniformDivisiBadgeWidth(container);
+}
+
+function syncUniformDivisiBadgeWidth(scopeEl) {
+  const root = scopeEl || document;
+  const badges = root.querySelectorAll('.table-dense td .liquid-badge');
+  if (!badges.length) return;
+  let maxW = 0;
+  badges.forEach(b => {
+    b.style.width = 'auto';
+    b.style.minWidth = '0px';
+    const w = Math.ceil(b.getBoundingClientRect().width);
+    if (w > maxW) maxW = w;
+  });
+  // Add small padding buffer so even slight font-load shifts stay on one crisp line
+  const finalW = Math.max(maxW + 6, 96);
+  const tableEl = root.querySelector('.table-dense');
+  if (tableEl) tableEl.style.setProperty('--divisi-badge-w', finalW + 'px');
+  badges.forEach(b => {
+    b.style.width = '';
+    b.style.minWidth = '';
+  });
 }
 
 function renderCardGridView(container, q) {
@@ -2887,7 +3581,7 @@ function renderCardGridView(container, q) {
       return `<div class="fade-in rounded-2xl ios-glass ios-card-fluid overflow-hidden ${sel?'ring-3 ring-[#F25019]':''} flex flex-col justify-between">
         <div class="px-3.5 py-2 border-b-2 border-[#111111] flex items-center justify-between gap-2" style="background:${col.bg};color:${col.text}">
           <span class="text-[10px] font-black uppercase tracking-wider">${escapeHtml(item.divisi||'UMUM')}</span>
-          <span class="text-[10px] font-black px-2 py-0.5 rounded-full border border-[#111111] ${hasStock?'bg-[#B9D256] text-[#111111]':'bg-[#DC2626] text-white'}">${hasStock?'Stok: '+formatIndoQty(item.stock):'Habis'}</span>
+          <span class="${hasStock?'px-status-ok':'px-status-empty'}">${hasStock?'Stok: '+formatIndoQty(item.stock):'Habis'}</span>
         </div>
         <div class="p-3.5 flex-1 flex flex-col justify-between">
           <div>
@@ -2907,7 +3601,7 @@ function renderCardGridView(container, q) {
       return `<div class="fade-in rounded-2xl ios-glass ios-card-fluid overflow-hidden flex flex-col justify-between">
         <div class="px-3.5 py-2 border-b-2 border-[#111111] flex items-center justify-between gap-2" style="background:${col.bg};color:${col.text}">
           <span class="text-[10px] font-black uppercase tracking-wider">${escapeHtml(item.divisi||'UMUM')}</span>
-          <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-[#B9D256] text-[#111111] border border-[#111111]">IN: ${formatIndoQty(item.inQty)} ${escapeHtml(item.satuan||'PCS')}</span>
+          <span class="px-status-ok">IN: ${formatIndoQty(item.inQty)} ${escapeHtml(item.satuan||'PCS')}</span>
         </div>
         <div class="p-3.5 flex-1 flex flex-col justify-between">
           <div>
@@ -2954,6 +3648,7 @@ function updateStats() {
   else if (activeSheet==='FORM BARANG MASUK') totalQty = currentDisplayItems.reduce((a,it)=>a+(it.inQty||0),0);
   else totalQty = currentDisplayItems.reduce((a,it)=>a+(it.out||0),0);
   document.getElementById('totalQtyVal').textContent = formatIndoQty(totalQty);
+  updateSidebarBadges();
 }
 
 // ═══ FORM BARANG MASUK (BATCH + SINGLE) ═══
