@@ -234,9 +234,137 @@
     @keyframes spin { to { transform: rotate3d(0, 0, 1, 360deg); } }
     .animate-spin-fast { animation: spin 0.65s linear infinite; }
 
-    .modal-backdrop { transition: opacity 0.12s cubic-bezier(0.22, 1, 0.36, 1); }
+    .modal-backdrop {
+      background-color: rgba(11, 25, 56, 0.42) !important;
+      backdrop-filter: blur(8px) !important;
+      -webkit-backdrop-filter: blur(8px) !important;
+      transition: opacity 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    html.dark .modal-backdrop {
+      background-color: rgba(5, 9, 20, 0.58) !important;
+      backdrop-filter: blur(10px) !important;
+      -webkit-backdrop-filter: blur(10px) !important;
+    }
     .modal-backdrop.is-closing { opacity: 0 !important; }
     .modal-backdrop.is-opening { opacity: 0; }
+
+    /* ═══ SCROLL FADE LIST (ADAPTED FROM REACT ScrollFadeList) ═══ */
+    .scroll-fade-list {
+      position: relative;
+      overflow: hidden;
+      --scroll-fade-list-bg: var(--card-solid, #FFFDF7);
+      --scrollbar-gutter-width: 10px;
+      --top-fade-height: 0px;
+      --bottom-fade-height: 0px;
+    }
+    html.dark .scroll-fade-list {
+      --scroll-fade-list-bg: #102046;
+    }
+    .scroll-fade-list::before,
+    .scroll-fade-list::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: var(--scrollbar-gutter-width);
+      pointer-events: none;
+      z-index: 15;
+    }
+    .scroll-fade-list::before {
+      top: 0;
+      height: var(--top-fade-height);
+      background: linear-gradient(to bottom, var(--scroll-fade-list-bg), transparent);
+    }
+    .scroll-fade-list::after {
+      bottom: 0;
+      height: var(--bottom-fade-height);
+      background: linear-gradient(to bottom, transparent, var(--scroll-fade-list-bg));
+    }
+    .scroll-fade-viewport {
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-gutter: stable;
+    }
+    .scroll-fade-viewport::-webkit-scrollbar {
+      width: 6px;
+    }
+    .scroll-fade-viewport::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .scroll-fade-viewport::-webkit-scrollbar-thumb {
+      background: rgba(17, 17, 17, 0.28);
+      border-radius: 999px;
+    }
+    html.dark .scroll-fade-viewport::-webkit-scrollbar-thumb {
+      background: rgba(251, 247, 238, 0.34);
+    }
+
+    /* Floating Custom ScrollFade Dropdown Panel */
+    .sf-dropdown-panel {
+      position: fixed;
+      z-index: 90;
+      border-radius: 8px;
+      border: 2.5px solid #141414;
+      background: var(--card-solid, #FFFDF7);
+      box-shadow: 5px 5px 0 rgba(20, 20, 20, 0.32);
+      overflow: hidden;
+      animation: sfDropIn 0.12s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    html.dark .sf-dropdown-panel {
+      background: #102046;
+      border-color: rgba(251, 247, 238, 0.9);
+      box-shadow: 5px 5px 0 #050914;
+    }
+    @keyframes sfDropIn {
+      from { opacity: 0; transform: translateY(-4px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .sf-dropdown-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--foreground);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 0.08s ease;
+    }
+    .sf-dropdown-item:hover {
+      background: color-mix(in srgb, var(--accent-yellow) 30%, transparent);
+    }
+    .sf-dropdown-item.is-selected {
+      background: #0E4194;
+      color: #FFFFFF;
+    }
+    html.dark .sf-dropdown-item.is-selected {
+      background: #FFD426;
+      color: #111111;
+    }
+    .sf-dropdown-item.is-locked {
+      opacity: 0.8;
+    }
+    .sf-chevron {
+      transition: transform 0.15s ease;
+    }
+    .sf-chevron.is-open {
+      transform: rotate(180deg);
+    }
+    .sf-trigger-btn {
+      background-color: #FFFDF7;
+      color: #111111;
+      border: 2px solid #111111;
+      border-radius: 4px;
+      box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.06);
+    }
+    html.dark .sf-trigger-btn {
+      background-color: #0B1938;
+      color: #FBF7EE;
+      border: 2px solid rgba(251, 247, 238, 0.65);
+    }
 
     .responsive-modal-box {
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1), max-width 0.32s cubic-bezier(0.22, 1, 0.36, 1), width 0.32s cubic-bezier(0.22, 1, 0.36, 1), max-height 0.32s cubic-bezier(0.22, 1, 0.36, 1), height 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.28s cubic-bezier(0.22, 1, 0.36, 1);
@@ -435,6 +563,49 @@
       pointer-events: none;
       transform-origin: center;
       will-change: transform, opacity;
+    }
+
+    /* ═══ GENIE EFFECT GHOST & LIVE SYNC REPORT BANNER ═══ */
+    .genie-ghost {
+      position: fixed;
+      z-index: 110;
+      pointer-events: none;
+      transform-origin: top center;
+      will-change: transform, opacity, clip-path;
+      border-radius: 10px;
+      border: 2.5px solid #141414;
+      box-shadow: 0 12px 28px rgba(17, 17, 17, 0.28);
+      overflow: hidden;
+    }
+    .genie-ghost-status {
+      position: fixed;
+      z-index: 115;
+      pointer-events: none;
+      transform-origin: top center;
+      will-change: transform, opacity, clip-path;
+      border-radius: 6px;
+      border: 2px solid #141414;
+      box-shadow: 3px 3px 0 rgba(17, 17, 17, 0.35);
+    }
+    .live-sync-banner {
+      border: 2px solid #141414;
+      border-radius: 10px;
+      box-shadow: 2.5px 2.5px 0 rgba(20, 20, 20, 0.22);
+      transition: all 0.18s ease;
+    }
+    .live-sync-progress-track {
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(17, 17, 17, 0.14);
+      overflow: hidden;
+    }
+    html.dark .live-sync-progress-track {
+      background: rgba(255, 255, 255, 0.18);
+    }
+    .live-sync-progress-bar {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     /* Fast Toast Spring */
@@ -1405,11 +1576,15 @@
 
       <div class="pt-3 mt-1 border-t-2 border-dashed border-[var(--border)]/30 space-y-2.5">
         <p class="sb-full-only px-1 text-[10px] font-pixel font-bold uppercase tracking-wider text-[#F25019] dark:text-[#FFD426]">Store Requisition</p>
-        <div class="sb-full-only relative">
-          <select id="desktopSrDropdown" onchange="if(this.value) switchSheet(this.value)" class="w-full pl-3 pr-7 py-2 text-xs font-extrabold rounded-xl liquid-pill text-[var(--foreground)] appearance-none cursor-pointer ios-spring">
+        <div class="sb-full-only relative" id="wrap-desktop-sr">
+          <select id="desktopSrDropdown" onchange="if(this.value) switchSheet(this.value)" class="hidden" aria-hidden="true" tabindex="-1">
             <option value="">Pilih SR (1-31)</option>
           </select>
-          <svg class="absolute right-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[var(--foreground)] pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+          <button type="button" id="desktopSrTrigger" onclick="toggleSfSrDropdown('desktop', event)" aria-haspopup="listbox" aria-expanded="false"
+            class="w-full pl-3 pr-2.5 py-2 text-xs font-extrabold rounded-xl liquid-pill text-[var(--foreground)] flex items-center justify-between gap-2 cursor-pointer ios-spring">
+            <span id="desktopSrTriggerLabel" class="truncate">Pilih SR (1-31)</span>
+            <svg id="desktopSrChevron" class="sf-chevron w-3.5 h-3.5 text-[var(--foreground)] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+          </button>
         </div>
 
         <button onclick="jumpToTodaySr()" title="Buka SR Hari Ini" class="sb-btn px-bar px-bar-yellow !py-2">
@@ -1491,11 +1666,11 @@
       </div>
 
       <div class="flex items-center gap-1 sm:gap-1.5 flex-shrink-0">
-        <button onclick="openModal('form-masuk')" class="hidden sm:inline-flex px-bar px-bar-green px-bar-sm" title="Input Barang Masuk (Ctrl+M)">
+        <button id="headerMasukBtn" onclick="openModal('form-masuk')" class="hidden sm:inline-flex px-bar px-bar-green px-bar-sm" title="Input Barang Masuk (Ctrl+M)">
           <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
           <span>Masuk</span>
         </button>
-        <button onclick="openInputModal()" class="hidden sm:inline-flex px-bar px-bar-red px-bar-sm" title="Input Pengeluaran SR (Ctrl+S)">
+        <button id="headerInputSrBtn" onclick="openInputModal()" class="hidden sm:inline-flex px-bar px-bar-red px-bar-sm" title="Input Pengeluaran SR (Ctrl+S)">
           <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
           <span>Input SR</span>
         </button>
@@ -1672,7 +1847,7 @@
 
   <!-- ═══ MODAL 1: FORM BARANG MASUK ═══ -->
   <div id="modal-form-masuk" class="fixed inset-0 z-50 hidden flex items-center justify-center p-0 sm:p-4 overflow-y-auto">
-    <div class="modal-backdrop fixed inset-0 bg-black/55 backdrop-blur-xs" onclick="closeModal('form-masuk')"></div>
+    <div class="modal-backdrop fixed inset-0 bg-black/45" onclick="closeModal('form-masuk')"></div>
     <div class="responsive-modal-box relative w-full max-w-2xl ios-glass-strong rounded-t-3xl sm:rounded-3xl overflow-hidden z-10 flex flex-col">
       <div class="w-12 h-1.5 rounded-full bg-[#111111]/30 mx-auto mt-2.5 sm:hidden"></div>
       
@@ -1690,6 +1865,7 @@
       </div>
 
       <div class="p-4 sm:p-6 space-y-3.5 sm:space-y-4 overflow-y-auto flex-1">
+        <div id="fbmLiveSyncBanner" class="hidden live-sync-banner p-2.5 sm:p-3 bg-[#FFD426]/25 text-[var(--foreground)] space-y-1.5"></div>
         <div class="p-3 sm:p-3.5 rounded-2xl border-2 border-[#111111] bg-[var(--content)] space-y-1 shadow-[3px_3px_0px_#111111]">
           <div class="flex items-center justify-between">
             <span class="text-[10px] font-black text-[#0E4194] dark:text-[#FFD426] uppercase tracking-wider">Rumus Kolom A (Kode Barang Otomatis)</span>
@@ -1742,7 +1918,7 @@
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
               </button>
             </div>
-            <div id="fbmNamaSuggestions" class="hidden absolute left-0 right-0 top-full mt-1 max-h-48 overflow-y-auto rounded-xl ios-glass-strong z-50 divide-y divide-[#111111]/15"></div>
+            <div id="fbmNamaSuggestions" class="hidden scroll-fade-list absolute left-0 right-0 top-full mt-1 rounded-xl ios-glass-strong z-50"><div class="scroll-fade-viewport max-h-48"><ul class="p-1.5 space-y-0.5"></ul></div></div>
           </div>
 
           <div class="relative" id="wrap-fbm-satuan">
@@ -1760,7 +1936,7 @@
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
               </button>
             </div>
-            <div id="fbmSatuanSuggestions" class="hidden absolute left-0 right-0 top-full mt-1 max-h-48 overflow-y-auto rounded-xl ios-glass-strong z-50 divide-y divide-[#111111]/15"></div>
+            <div id="fbmSatuanSuggestions" class="hidden scroll-fade-list absolute left-0 right-0 top-full mt-1 rounded-xl ios-glass-strong z-50"><div class="scroll-fade-viewport max-h-48"><ul class="p-1.5 space-y-0.5"></ul></div></div>
           </div>
         </div>
 
@@ -1791,7 +1967,7 @@
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
               </button>
             </div>
-            <div id="fbmDivisiSuggestions" class="hidden absolute left-0 right-0 top-full mt-1 max-h-48 overflow-y-auto rounded-xl ios-glass-strong z-50 divide-y divide-[#111111]/15"></div>
+            <div id="fbmDivisiSuggestions" class="hidden scroll-fade-list absolute left-0 right-0 top-full mt-1 rounded-xl ios-glass-strong z-50"><div class="scroll-fade-viewport max-h-48"><ul class="p-1.5 space-y-0.5"></ul></div></div>
           </div>
         </div>
 
@@ -1810,7 +1986,7 @@
             </div>
             <button type="button" onclick="clearFbmQueue()" class="text-[11px] font-extrabold text-[var(--error)] hover:underline cursor-pointer">Kosongkan</button>
           </div>
-          <div id="fbmBatchQueueList" class="divide-y divide-[#111111]/15 max-h-52 overflow-y-auto"></div>
+          <div class="scroll-fade-list" id="fbmBatchQueueListFrame"><div id="fbmBatchQueueList" class="scroll-fade-viewport divide-y divide-[#111111]/15 max-h-52"></div></div>
         </div>
       </div>
 
@@ -1828,7 +2004,7 @@
 
   <!-- ═══ MODAL 2: INPUT KE SR ═══ -->
   <div id="modal-input-sr" class="fixed inset-0 z-50 hidden flex items-center justify-center p-0 sm:p-4 overflow-y-auto">
-    <div class="modal-backdrop fixed inset-0 bg-black/55 backdrop-blur-xs" onclick="closeModal('input-sr')"></div>
+    <div class="modal-backdrop fixed inset-0 bg-black/45" onclick="closeModal('input-sr')"></div>
     <div class="responsive-modal-box relative w-full max-w-2xl ios-glass-strong rounded-t-3xl sm:rounded-3xl overflow-hidden z-10 flex flex-col">
       <div class="w-12 h-1.5 rounded-full bg-[#111111]/30 mx-auto mt-2.5 sm:hidden"></div>
 
@@ -1846,9 +2022,15 @@
       </div>
 
       <div class="p-4 sm:p-6 space-y-3.5 sm:space-y-4 overflow-y-auto flex-1">
-        <div>
+        <div id="srLiveSyncBanner" class="hidden live-sync-banner p-2.5 sm:p-3 bg-[#FFD426]/25 text-[var(--foreground)] space-y-1.5"></div>
+        <div class="relative" id="wrap-in-target-sr">
           <label class="block text-xs font-extrabold mb-1 text-[var(--foreground)]">Target Sheet SR *</label>
-          <select id="in-target-sr" onchange="onTargetSrChanged(this.value)" class="w-full px-3.5 py-2.5 text-xs sm:text-sm font-extrabold rounded-xl"></select>
+          <select id="in-target-sr" onchange="onTargetSrChanged(this.value)" class="hidden" aria-hidden="true" tabindex="-1"></select>
+          <button type="button" id="inTargetSrTrigger" onclick="toggleSfSrDropdown('input', event)" aria-haspopup="listbox" aria-expanded="false"
+            class="sf-trigger-btn w-full px-3.5 py-2.5 text-xs sm:text-sm font-extrabold rounded-xl flex items-center justify-between gap-2 cursor-pointer ios-spring">
+            <span id="inTargetSrTriggerLabel" class="truncate">SR1</span>
+            <svg id="inTargetSrChevron" class="sf-chevron w-4 h-4 text-[var(--foreground)] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+          </button>
         </div>
 
         <div class="relative" id="wrap-sr-search-item">
@@ -1866,7 +2048,7 @@
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
             </button>
           </div>
-          <div id="itemSuggestions" class="hidden absolute left-0 right-0 top-full mt-1 max-h-60 overflow-y-auto rounded-xl ios-glass-strong z-50 divide-y divide-[#111111]/15"></div>
+          <div id="itemSuggestions" class="hidden scroll-fade-list absolute left-0 right-0 top-full mt-1 rounded-xl ios-glass-strong z-50"><div class="scroll-fade-viewport max-h-60"><ul class="p-1.5 space-y-0.5"></ul></div></div>
         </div>
 
         <div id="selectedItemPreview" class="hidden p-3 sm:p-4 rounded-2xl border-2 border-[#111111] bg-[var(--content)] space-y-2.5 shadow-[3px_3px_0px_#111111]">
@@ -1939,7 +2121,7 @@
             </div>
             <button type="button" onclick="clearSrQueue()" class="text-[11px] font-extrabold text-[var(--error)] hover:underline cursor-pointer">Kosongkan</button>
           </div>
-          <div id="srBatchQueueList" class="divide-y divide-[#111111]/15 max-h-52 overflow-y-auto"></div>
+          <div class="scroll-fade-list" id="srBatchQueueListFrame"><div id="srBatchQueueList" class="scroll-fade-viewport divide-y divide-[#111111]/15 max-h-52"></div></div>
         </div>
       </div>
 
@@ -1957,7 +2139,7 @@
 
   <!-- ═══ MODAL 3: PIN ADMIN ═══ -->
   <div id="modal-pin" class="fixed inset-0 z-[65] hidden flex items-center justify-center p-4">
-    <div class="modal-backdrop fixed inset-0 bg-black/55 backdrop-blur-xs" onclick="closePinModal()"></div>
+    <div class="modal-backdrop fixed inset-0 bg-black/45" onclick="closePinModal()"></div>
     <div class="responsive-modal-box relative w-full max-w-xs ios-glass-strong rounded-3xl overflow-hidden z-10 flex flex-col">
       <div class="flex items-center justify-between px-5 py-4 bg-[#0E4194] text-white border-b-[2.5px] border-[#111111]">
         <div class="flex items-center gap-2">
@@ -1999,7 +2181,7 @@
 
   <!-- ═══ MODAL 5: SETTINGS ═══ -->
   <div id="modal-settings" class="fixed inset-0 z-50 hidden flex items-center justify-center p-0 sm:p-4 overflow-y-auto">
-    <div class="modal-backdrop fixed inset-0 bg-black/55 backdrop-blur-xs" onclick="closeModal('settings')"></div>
+    <div class="modal-backdrop fixed inset-0 bg-black/45" onclick="closeModal('settings')"></div>
     <div class="responsive-modal-box relative w-full max-w-2xl ios-glass-strong rounded-t-3xl sm:rounded-3xl overflow-hidden z-10 flex flex-col">
       <div class="w-12 h-1.5 rounded-full bg-[#111111]/30 mx-auto mt-2.5 sm:hidden"></div>
 
@@ -2245,6 +2427,16 @@ function doPost(e) {
           </button>
         </div>
 
+        <div class="p-3.5 rounded-2xl border-2 border-[#DC2626] bg-red-500/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-0.5">
+            <p class="text-xs font-extrabold text-[#DC2626] dark:text-[#F87171]">Hapus Semua Data (Reset Isi)</p>
+            <p class="text-[11px] text-[var(--muted-foreground)]">Menghapus seluruh data stok, Form Masuk, Summary SR, SR1–SR31, dan antrian lokal. <strong>URL Spreadsheet, Link Apps Script, rumus, &amp; PIN Admin tetap aman.</strong></p>
+          </div>
+          <button type="button" onclick="confirmDeleteAllLocalData()" class="px-3.5 py-2 text-xs font-black rounded-full bg-[#991B1B] text-white border-2 border-[#111111] shadow-[2px_2px_0px_#111111] ios-spring cursor-pointer flex-shrink-0">
+            Hapus Data
+          </button>
+        </div>
+
         <div class="flex gap-2 pt-2 safe-bottom">
           <button onclick="saveConnectionSettings()" class="flex-1 py-2.5 text-xs font-black rounded-full liquid-pill-success cursor-pointer ios-spring">Simpan Pengaturan</button>
           <button onclick="quickSyncSheets(); closeModal('settings');" class="flex-1 py-2.5 text-xs font-extrabold rounded-full liquid-pill cursor-pointer ios-spring">Tarik Data Ulang</button>
@@ -2255,16 +2447,67 @@ function doPost(e) {
 
   <!-- ═══ MODAL 6: DETAIL ═══ -->
   <div id="modal-detail" class="fixed inset-0 z-50 hidden flex items-center justify-center p-0 sm:p-4">
-    <div class="modal-backdrop fixed inset-0 bg-black/55 backdrop-blur-xs" onclick="closeModal('detail')"></div>
+    <div class="modal-backdrop fixed inset-0 bg-black/45" onclick="closeModal('detail')"></div>
     <div class="responsive-modal-box relative w-full max-w-md ios-glass-strong rounded-t-3xl sm:rounded-3xl overflow-hidden z-10 flex flex-col">
       <div class="w-12 h-1.5 rounded-full bg-[#111111]/30 mx-auto mt-2.5 sm:hidden"></div>
       <div id="detailContent" class="p-5 sm:p-6 safe-bottom"></div>
     </div>
   </div>
 
+  <!-- ═══ FLOATING SCROLL-FADE DROPDOWN PANEL (SHARED) ═══ -->
+  <div id="sfSrDropdownPanel" class="hidden sf-dropdown-panel" role="listbox" aria-label="Daftar SR">
+    <div id="sfSrDropdownFrame" class="scroll-fade-list">
+      <div class="scroll-fade-viewport max-h-72">
+        <ul id="sfSrDropdownList" class="p-2 space-y-0.5"></ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ MODAL 6B: KONFIRMASI SIMPAN (PREVIEW DATA SEBELUM SIMPAN) ═══ -->
+  <div id="modal-confirm-save" class="fixed inset-0 z-[68] hidden flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="modal-backdrop fixed inset-0 bg-black/50" onclick="closeSaveConfirmModal()"></div>
+    <div class="responsive-modal-box relative w-full max-w-lg ios-glass-strong rounded-t-3xl sm:rounded-3xl overflow-hidden z-10 flex flex-col">
+      <div class="w-12 h-1.5 rounded-full bg-[#111111]/30 mx-auto mt-2.5 sm:hidden"></div>
+
+      <div id="saveConfirmHeader" class="flex items-center justify-between px-5 py-3.5 border-b-[2.5px] border-[#111111] bg-[#FFD426] text-[#111111] flex-shrink-0">
+        <div class="min-w-0">
+          <h3 id="saveConfirmTitle" class="font-display text-base sm:text-lg font-bold leading-tight">Konfirmasi Penyimpanan</h3>
+          <p id="saveConfirmSubtitle" class="text-[11px] font-semibold opacity-85 mt-0.5">Pastikan seluruh data di bawah sudah benar sebelum disimpan</p>
+        </div>
+        <button type="button" onclick="closeSaveConfirmModal()" class="w-8 h-8 rounded-full bg-white/85 text-[#111111] border-2 border-[#111111] flex items-center justify-center cursor-pointer text-lg font-black ios-spring flex-shrink-0">&times;</button>
+      </div>
+
+      <div class="p-4 sm:p-5 space-y-3 flex-1 overflow-hidden flex flex-col">
+        <div id="saveConfirmSummaryBar" class="grid grid-cols-3 gap-2 text-center flex-shrink-0"></div>
+
+        <div id="saveConfirmWarningBox" class="hidden p-2.5 rounded-xl border-2 border-[#111111] bg-[#FFD426]/30 text-[11px] font-bold text-[var(--foreground)] flex items-start gap-2 flex-shrink-0"></div>
+
+        <div class="rounded-2xl border-2 border-[#111111] bg-[var(--card-solid)] overflow-hidden flex-1 min-h-0">
+          <div class="px-3.5 py-2 bg-[var(--content)] border-b-2 border-[#111111] flex items-center justify-between text-[11px] font-extrabold">
+            <span>Rincian Item yang Akan Disimpan</span>
+            <span id="saveConfirmCountBadge" class="px-2 py-0.5 rounded-full text-[10px] font-black bg-[#0E4194] text-white border border-[#111111]">0 item</span>
+          </div>
+          <div id="saveConfirmListFrame" class="scroll-fade-list">
+            <div class="scroll-fade-viewport max-h-64">
+              <ul id="saveConfirmList" class="p-2 space-y-1.5"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 border-t-[2.5px] border-[#111111] bg-[var(--content)] flex items-center justify-end gap-2 safe-bottom flex-shrink-0">
+        <button type="button" onclick="closeSaveConfirmModal()" class="px-4 py-2.5 text-xs font-extrabold rounded-full liquid-pill cursor-pointer ios-spring">Periksa Lagi</button>
+        <button type="button" id="saveConfirmOkBtn" onclick="executeConfirmedSave()" class="px-5 py-2.5 text-xs font-black rounded-full liquid-pill-accent cursor-pointer flex items-center gap-1.5 ios-spring">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          <span>Ya, Simpan Sekarang</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- ═══ MODAL 7: IN-PAGE CONFIRM ═══ -->
   <div id="modal-confirm" class="fixed inset-0 z-[60] hidden flex items-center justify-center p-4">
-    <div class="modal-backdrop fixed inset-0 bg-black/55 backdrop-blur-xs" onclick="closeConfirmModal()"></div>
+    <div class="modal-backdrop fixed inset-0 bg-black/45" onclick="closeConfirmModal()"></div>
     <div class="responsive-modal-box relative w-full max-w-sm ios-glass-strong rounded-3xl overflow-hidden z-10 p-5 space-y-4">
       <div class="space-y-1">
         <h3 id="confirmModalTitle" class="font-display text-base font-bold text-[var(--foreground)]">Konfirmasi</h3>
@@ -2596,6 +2839,75 @@ function executeConfirmModal() {
   if (cb) cb();
 }
 
+function confirmDeleteAllLocalData() {
+  requestAdminAccess(() => {
+    const cfg = loadConfig();
+    const pendingNote = bgSyncQueue.length > 0
+      ? ` Termasuk ${bgSyncQueue.length} antrian sync offline yang belum terkirim.`
+      : '';
+    showConfirmModal(
+      'Hapus Semua Data Lokal?',
+      `Seluruh data INVENTORY, FORM BARANG MASUK, SUMMARY SR, SR1–SR31, dan daftar master lokal akan dikosongkan.${pendingNote} Link Spreadsheet, Link Apps Script, rumus, dan PIN Admin (${adminPin ? 'terjaga' : 'tetap'}) TIDAK akan dihapus.`,
+      () => {
+        try {
+          [
+            STORAGE_KEYS.INVENTORY,
+            STORAGE_KEYS.FORM_MASUK,
+            STORAGE_KEYS.SUMMARY_SR,
+            STORAGE_KEYS.SR_SHEETS,
+            STORAGE_KEYS.LIST_NAMA,
+            STORAGE_KEYS.LIST_SATUAN,
+            STORAGE_KEYS.LIST_DIVISI,
+            STORAGE_KEYS.PENDING_SYNC
+          ].forEach(k => localStorage.removeItem(k));
+        } catch(e) {}
+
+        // Kosongkan seluruh data transaksi & antrian tanpa menyentuh CONFIG & ADMIN_PIN
+        inventoryData = [];
+        formMasukData = [];
+        summarySrData = [];
+        srSheetsData = {};
+        fbmBatchQueue = [];
+        srBatchQueue = [];
+        bgSyncQueue = [];
+        bgSyncTotal = 0;
+        bgSyncDone = 0;
+        bgSyncSuccess = 0;
+        bgSyncRunning = false;
+
+        // Pertahankan default master list minimal kosong agar form tetap bisa input baru
+        listNamaBarang = [...FALLBACK_NAMA_BARANG];
+        listSatuan = [...FALLBACK_SATUAN];
+        listDivisi = [...FALLBACK_DIVISI];
+
+        // Pastikan konfigurasi Spreadsheet, Apps Script, & PIN Admin tetap utuh
+        saveConfig({
+          sheetUrl: cfg.sheetUrl || DEFAULT_SPREADSHEET_URL,
+          webAppUrl: cfg.webAppUrl || DEFAULT_WEBAPP_URL
+        });
+        try {
+          localStorage.setItem(STORAGE_KEYS.ADMIN_PIN, adminPin);
+        } catch(e) {}
+
+        renderFbmBatchQueue();
+        renderSrBatchQueue();
+        updatePendingSyncInfoUI();
+        updateLiveSyncBanners();
+        const statusEl = document.getElementById('syncStatusText');
+        if (statusEl) statusEl.textContent = 'Data lokal dikosongkan • Konfigurasi & PIN tetap tersimpan';
+        const pill = document.getElementById('bgSyncPill');
+        if (pill) { pill.classList.add('hidden'); pill.classList.remove('inline-flex'); }
+
+        buildDynamicColumnFilterBar();
+        filterData();
+        updateSidebarBadges();
+        closeModal('settings');
+        showToast('Semua data lokal dihapus. URL Spreadsheet, Apps Script, rumus & PIN Admin tetap aman!', 'success');
+      }
+    );
+  }, 'Verifikasi PIN Admin untuk Hapus Data');
+}
+
 function clearAppCache() {
   const extraWarn = bgSyncQueue.length > 0
     ? ` (${bgSyncQueue.length} antrian offline TIDAK akan dihapus agar tetap aman.)`
@@ -2887,6 +3199,296 @@ function isSrLocked(sheetName) {
   return sheetName !== getTodaySrName() && !isAdminMode;
 }
 
+
+// ═══ SCROLL FADE LIST ENGINE (ADAPTED FROM REACT ScrollFadeList) ═══
+const _sfControllers = new WeakMap();
+
+function initScrollFade(frameEl, maxFadeHeight = 64) {
+  if (!frameEl) return;
+  const scrollEl = frameEl.querySelector('.scroll-fade-viewport');
+  if (!scrollEl) return;
+
+  const updateFadeHeights = () => {
+    const maxScrollTop = Math.max(0, scrollEl.scrollHeight - scrollEl.clientHeight);
+    const distanceFromTop = scrollEl.scrollTop;
+    const distanceFromBottom = maxScrollTop - scrollEl.scrollTop;
+    frameEl.style.setProperty(
+      '--top-fade-height',
+      `${Math.min(maxFadeHeight, Math.max(0, distanceFromTop))}px`
+    );
+    frameEl.style.setProperty(
+      '--bottom-fade-height',
+      `${Math.min(maxFadeHeight, Math.max(0, distanceFromBottom))}px`
+    );
+  };
+
+  if (_sfControllers.has(frameEl)) {
+    const existing = _sfControllers.get(frameEl);
+    existing.maxFadeHeight = maxFadeHeight;
+    existing.update();
+    return;
+  }
+
+  let animationFrame = 0;
+  const state = { maxFadeHeight, update: null };
+  const scheduleFadeUpdate = () => {
+    cancelAnimationFrame(animationFrame);
+    animationFrame = requestAnimationFrame(() => {
+      const maxScrollTop = Math.max(0, scrollEl.scrollHeight - scrollEl.clientHeight);
+      const distanceFromTop = scrollEl.scrollTop;
+      const distanceFromBottom = maxScrollTop - scrollEl.scrollTop;
+      frameEl.style.setProperty(
+        '--top-fade-height',
+        `${Math.min(state.maxFadeHeight, Math.max(0, distanceFromTop))}px`
+      );
+      frameEl.style.setProperty(
+        '--bottom-fade-height',
+        `${Math.min(state.maxFadeHeight, Math.max(0, distanceFromBottom))}px`
+      );
+    });
+  };
+  state.update = scheduleFadeUpdate;
+
+  scrollEl.addEventListener('scroll', scheduleFadeUpdate, { passive: true });
+  if (typeof ResizeObserver !== 'undefined') {
+    const ro = new ResizeObserver(scheduleFadeUpdate);
+    ro.observe(scrollEl);
+    if (scrollEl.firstElementChild) ro.observe(scrollEl.firstElementChild);
+  }
+  if (typeof MutationObserver !== 'undefined') {
+    const mo = new MutationObserver(scheduleFadeUpdate);
+    mo.observe(scrollEl, { childList: true, subtree: true });
+  }
+
+  _sfControllers.set(frameEl, state);
+  updateFadeHeights();
+}
+
+function refreshScrollFade(frameEl, maxFadeHeight = 64) {
+  if (!frameEl) return;
+  initScrollFade(frameEl, maxFadeHeight);
+  const ctrl = _sfControllers.get(frameEl);
+  if (ctrl) requestAnimationFrame(() => ctrl.update());
+}
+
+// ═══ CUSTOM SCROLL-FADE SR DROPDOWN (REPLACES NATIVE <select>) ═══
+let activeSfSrMode = null; // 'desktop' | 'input' | null
+
+function syncSfSrTriggerLabels() {
+  const todaySr = getTodaySrName();
+  const dSel = document.getElementById('desktopSrDropdown');
+  const dLabel = document.getElementById('desktopSrTriggerLabel');
+  if (dLabel) {
+    const val = dSel ? dSel.value : '';
+    if (val && val.startsWith('SR')) {
+      dLabel.textContent = val === todaySr ? `${val} (Hari Ini)` : val;
+    } else {
+      dLabel.textContent = 'Pilih SR (1-31)';
+    }
+  }
+  const iSel = document.getElementById('in-target-sr');
+  const iLabel = document.getElementById('inTargetSrTriggerLabel');
+  if (iLabel) {
+    const val = (iSel && iSel.value) ? iSel.value : todaySr;
+    const dayNum = val.replace('SR', '');
+    iLabel.textContent = val === todaySr
+      ? `${val} (Tanggal ${dayNum}) — Hari Ini`
+      : `${val} (Tanggal ${dayNum})`;
+  }
+}
+
+function closeSfSrDropdown() {
+  const panel = document.getElementById('sfSrDropdownPanel');
+  if (panel) panel.classList.add('hidden');
+  const dTrig = document.getElementById('desktopSrTrigger');
+  const iTrig = document.getElementById('inTargetSrTrigger');
+  if (dTrig) dTrig.setAttribute('aria-expanded', 'false');
+  if (iTrig) iTrig.setAttribute('aria-expanded', 'false');
+  const dChev = document.getElementById('desktopSrChevron');
+  const iChev = document.getElementById('inTargetSrChevron');
+  if (dChev) dChev.classList.remove('is-open');
+  if (iChev) iChev.classList.remove('is-open');
+  activeSfSrMode = null;
+}
+
+function renderSfSrDropdownOptions(mode) {
+  const listEl = document.getElementById('sfSrDropdownList');
+  if (!listEl) return;
+  const todaySr = getTodaySrName();
+  const selectedVal = mode === 'desktop'
+    ? (document.getElementById('desktopSrDropdown')?.value || '')
+    : (document.getElementById('in-target-sr')?.value || todaySr);
+
+  const lockSvg = '<svg class="w-3.5 h-3.5 flex-shrink-0 text-[#D97706] dark:text-[#FFD426]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>';
+
+  let html = '';
+  for (let i = 1; i <= 31; i++) {
+    const name = `SR${i}`;
+    const isToday = (name === todaySr);
+    const locked = (!isToday && !isAdminMode);
+    const isSel = (name === selectedVal);
+    const subtitle = mode === 'input'
+      ? `Tanggal ${i}${isToday ? ' • Hari Ini' : ''}`
+      : (isToday ? 'Hari Ini' : '');
+    html += `
+      <li>
+        <button type="button" role="option" aria-selected="${isSel ? 'true' : 'false'}"
+          onclick="selectSfSrOption('${mode}', '${name}')"
+          class="sf-dropdown-item ${isSel ? 'is-selected' : ''} ${locked ? 'is-locked' : ''}">
+          <span class="flex items-center gap-2 min-w-0">
+            ${locked ? lockSvg : '<span class="w-2 h-2 rounded-full flex-shrink-0 ' + (isToday ? 'bg-[#22C55E]' : 'bg-[#0E4194]/40 dark:bg-white/40') + '"></span>'}
+            <span class="truncate font-extrabold">${name}</span>
+            ${subtitle ? `<span class="text-[10px] opacity-75 font-semibold truncate">${subtitle}</span>` : ''}
+          </span>
+          ${isSel
+            ? '<svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>'
+            : (locked ? '<span class="text-[9px] font-bold opacity-65 flex-shrink-0">PIN</span>' : '')}
+        </button>
+      </li>`;
+  }
+  listEl.innerHTML = html;
+}
+
+function positionSfSrDropdown(triggerEl) {
+  const panel = document.getElementById('sfSrDropdownPanel');
+  if (!panel || !triggerEl) return;
+  const rect = triggerEl.getBoundingClientRect();
+  const margin = 8;
+  const maxPanelH = 296;
+  const spaceBelow = window.innerHeight - rect.bottom - margin;
+  const spaceAbove = rect.top - margin;
+  const width = Math.max(rect.width, 200);
+  let left = rect.left;
+  if (left + width > window.innerWidth - margin) {
+    left = Math.max(margin, window.innerWidth - width - margin);
+  }
+  panel.style.width = `${width}px`;
+  panel.style.left = `${left}px`;
+
+  const vp = panel.querySelector('.scroll-fade-viewport');
+  if (spaceBelow < 200 && spaceAbove > spaceBelow) {
+    const h = Math.min(maxPanelH, Math.max(140, spaceAbove - 6));
+    if (vp) vp.style.maxHeight = `${h}px`;
+    panel.style.top = 'auto';
+    panel.style.bottom = `${window.innerHeight - rect.top + 6}px`;
+  } else {
+    const h = Math.min(maxPanelH, Math.max(140, spaceBelow - 6));
+    if (vp) vp.style.maxHeight = `${h}px`;
+    panel.style.bottom = 'auto';
+    panel.style.top = `${rect.bottom + 6}px`;
+  }
+}
+
+function toggleSfSrDropdown(mode, ev) {
+  if (ev) ev.stopPropagation();
+  const panel = document.getElementById('sfSrDropdownPanel');
+  if (!panel) return;
+  if (activeSfSrMode === mode && !panel.classList.contains('hidden')) {
+    closeSfSrDropdown();
+    return;
+  }
+  closeSfSrDropdown();
+  activeSfSrMode = mode;
+  renderSfSrDropdownOptions(mode);
+
+  const triggerEl = document.getElementById(mode === 'desktop' ? 'desktopSrTrigger' : 'inTargetSrTrigger');
+  const chevEl = document.getElementById(mode === 'desktop' ? 'desktopSrChevron' : 'inTargetSrChevron');
+  if (triggerEl) triggerEl.setAttribute('aria-expanded', 'true');
+  if (chevEl) chevEl.classList.add('is-open');
+
+  panel.classList.remove('hidden');
+  positionSfSrDropdown(triggerEl);
+
+  const frameEl = document.getElementById('sfSrDropdownFrame');
+  const vp = frameEl ? frameEl.querySelector('.scroll-fade-viewport') : null;
+  if (vp) {
+    const selectedItem = vp.querySelector('.sf-dropdown-item.is-selected');
+    if (selectedItem) {
+      vp.scrollTop = Math.max(0, selectedItem.offsetTop - vp.clientHeight / 2 + selectedItem.offsetHeight / 2);
+    } else {
+      vp.scrollTop = 0;
+    }
+  }
+  refreshScrollFade(frameEl, 56);
+}
+
+function selectSfSrOption(mode, srName) {
+  closeSfSrDropdown();
+  if (mode === 'desktop') {
+    switchSheet(srName);
+  } else {
+    const sel = document.getElementById('in-target-sr');
+    if (sel) sel.value = srName;
+    onTargetSrChanged(srName);
+    syncSfSrTriggerLabels();
+  }
+}
+
+window.addEventListener('resize', () => {
+  if (activeSfSrMode) {
+    const trig = document.getElementById(activeSfSrMode === 'desktop' ? 'desktopSrTrigger' : 'inTargetSrTrigger');
+    positionSfSrDropdown(trig);
+  }
+});
+
+// ═══ SAVE CONFIRMATION PREVIEW POPUP ═══
+let pendingConfirmedSaveFn = null;
+
+function openSaveConfirmModal({ kind, title, subtitle, summaryCards, warningHtml, itemsHtml, countLabel, okLabel, onConfirm }) {
+  pendingConfirmedSaveFn = onConfirm;
+  const header = document.getElementById('saveConfirmHeader');
+  const titleEl = document.getElementById('saveConfirmTitle');
+  const subEl = document.getElementById('saveConfirmSubtitle');
+  const sumBar = document.getElementById('saveConfirmSummaryBar');
+  const warnBox = document.getElementById('saveConfirmWarningBox');
+  const listEl = document.getElementById('saveConfirmList');
+  const badgeEl = document.getElementById('saveConfirmCountBadge');
+  const okBtn = document.getElementById('saveConfirmOkBtn');
+
+  if (kind === 'fbm') {
+    header.className = 'flex items-center justify-between px-5 py-3.5 border-b-[2.5px] border-[#111111] bg-[#FFD426] text-[#111111] flex-shrink-0';
+    okBtn.className = 'px-5 py-2.5 text-xs font-black rounded-full liquid-pill-accent cursor-pointer flex items-center gap-1.5 ios-spring';
+  } else {
+    header.className = 'flex items-center justify-between px-5 py-3.5 border-b-[2.5px] border-[#111111] bg-[#F25019] text-white flex-shrink-0';
+    okBtn.className = 'px-5 py-2.5 text-xs font-black rounded-full liquid-pill-success cursor-pointer flex items-center gap-1.5 ios-spring';
+  }
+
+  titleEl.textContent = title;
+  subEl.textContent = subtitle;
+  sumBar.innerHTML = summaryCards.map(c => `
+    <div class="p-2 rounded-xl bg-[var(--content)] border-2 border-[#111111]">
+      <span class="block text-[9px] font-black uppercase text-[var(--muted-foreground)] tracking-wider">${escapeHtml(c.label)}</span>
+      <strong class="block text-xs sm:text-sm font-black mt-0.5 truncate">${escapeHtml(c.value)}</strong>
+    </div>`).join('');
+
+  if (warningHtml) {
+    warnBox.innerHTML = warningHtml;
+    warnBox.classList.remove('hidden');
+  } else {
+    warnBox.classList.add('hidden');
+    warnBox.innerHTML = '';
+  }
+
+  listEl.innerHTML = itemsHtml;
+  badgeEl.textContent = countLabel;
+  okBtn.querySelector('span').textContent = okLabel || 'Ya, Simpan Sekarang';
+
+  openModal('confirm-save');
+  refreshScrollFade(document.getElementById('saveConfirmListFrame'), 48);
+}
+
+function closeSaveConfirmModal() {
+  pendingConfirmedSaveFn = null;
+  closeModal('confirm-save');
+}
+
+function executeConfirmedSave() {
+  const fn = pendingConfirmedSaveFn;
+  pendingConfirmedSaveFn = null;
+  closeModal('confirm-save', true);
+  if (typeof fn === 'function') fn();
+}
+
 function populateSrSelectOptions() {
   const grp     = document.getElementById('srOptGroup');
   const dSel    = document.getElementById('desktopSrDropdown');
@@ -2914,6 +3516,7 @@ function populateSrSelectOptions() {
   if (mobileSel && prevMobile) mobileSel.value = prevMobile;
   if (dSel) dSel.value = (prevDesktop && prevDesktop.startsWith('SR')) ? prevDesktop : (activeSheet.startsWith('SR') ? activeSheet : '');
   if (inSrSel && prevTarget) inSrSel.value = (!isSrLocked(prevTarget)) ? prevTarget : todaySr;
+  syncSfSrTriggerLabels();
 }
 
 function toggleViewMode() {
@@ -2968,6 +3571,7 @@ function updateDesktopTabsHighlight(sheetName) {
   } else if (sheetName.startsWith('SR')) {
     if (dSel) dSel.value = sheetName;
   }
+  syncSfSrTriggerLabels();
 }
 
 function updateSidebarBadges() {
@@ -3878,27 +4482,30 @@ function showFbmListSuggestions(field, queryVal) {
   const formattedNewVal = cfg.uppercase ? raw.toUpperCase() : raw;
 
   let html = matches.map(m => `
-    <div class="px-3 py-2 hover:bg-[var(--content)] cursor-pointer text-xs font-bold flex items-center justify-between gap-2"
-         onclick="selectFbmListOption('${field}', '${escapeHtml(m).replace(/'/g, "\\'")}')">
+    <li class="rounded-md px-3 py-2 hover:bg-[var(--content)] cursor-pointer text-xs font-bold flex items-center justify-between gap-2"
+        onclick="selectFbmListOption('${field}', '${escapeHtml(m).replace(/'/g, "\\'")}')">
       <span class="truncate">${highlightText(m, q)}</span>
       <span class="text-[9px] text-[var(--muted-foreground)] font-mono flex-shrink-0">${cfg.sheetLabel}</span>
-    </div>`).join('');
+    </li>`).join('');
 
   if (raw && !exactExists) {
     html += `
-      <div class="px-3 py-2.5 bg-[#FFD426]/30 hover:bg-[#FFD426]/50 cursor-pointer text-xs font-black text-[var(--foreground)] flex items-center justify-between gap-2"
-           onclick="selectFbmListOption('${field}', '${escapeHtml(formattedNewVal).replace(/'/g, "\\'")}')">
+      <li class="rounded-md px-3 py-2.5 bg-[#FFD426]/30 hover:bg-[#FFD426]/50 cursor-pointer text-xs font-black text-[var(--foreground)] flex items-center justify-between gap-2"
+          onclick="selectFbmListOption('${field}', '${escapeHtml(formattedNewVal).replace(/'/g, "\\'")}')">
         <span>+ Gunakan "${escapeHtml(formattedNewVal)}"</span>
         <span class="text-[9px] uppercase tracking-wider flex-shrink-0">Simpan ke ${cfg.sheetLabel}</span>
-      </div>`;
+      </li>`;
   }
 
   if (!html) {
-    html = `<div class="p-3 text-xs text-center text-[var(--muted-foreground)]">Daftar ${cfg.sheetLabel} kosong. Ketik manual untuk menambah.</div>`;
+    html = `<li class="p-3 text-xs text-center text-[var(--muted-foreground)]">Daftar ${cfg.sheetLabel} kosong. Ketik manual untuk menambah.</li>`;
   }
 
-  sug.innerHTML = html;
+  const ulEl = sug.querySelector('ul');
+  if (ulEl) ulEl.innerHTML = html;
+  else sug.innerHTML = html;
   sug.classList.remove('hidden');
+  refreshScrollFade(sug, 52);
 }
 
 function selectFbmListOption(field, value) {
@@ -4035,6 +4642,7 @@ function renderFbmBatchQueue() {
   }).join('');
 
   updateFbmSaveButtonLabel();
+  refreshScrollFade(document.getElementById('fbmBatchQueueListFrame'), 44);
 }
 
 function submitFormBarangMasuk() {
@@ -4053,6 +4661,64 @@ function submitFormBarangMasuk() {
     return;
   }
 
+  const totalInQty = itemsToSave.reduce((s, it) => s + (Number(it.inQty) || 0), 0);
+  const newMasterTags = new Set();
+  const previewItemsHtml = itemsToSave.map((it, idx) => {
+    const seqNum = (formMasukData.length + idx + 1).toString().padStart(4, '0');
+    const previewKode = `(${it.divisi})${it.namaBarang}(${it.satuan})${seqNum}`;
+    const col = divisiColors[it.divisi] || { bg: '#EDE6D4', text: '#111111' };
+    const isNewNama = !isValueInMasterList(listNamaBarang, it.namaBarang);
+    const isNewSat = !isValueInMasterList(listSatuan, it.satuan);
+    const isNewDiv = !isValueInMasterList(listDivisi, it.divisi);
+    if (isNewNama) newMasterTags.add('LIST NAMA BARANG');
+    if (isNewSat) newMasterTags.add('LIST SATUAN');
+    if (isNewDiv) newMasterTags.add('LIST DIVISI');
+    const newBadges = [
+      isNewNama ? 'Nama Baru' : '',
+      isNewSat ? 'Satuan Baru' : '',
+      isNewDiv ? 'Divisi Baru' : ''
+    ].filter(Boolean).map(lbl => `<span class="text-[9px] px-1.5 py-0.5 rounded bg-[#FFD426] text-[#111111] border border-[#111111] font-black">+ ${lbl}</span>`).join('');
+
+    return `
+      <li class="p-2.5 rounded-xl border border-[#111111]/25 bg-[var(--content)]/45 flex items-start justify-between gap-2.5">
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="text-[10px] font-mono font-bold text-[var(--muted-foreground)]">#${idx + 1}</span>
+            <span class="px-1.5 py-0.5 rounded-full text-[9px] font-black uppercase border border-[#111111]" style="background:${col.bg};color:${col.text}">${escapeHtml(it.divisi)}</span>
+            <span class="text-xs font-extrabold">${escapeHtml(it.namaBarang)}</span>
+            ${newBadges}
+          </div>
+          <p class="text-[10px] font-mono text-[var(--link)] break-all mt-0.5">${escapeHtml(previewKode)}</p>
+          <p class="text-[10px] text-[var(--muted-foreground)] font-semibold mt-0.5">Tgl Masuk: <strong class="text-[var(--foreground)]">${escapeHtml(it.tglMasuk)}</strong></p>
+        </div>
+        <div class="text-right flex-shrink-0">
+          <span class="block text-[9px] font-black uppercase text-[var(--muted-foreground)]">Masuk (IN)</span>
+          <strong class="text-sm font-black text-[var(--success)]">+${formatIndoQty(it.inQty)}</strong>
+          <span class="block text-[10px] font-bold text-[var(--muted-foreground)]">${escapeHtml(it.satuan)}</span>
+        </div>
+      </li>`;
+  }).join('');
+
+  openSaveConfirmModal({
+    kind: 'fbm',
+    title: 'Konfirmasi Barang Masuk',
+    subtitle: 'Periksa kembali daftar barang yang akan dicatat ke FORM BARANG MASUK',
+    summaryCards: [
+      { label: 'Target Sheet', value: 'FORM MASUK' },
+      { label: 'Jumlah Item', value: `${itemsToSave.length} baris` },
+      { label: 'Total Qty IN', value: `+${formatIndoQty(totalInQty)}` }
+    ],
+    warningHtml: newMasterTags.size
+      ? `<span>Ada data baru yang juga akan otomatis ditambahkan ke: <strong>${[...newMasterTags].join(', ')}</strong>.</span>`
+      : '',
+    itemsHtml: previewItemsHtml,
+    countLabel: `${itemsToSave.length} item`,
+    okLabel: itemsToSave.length > 1 ? `Ya, Simpan ${itemsToSave.length} Item` : 'Ya, Simpan Sekarang',
+    onConfirm: () => executeSaveFormBarangMasuk(itemsToSave)
+  });
+}
+
+function executeSaveFormBarangMasuk(itemsToSave) {
   const addedListNotes = new Set();
   const createdRecords = [];
 
@@ -4148,7 +4814,7 @@ function submitFormBarangMasuk() {
         device: rec.device
       }
     }));
-    enqueueBackgroundSync(payloads, null, `${createdRecords.length} barang masuk`, true);
+    enqueueBackgroundSync(payloads, startRect, `${createdRecords.length} barang masuk`, true);
   } else {
     const extraMsg = addedListNotes.size ? ` • Baru: ${[...addedListNotes].join(', ')}` : '';
     showToast(`${createdRecords.length} barang masuk tersimpan lokal${extraMsg}`, addedListNotes.size ? 'warning' : 'success');
@@ -4183,6 +4849,7 @@ function onTargetSrChanged(val) {
     return;
   }
   document.getElementById('prevTglSrFormula').textContent = val;
+  syncSfSrTriggerLabels();
 }
 function prefillInputSr(kodeBarang) { openInputModal(); selectItemForInput(kodeBarang); }
 function clearInputFields() {
@@ -4222,25 +4889,28 @@ function onItemSearchInput(val) {
       )
     : inventoryData;
 
+  const ulEl = sug.querySelector('ul');
   if (!matches.length) {
-    sug.innerHTML = `<div class="p-3 text-xs text-center text-[var(--muted-foreground)]">${inventoryData.length ? 'Barang tidak ditemukan di INVENTORY' : 'Database INVENTORY masih kosong'}</div>`;
+    const emptyMsg = `<li class="p-3 text-xs text-center text-[var(--muted-foreground)]">${inventoryData.length ? 'Barang tidak ditemukan di INVENTORY' : 'Database INVENTORY masih kosong'}</li>`;
+    if (ulEl) ulEl.innerHTML = emptyMsg; else sug.innerHTML = emptyMsg;
     sug.classList.remove('hidden');
+    refreshScrollFade(sug, 60);
     return;
   }
 
-  const headerHtml = `<div class="px-3 py-1.5 bg-[var(--content)] text-[10px] font-extrabold text-[var(--foreground)] flex items-center justify-between sticky top-0 z-10 border-b border-[#111111]/20">
+  const headerHtml = `<li class="px-2.5 py-1.5 rounded-md bg-[var(--content)] text-[10px] font-extrabold text-[var(--foreground)] flex items-center justify-between mb-1">
     <span>Menampilkan ${matches.length} dari ${inventoryData.length} barang</span>
     ${q ? `<span>Filter: "${escapeHtml(val.trim())}"</span>` : '<span>Semua Database INVENTORY</span>'}
-  </div>`;
+  </li>`;
 
   const itemsHtml = matches.map(m => {
     const sisa = Math.max(0, (m.stock || 0) - getQueuedOutForKode(m.kodeBarang));
     const hasStock = sisa > 0;
     const pendingBadge = m.isPendingKode
-      ? `<span class="text-[9px] px-1.5 py-0.5 rounded bg-[#DC2626] text-white font-black flex-shrink-0">⏳ Belum Sinkron</span>`
+      ? `<span class="text-[9px] px-1.5 py-0.5 rounded bg-[#DC2626] text-white font-black flex-shrink-0">Belum Sinkron</span>`
       : '';
     return `
-      <div class="p-2.5 hover:bg-[var(--content)] cursor-pointer transition-colors ${m.isPendingKode ? 'bg-red-500/5' : ''}" onclick="selectItemForInput('${escapeHtml(m.kodeBarang).replace(/'/g, "\\'")}')">
+      <li class="rounded-md p-2.5 hover:bg-[var(--content)] cursor-pointer transition-colors ${m.isPendingKode ? 'bg-red-500/5' : ''}" onclick="selectItemForInput('${escapeHtml(m.kodeBarang).replace(/'/g, "\\'")}')">
         <div class="flex items-center justify-between gap-2">
           <p class="text-xs font-extrabold leading-tight truncate">${highlightText(m.namaBarang, q)}</p>
           <div class="flex items-center gap-1 flex-shrink-0">
@@ -4252,11 +4922,13 @@ function onItemSearchInput(val) {
           <span class="font-mono truncate">${highlightText(m.kodeBarang, q)}${m.tglMasuk ? ' • ' + escapeHtml(m.tglMasuk) : ''}</span>
           <span class="flex-shrink-0">Stok: <strong class="${hasStock ? 'text-[var(--success)]' : 'text-[var(--error)]'}">${formatIndoQty(sisa)} ${escapeHtml(m.satuan || 'PCS')}</strong></span>
         </div>
-      </div>`;
+      </li>`;
   }).join('');
 
-  sug.innerHTML = headerHtml + itemsHtml;
+  if (ulEl) ulEl.innerHTML = headerHtml + itemsHtml;
+  else sug.innerHTML = headerHtml + itemsHtml;
   sug.classList.remove('hidden');
+  refreshScrollFade(sug, 60);
 }
 function selectItemForInput(kodeBarang) {
   const inv=inventoryData.find(m=>m.kodeBarang===kodeBarang);
@@ -4422,6 +5094,7 @@ function renderSrBatchQueue() {
   }).join('');
 
   updateSrSaveButtonLabel();
+  refreshScrollFade(document.getElementById('srBatchQueueListFrame'), 44);
 }
 
 function submitSrInput() {
@@ -4447,6 +5120,59 @@ function submitSrInput() {
     return;
   }
 
+  const totalOutQty = itemsToSave.reduce((s, it) => s + (Number(it.out) || 0), 0);
+  const srSet = [...new Set(itemsToSave.map(it => it.targetSr))];
+  let overStockCount = 0;
+  const previewItemsHtml = itemsToSave.map((it, idx) => {
+    const col = divisiColors[it.divisi] || { bg: '#EDE6D4', text: '#111111' };
+    const inv = inventoryData.find(m => m.kodeBarang === it.kodeBarang);
+    const liveSisa = inv ? inv.stock : it.sisaStock;
+    const afterSisa = liveSisa - it.out;
+    const isOver = it.out > liveSisa;
+    if (isOver) overStockCount++;
+
+    return `
+      <li class="p-2.5 rounded-xl border ${isOver ? 'border-[#DC2626] bg-red-500/10' : 'border-[#111111]/25 bg-[var(--content)]/45'} flex items-start justify-between gap-2.5">
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="text-[10px] font-mono font-bold text-[var(--muted-foreground)]">#${idx + 1}</span>
+            <span class="px-1.5 py-0.5 rounded-full text-[9px] font-black bg-[#F25019] text-white border border-[#111111]">${escapeHtml(it.targetSr)}</span>
+            <span class="px-1.5 py-0.5 rounded-full text-[9px] font-black uppercase border border-[#111111]" style="background:${col.bg};color:${col.text}">${escapeHtml(it.divisi || 'UMUM')}</span>
+            <span class="text-xs font-extrabold">${escapeHtml(it.namaBarang)}</span>
+          </div>
+          <p class="text-[10px] font-mono text-[var(--muted-foreground)] break-all mt-0.5">${escapeHtml(it.kodeBarang)}</p>
+          <p class="text-[10px] font-semibold mt-0.5 ${isOver ? 'text-[var(--error)] font-black' : 'text-[var(--muted-foreground)]'}">
+            Sisa stok: ${formatIndoQty(liveSisa)} &rarr; ${formatIndoQty(afterSisa)} ${escapeHtml(it.satuan || 'PCS')}${isOver ? ' (Melebihi stok!)' : ''}
+          </p>
+        </div>
+        <div class="text-right flex-shrink-0">
+          <span class="block text-[9px] font-black uppercase text-[var(--muted-foreground)]">Keluar (OUT)</span>
+          <strong class="text-sm font-black text-[#F25019] dark:text-[#FFD426]">-${formatIndoQty(it.out)}</strong>
+          <span class="block text-[10px] font-bold text-[var(--muted-foreground)]">${escapeHtml(it.satuan || 'PCS')}</span>
+        </div>
+      </li>`;
+  }).join('');
+
+  openSaveConfirmModal({
+    kind: 'sr',
+    title: 'Konfirmasi Pengeluaran SR',
+    subtitle: 'Periksa kembali barang & jumlah OUT yang akan disimpan',
+    summaryCards: [
+      { label: 'Target Sheet', value: srSet.join(', ') },
+      { label: 'Jumlah Item', value: `${itemsToSave.length} baris` },
+      { label: 'Total Qty OUT', value: `-${formatIndoQty(totalOutQty)}` }
+    ],
+    warningHtml: overStockCount > 0
+      ? `<span>Perhatian: <strong>${overStockCount} item</strong> memiliki jumlah OUT yang melebihi sisa stok saat ini. Pastikan angka sudah benar.</span>`
+      : '',
+    itemsHtml: previewItemsHtml,
+    countLabel: `${itemsToSave.length} item`,
+    okLabel: itemsToSave.length > 1 ? `Ya, Simpan ${itemsToSave.length} Item` : 'Ya, Simpan Sekarang',
+    onConfirm: () => executeSaveSrInput(itemsToSave)
+  });
+}
+
+function executeSaveSrInput(itemsToSave) {
   const createdRecords = [];
   itemsToSave.forEach((item, idx) => {
     const inv = inventoryData.find(m => m.kodeBarang === item.kodeBarang);
@@ -4517,7 +5243,7 @@ function submitSrInput() {
         device: rec.device
       }
     }));
-    enqueueBackgroundSync(payloads, null, `${createdRecords.length} pengeluaran SR`, true);
+    enqueueBackgroundSync(payloads, startRect, `${createdRecords.length} pengeluaran SR`, true);
   } else {
     showToast(`${createdRecords.length} pengeluaran barang tersimpan lokal (${lastTargetSr})`, 'success');
   }
@@ -4532,38 +5258,134 @@ function pulseBounceElement(el) {
   setTimeout(() => el.classList.remove('is-bounce-land'), 440);
 }
 
-function triggerMinimizeToBounce(startRect, labelText, kind = 'sr') {
-  const pillEl = document.getElementById('bgSyncPill');
-  const targetEl = (pillEl && !pillEl.classList.contains('hidden') && pillEl.getBoundingClientRect().width > 0)
-    ? pillEl
-    : (document.getElementById('headerSrBadge') || document.getElementById('quickSyncBtn'));
+function getFormActionButton(kindOrId) {
+  const isFbm = kindOrId === 'fbm' || kindOrId === 'form-masuk';
+  const btn = document.getElementById(isFbm ? 'headerMasukBtn' : 'headerInputSrBtn');
+  if (btn && btn.getBoundingClientRect().width > 0) return btn;
+  return document.getElementById('bigCenterBtn') || document.getElementById('headerSrBadge');
+}
+
+function playGenieEffect(startRect, targetEl, options = {}) {
   if (!targetEl) return;
-
   const endRect = targetEl.getBoundingClientRect();
-  const fromX = startRect && startRect.width > 0 ? (startRect.left + startRect.width / 2) : (window.innerWidth / 2);
-  const fromY = startRect && startRect.height > 0 ? (startRect.top + startRect.height / 2) : (window.innerHeight * 0.55);
-  const toX = endRect.left + endRect.width / 2;
-  const toY = endRect.top + endRect.height / 2;
-  const dx = toX - fromX;
-  const dy = toY - fromY;
+  if (!endRect || endRect.width === 0) return;
 
-  const bgClass = kind === 'fbm' ? 'bg-[#FFD426] text-[#111111]' : 'bg-[#F25019] text-white';
-  const badgeText = kind === 'fbm' ? 'MASUK' : 'SR';
-  const flyerW = Math.min(Math.max(startRect ? startRect.width * 0.65 : 220, 170), 300);
+  const isStatus = Boolean(options.isStatus);
+  const bg = options.bg || '#16A34A';
+  const fg = options.fg || '#FFFFFF';
+  const label = options.label || '';
+  const badge = options.badge || '';
+  const duration = options.duration || 430;
+  const delay = options.delay || 0;
 
-  const flyer = document.createElement('div');
-  flyer.className = `bg-sync-fly flex items-center gap-2 px-3.5 py-2 rounded-2xl ${bgClass} border-2 border-[#111111] shadow-[4px_4px_0px_#111111]`;
-  flyer.style.width = `${flyerW}px`;
-  flyer.style.left = `${fromX - flyerW / 2}px`;
-  flyer.style.top = `${fromY - 20}px`;
-  flyer.innerHTML = `
-    <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-[#111111] text-[#FFD426] flex-shrink-0">${badgeText}</span>
-    <span class="text-xs font-extrabold truncate flex-1">${escapeHtml(labelText)}</span>
-    <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-  `;
-  document.body.appendChild(flyer);
+  const sW = startRect && startRect.width > 0 ? startRect.width : (isStatus ? 210 : 340);
+  const sH = startRect && startRect.height > 0 ? startRect.height : (isStatus ? 40 : 240);
+  const sLeft = startRect && startRect.width > 0 ? startRect.left : (window.innerWidth / 2 - sW / 2);
+  const sTop = startRect && startRect.height > 0 ? startRect.top : (window.innerHeight / 2 - sH / 2);
 
-  // Also bounce the newly added first row/card in the table/grid
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    pulseBounceElement(targetEl);
+    return;
+  }
+
+  const ghost = document.createElement('div');
+  ghost.className = isStatus ? 'genie-ghost-status flex items-center gap-2 px-3 py-1.5' : 'genie-ghost flex flex-col justify-between p-3';
+  ghost.style.left = `${sLeft}px`;
+  ghost.style.top = `${sTop}px`;
+  ghost.style.width = `${sW}px`;
+  ghost.style.height = `${sH}px`;
+  ghost.style.background = isStatus ? bg : 'var(--card-solid, #FFFDF7)';
+  ghost.style.color = isStatus ? fg : 'var(--foreground, #111111)';
+  ghost.style.opacity = '0';
+
+  if (isStatus) {
+    ghost.innerHTML = `
+      <span class="w-2.5 h-2.5 rounded-full bg-white animate-pulse flex-shrink-0"></span>
+      <span class="text-xs font-extrabold truncate flex-1">${escapeHtml(label)}</span>
+    `;
+  } else {
+    ghost.innerHTML = `
+      <div class="flex items-center justify-between gap-2 pb-2 border-b-2 border-[#111111]/20" style="background:${bg};color:${fg};margin:-12px -12px 8px -12px;padding:10px 12px;">
+        <span class="text-xs font-black uppercase tracking-wider truncate">${escapeHtml(badge)}</span>
+        <span class="text-xs font-bold truncate">${escapeHtml(label)}</span>
+      </div>
+      <div class="space-y-2 opacity-60 flex-1 overflow-hidden">
+        <div class="h-3 w-3/4 rounded bg-[#111111]/15"></div>
+        <div class="h-3 w-1/2 rounded bg-[#111111]/15"></div>
+        <div class="h-8 w-full rounded bg-[#111111]/10"></div>
+      </div>
+    `;
+  }
+  document.body.appendChild(ghost);
+
+  const startCenterX = sLeft + sW / 2;
+  const endCenterX = endRect.left + endRect.width / 2;
+  const endTopY = endRect.top;
+  const dx = endCenterX - startCenterX;
+  const dy = endTopY - sTop;
+  const skewDir = dx >= 0 ? -8 : 8;
+  const scaleXEnd = Math.max(0.08, endRect.width / sW);
+  const scaleYEnd = Math.max(0.08, endRect.height / sH);
+
+  if (!ghost.animate) {
+    ghost.remove();
+    pulseBounceElement(targetEl);
+    return;
+  }
+
+  const anim = ghost.animate([
+    {
+      opacity: 0.96,
+      transform: 'translate3d(0px, 0px, 0) scale3d(1, 1, 1) skewX(0deg)',
+      clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)'
+    },
+    {
+      opacity: 0.95,
+      transform: `translate3d(${dx * 0.24}px, ${dy * 0.20}px, 0) scale3d(0.76, 0.88, 1) skewX(${skewDir * 0.7}deg)`,
+      clipPath: 'polygon(14% 0%, 86% 0%, 96% 100%, 4% 100%)',
+      offset: 0.28
+    },
+    {
+      opacity: 0.88,
+      transform: `translate3d(${dx * 0.68}px, ${dy * 0.64}px, 0) scale3d(0.36, 0.56, 1) skewX(${skewDir}deg)`,
+      clipPath: 'polygon(28% 0%, 72% 0%, 100% 100%, 0% 100%)',
+      offset: 0.65
+    },
+    {
+      opacity: 0.12,
+      transform: `translate3d(${dx}px, ${dy}px, 0) scale3d(${scaleXEnd}, ${scaleYEnd}, 1) skewX(0deg)`,
+      clipPath: 'polygon(40% 0%, 60% 0%, 100% 100%, 0% 100%)'
+    }
+  ], {
+    duration,
+    delay,
+    easing: 'cubic-bezier(0.32, 0.0, 0.18, 1)',
+    fill: 'forwards'
+  });
+
+  anim.onfinish = () => {
+    ghost.remove();
+    pulseBounceElement(targetEl);
+  };
+}
+
+function triggerMinimizeToBounce(startRect, labelText, kind = 'sr') {
+  const isFbm = kind === 'fbm';
+  const actionBtn = getFormActionButton(kind);
+  const bg = isFbm
+    ? 'linear-gradient(180deg, #3BBF24 0%, #239A1A 100%)'
+    : 'linear-gradient(180deg, #F23829 0%, #D21D13 100%)';
+
+  // 1) Genie effect: Form kembali ke tombol Masuk / Input SR di header
+  playGenieEffect(startRect, actionBtn, {
+    bg,
+    fg: '#FFFFFF',
+    badge: isFbm ? 'MASUK' : 'INPUT SR',
+    label: labelText,
+    duration: 440,
+    isStatus: false
+  });
+
   requestAnimationFrame(() => {
     const firstRow = document.querySelector('#productList .table-dense tbody tr:first-child, #productList .ios-card-fluid:first-child');
     if (firstRow) {
@@ -4571,31 +5393,125 @@ function triggerMinimizeToBounce(startRect, labelText, kind = 'sr') {
       setTimeout(() => firstRow.classList.remove('save-bounce-row'), 400);
     }
   });
+}
 
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !flyer.animate) {
-    flyer.remove();
-    pulseBounceElement(targetEl);
-    return;
+function triggerSyncStatusGenie(startRect, statusText) {
+  const pillEl = document.getElementById('bgSyncPill');
+  const targetEl = (pillEl && !pillEl.classList.contains('hidden') && pillEl.getBoundingClientRect().width > 0)
+    ? pillEl
+    : (document.getElementById('syncStatusText') || document.getElementById('quickSyncBtn'));
+  if (!targetEl) return;
+
+  const fromRect = startRect && startRect.width > 0
+    ? {
+        left: startRect.left + startRect.width / 2 - 110,
+        top: startRect.top + 18,
+        width: 220,
+        height: 36
+      }
+    : {
+        left: window.innerWidth / 2 - 110,
+        top: window.innerHeight * 0.28,
+        width: 220,
+        height: 36
+      };
+
+  playGenieEffect(fromRect, targetEl, {
+    bg: '#F25019',
+    fg: '#FFFFFF',
+    label: statusText || 'Sinkronisasi berjalan...',
+    duration: 460,
+    delay: 80,
+    isStatus: true
+  });
+}
+
+let liveSyncBannerHideTimer = null;
+
+function updateLiveSyncBanners(state = null, customText = '') {
+  const banners = [
+    document.getElementById('fbmLiveSyncBanner'),
+    document.getElementById('srLiveSyncBanner')
+  ].filter(Boolean);
+  if (!banners.length) return;
+
+  const isRunning = bgSyncRunning;
+  const pendingCount = bgSyncQueue.length;
+  const isOffline = !navigator.onLine;
+  const total = Math.max(bgSyncTotal, pendingCount, 1);
+  const done = Math.min(bgSyncDone, total);
+  const pct = isRunning ? Math.max(8, Math.round((done / total) * 100)) : (state === 'done' ? 100 : (pendingCount > 0 ? 15 : 0));
+
+  if (liveSyncBannerHideTimer) {
+    clearTimeout(liveSyncBannerHideTimer);
+    liveSyncBannerHideTimer = null;
   }
 
-  // Minimize with slight upward arc, shrink into badge target, then trigger spring bounce on target
-  const arcY = Math.min(dy * 0.45, -24);
-  const anim = flyer.animate([
-    { transform: 'translate3d(0, 0, 0) scale3d(1.06, 1.06, 1)', opacity: 1 },
-    { transform: `translate3d(${dx * 0.35}px, ${arcY}px, 0) scale3d(0.72, 0.72, 1)`, opacity: 0.98, offset: 0.38 },
-    { transform: `translate3d(${dx * 0.88}px, ${dy * 0.9}px, 0) scale3d(0.32, 0.32, 1)`, opacity: 0.9, offset: 0.82 },
-    { transform: `translate3d(${dx}px, ${dy}px, 0) scale3d(0.16, 0.16, 1)`, opacity: 0.15 }
-  ], {
-    duration: 320,
-    easing: 'cubic-bezier(0.32, 0.0, 0.2, 1)',
-    fill: 'forwards'
+  let html = '';
+  let bgClass = '';
+
+  if (isRunning || state === 'syncing') {
+    bgClass = 'bg-[#F25019]/15';
+    const msg = customText || `Sinkronisasi Google Sheets berjalan (${done}/${total})`;
+    html = `
+      <div class="flex items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2 min-w-0">
+          <svg class="w-4 h-4 text-[#F25019] animate-spin-fast flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          <span class="font-extrabold truncate">${escapeHtml(msg)}</span>
+        </div>
+        <span class="text-[11px] font-black text-[#F25019] flex-shrink-0">${pct}%</span>
+      </div>
+      <div class="live-sync-progress-track">
+        <div class="live-sync-progress-bar bg-[#F25019]" style="width:${pct}%"></div>
+      </div>
+      <p class="text-[10px] font-semibold text-[var(--muted-foreground)]">Sync belum selesai — Anda tetap bisa menyiapkan input berikutnya, atau tunggu hingga selesai.</p>`;
+  } else if (isOffline || state === 'offline') {
+    bgClass = 'bg-[#FFD426]/30';
+    const msg = pendingCount > 0 ? `Offline • ${pendingCount} antrian menunggu koneksi` : 'Mode Offline • Input akan auto-sync saat online';
+    html = `
+      <div class="flex items-center justify-between gap-2 text-xs">
+        <span class="font-extrabold truncate">${escapeHtml(msg)}</span>
+        <span class="text-[10px] px-2 py-0.5 rounded-full bg-[#FFD426] text-[#111111] border border-[#111111] font-black flex-shrink-0">OFFLINE</span>
+      </div>`;
+  } else if (pendingCount > 0 || state === 'partial') {
+    bgClass = 'bg-[#FFD426]/35';
+    html = `
+      <div class="flex items-center justify-between gap-2 text-xs">
+        <span class="font-extrabold truncate">Ada ${pendingCount} data belum selesai disinkronkan</span>
+        <button type="button" onclick="flushPendingSyncNow()" class="px-2.5 py-1 text-[10px] font-black rounded-full bg-[#0E4194] text-white border border-[#111111] cursor-pointer flex-shrink-0">Sync Sekarang</button>
+      </div>`;
+  } else if (state === 'done') {
+    bgClass = 'bg-[#15803D]/15';
+    html = `
+      <div class="flex items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-1.5 min-w-0">
+          <svg class="w-4 h-4 text-[#15803D] flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          <span class="font-extrabold text-[#15803D] dark:text-[#4ADE80] truncate">${escapeHtml(customText || 'Sinkronisasi selesai! Siap input baru.')}</span>
+        </div>
+        <span class="text-[10px] font-black text-[#15803D] dark:text-[#4ADE80]">100%</span>
+      </div>
+      <div class="live-sync-progress-track">
+        <div class="live-sync-progress-bar bg-[#15803D]" style="width:100%"></div>
+      </div>`;
+  }
+
+  banners.forEach(b => {
+    if (!html) {
+      b.classList.add('hidden');
+      b.innerHTML = '';
+      return;
+    }
+    b.className = `live-sync-banner p-2.5 sm:p-3 text-[var(--foreground)] space-y-1.5 ${bgClass}`;
+    b.innerHTML = html;
   });
 
-  anim.onfinish = () => {
-    flyer.remove();
-    pulseBounceElement(document.getElementById('bgSyncPill') && !document.getElementById('bgSyncPill').classList.contains('hidden') ? document.getElementById('bgSyncPill') : targetEl);
-    pulseBounceElement(document.getElementById('headerSrBadge'));
-  };
+  if (state === 'done' && !isRunning && pendingCount === 0) {
+    liveSyncBannerHideTimer = setTimeout(() => {
+      if (!bgSyncRunning && bgSyncQueue.length === 0) {
+        banners.forEach(b => { b.classList.add('hidden'); b.innerHTML = ''; });
+      }
+    }, 2600);
+  }
 }
 
 function animateMinimizeToTopStatus(startRect, labelText) {
@@ -4621,6 +5537,7 @@ function updateBgSyncPillUI(state, text) {
     if (spinner) spinner.classList.remove('hidden');
     pillText.textContent = text;
     if (statusEl) statusEl.textContent = `Menyimpan di latar belakang (${bgSyncDone}/${bgSyncTotal}) • Silakan lanjut input`;
+    updateLiveSyncBanners('syncing', text);
   } else if (state === 'offline') {
     pill.classList.remove('hidden', 'bg-[#F25019]', 'bg-[#15803D]', 'bg-[#0E4194]', 'text-white');
     pill.classList.add('inline-flex', 'bg-[#FFD426]', 'text-[#111111]');
@@ -4629,6 +5546,7 @@ function updateBgSyncPillUI(state, text) {
     if (statusEl) statusEl.textContent = bgSyncQueue.length > 0
       ? `Offline • ${bgSyncQueue.length} input tersimpan lokal, auto-sync saat online`
       : 'Offline • Input akan otomatis sinkron saat koneksi kembali';
+    updateLiveSyncBanners('offline', text);
   } else if (state === 'done') {
     pill.classList.remove('hidden', 'bg-[#F25019]', 'bg-[#FFD426]', 'bg-[#0E4194]', 'text-[#111111]');
     pill.classList.add('inline-flex', 'bg-[#15803D]', 'text-white');
@@ -4636,6 +5554,7 @@ function updateBgSyncPillUI(state, text) {
     pillText.textContent = text;
     const now = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
     if (statusEl) statusEl.textContent = `Tersinkron • ${now} (${listNamaBarang.length} item master)`;
+    updateLiveSyncBanners('done', text);
     bgSyncHideTimer = setTimeout(() => {
       pill.classList.add('pill-leave');
       setTimeout(() => { pill.classList.add('hidden'); pill.classList.remove('inline-flex', 'pill-leave'); }, 240);
@@ -4646,6 +5565,7 @@ function updateBgSyncPillUI(state, text) {
     if (spinner) spinner.classList.add('hidden');
     pillText.textContent = text;
     if (statusEl) statusEl.textContent = `${bgSyncQueue.length} input menunggu koneksi • otomatis sinkron saat online`;
+    updateLiveSyncBanners('partial', text);
   }
 
   if (wasHidden) requestAnimationFrame(() => pill.classList.remove('pill-enter'));
@@ -4665,8 +5585,8 @@ function enqueueBackgroundSync(items, startRect, label, skipFlyer = false) {
     return;
   }
 
-  if (!skipFlyer) animateMinimizeToTopStatus(startRect, `Menyimpan ${label}...`);
   updateBgSyncPillUI('syncing', `Menyimpan ${bgSyncDone}/${bgSyncTotal}...`);
+  triggerSyncStatusGenie(startRect, `Sync ${items.length} item ke Sheets...`);
 
   if (!bgSyncRunning) processBgSyncQueue(false);
 }
@@ -5034,6 +5954,15 @@ function openModal(id) {
   if (backdrop) {
     requestAnimationFrame(() => backdrop.classList.remove('is-opening'));
   }
+  if (id==='form-masuk' || id==='input-sr') {
+    updateLiveSyncBanners();
+    if (bgSyncRunning || bgSyncQueue.length > 0) {
+      const pendingInfo = bgSyncRunning
+        ? `Sinkronisasi sebelumnya masih berjalan (${bgSyncDone}/${Math.max(bgSyncTotal, bgSyncQueue.length)}). Pantau live status di atas form.`
+        : `Ada ${bgSyncQueue.length} data sebelumnya belum selesai sync. Pantau live status di atas form.`;
+      showToast(pendingInfo, 'warning');
+    }
+  }
   if (id==='form-masuk') {
     if (!document.getElementById('fbm-tgl').value) setFbmDate(getTodayDateStr());
     if (!document.getElementById('fbm-divisi').value && listDivisi.length) {
@@ -5054,6 +5983,7 @@ function closeModal(id, instant = false) {
   const modal = document.getElementById(`modal-${id}`);
   if (!modal || modal.classList.contains('hidden')) return;
   closeAllFbmSuggestions();
+  closeSfSrDropdown();
   const itemSug = document.getElementById('itemSuggestions');
   if (itemSug) itemSug.classList.add('hidden');
   const box = modal.querySelector('.responsive-modal-box');
@@ -5065,6 +5995,18 @@ function closeModal(id, instant = false) {
     if (backdrop) backdrop.classList.remove('is-closing');
     document.body.style.overflow='';
     return;
+  }
+  if ((id === 'form-masuk' || id === 'input-sr') && box) {
+    const startRect = box.getBoundingClientRect();
+    const targetBtn = getFormActionButton(id);
+    playGenieEffect(startRect, targetBtn, {
+      bg: id === 'form-masuk' ? 'linear-gradient(180deg, #3BBF24 0%, #239A1A 100%)' : 'linear-gradient(180deg, #F23829 0%, #D21D13 100%)',
+      fg: '#FFFFFF',
+      badge: id === 'form-masuk' ? 'MASUK' : 'INPUT SR',
+      label: 'Kembali ke tombol',
+      duration: 380,
+      isStatus: false
+    });
   }
   if (box) box.classList.add('is-closing');
   if (backdrop) backdrop.classList.add('is-closing');
@@ -5085,8 +6027,11 @@ document.addEventListener('click', e => {
     const itemSug = document.getElementById('itemSuggestions');
     if (itemSug) itemSug.classList.add('hidden');
   }
+  if (!e.target.closest('#sfSrDropdownPanel') && !e.target.closest('#wrap-desktop-sr') && !e.target.closest('#wrap-in-target-sr')) {
+    closeSfSrDropdown();
+  }
   const sb = document.getElementById('leftSidebar');
-  if (sb && !sb.classList.contains('sidebar-collapsed') && !e.target.closest('#leftSidebar')) {
+  if (sb && !sb.classList.contains('sidebar-collapsed') && !e.target.closest('#leftSidebar') && !e.target.closest('#sfSrDropdownPanel')) {
     applySidebarState(true);
     try { localStorage.setItem('sr_sidebar_collapsed', '1'); } catch(err) {}
   }
@@ -5105,6 +6050,9 @@ document.addEventListener('keydown', e => {
     else if (e.key==='Backspace') backspacePinKey();
   }
   if (e.key==='Escape') {
+    if (activeSfSrMode) { closeSfSrDropdown(); return; }
+    const cs = document.getElementById('modal-confirm-save');
+    if (cs && !cs.classList.contains('hidden')) { closeSaveConfirmModal(); return; }
     ['form-masuk','input-sr','pin','settings','detail'].forEach(id=>{ const el=document.getElementById(`modal-${id}`); if(el&&!el.classList.contains('hidden')) closeModal(id); });
     if (inSelectMode) exitSelectMode();
   }
