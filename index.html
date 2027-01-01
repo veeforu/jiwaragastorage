@@ -2387,6 +2387,49 @@ function doPost(e) {
     return ContentService.createTextOutput(JSON.stringify({status: 'success', row: targetRow})).setMimeType(ContentService.MimeType.JSON);
   }
 
+  if (data.action === 'clear_sheets_data' &amp;&amp; Array.isArray(data.sheets)) {
+    var allowedSheets = { 'FORM BARANG MASUK': true };
+    for (var sIdx = 1; sIdx &lt;= 31; sIdx++) {
+      allowedSheets['SR' + sIdx] = true;
+    }
+    var results = [];
+    var totalRowsCleared = 0;
+    for (var cIdx = 0; cIdx &lt; data.sheets.length; cIdx++) {
+      var rawName = String(data.sheets[cIdx] || '').trim().toUpperCase();
+      if (!allowedSheets[rawName]) {
+        results.push({ sheet: rawName, status: 'skipped', reason: 'Sheet tidak diizinkan' });
+        continue;
+      }
+      var sh = ss.getSheetByName(rawName);
+      if (!sh) {
+        results.push({ sheet: rawName, status: 'not_found', rowsCleared: 0 });
+        continue;
+      }
+      var lastR = sh.getLastRow();
+      var cleared = 0;
+      if (lastR &gt;= 2) {
+        var numRows = lastR - 1;
+        if (rawName === 'FORM BARANG MASUK') {
+          var clearCols = Math.max(sh.getLastColumn(), 8);
+          sh.getRange(2, 1, numRows, clearCols).clearContent().setBackground(null);
+        } else {
+          // SR1 - SR31: kosongkan kolom A-E dan G-H, pertahankan baris 1 &amp; kolom F
+          sh.getRange(2, 1, numRows, 5).clearContent().setBackground(null);
+          sh.getRange(2, 7, numRows, 2).clearContent().setBackground(null);
+        }
+        cleared = numRows;
+        totalRowsCleared += cleared;
+      }
+      results.push({ sheet: rawName, status: 'cleared', rowsCleared: cleared });
+    }
+    SpreadsheetApp.flush();
+    return ContentService.createTextOutput(JSON.stringify({
+      status: 'success',
+      totalRowsCleared: totalRowsCleared,
+      results: results
+    })).setMimeType(ContentService.MimeType.JSON);
+  }
+
   return ContentService.createTextOutput(JSON.stringify({status: 'ignored'})).setMimeType(ContentService.MimeType.JSON);
   } finally {
     lock.releaseLock();
@@ -2424,6 +2467,76 @@ function doPost(e) {
           </div>
           <button type="button" onclick="clearAppCache()" class="px-3.5 py-2 text-xs font-black rounded-full bg-[#DC2626] text-white border-2 border-[#111111] shadow-[2px_2px_0px_#111111] ios-spring cursor-pointer flex-shrink-0">
             Clear Cache
+          </button>
+        </div>
+
+        <div class="p-3.5 rounded-2xl border-2 border-[#DC2626] bg-red-500/10 space-y-3">
+          <div class="space-y-0.5">
+            <p class="text-xs font-extrabold text-[#DC2626] dark:text-[#F87171]">Hapus Data Spreadsheet (Admin)</p>
+            <p class="text-[11px] text-[var(--muted-foreground)]">Pilih sheet yang isinya akan dikosongkan di Google Sheets (baris 2 ke bawah). <strong>Header baris 1, kolom F pada SR, rumus, URL Spreadsheet, Link Apps Script, &amp; PIN Admin tetap aman.</strong></p>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="selectClearSheetsPreset('all')" class="px-2.5 py-1 text-[10px] font-extrabold rounded-full border border-[#111111] bg-[var(--card)] text-[var(--foreground)] hover:bg-[#FFD426] hover:text-[#111111] transition-colors cursor-pointer">Pilih Semua</button>
+            <button type="button" onclick="selectClearSheetsPreset('fbm')" class="px-2.5 py-1 text-[10px] font-extrabold rounded-full border border-[#111111] bg-[var(--card)] text-[var(--foreground)] hover:bg-[#FFD426] hover:text-[#111111] transition-colors cursor-pointer">Form Masuk Saja</button>
+            <button type="button" onclick="selectClearSheetsPreset('sr')" class="px-2.5 py-1 text-[10px] font-extrabold rounded-full border border-[#111111] bg-[var(--card)] text-[var(--foreground)] hover:bg-[#FFD426] hover:text-[#111111] transition-colors cursor-pointer">Pilih SR1–SR31</button>
+            <button type="button" onclick="selectClearSheetsPreset('none')" class="px-2.5 py-1 text-[10px] font-extrabold rounded-full border border-[#111111] bg-[var(--card)] text-[var(--muted-foreground)] hover:bg-[var(--content)] transition-colors cursor-pointer">Batal Pilih</button>
+          </div>
+
+          <div class="space-y-2">
+            <label class="flex items-center gap-2 px-2.5 py-2 rounded-xl border-2 border-[#111111] bg-[var(--card)] cursor-pointer hover:border-[#DC2626] transition-colors text-xs font-extrabold text-[var(--foreground)]">
+              <input type="checkbox" class="clear-sheet-cb accent-[#DC2626] w-4 h-4" value="FORM BARANG MASUK" onchange="updateClearSheetsSelectionUI()" />
+              <span>FORM BARANG MASUK</span>
+              <span class="ml-auto text-[10px] font-semibold text-[var(--muted-foreground)]">Baris 2+ (Header aman)</span>
+            </label>
+
+            <div class="space-y-1">
+              <p class="text-[10px] font-extrabold uppercase tracking-wide text-[var(--muted-foreground)] px-0.5">Sheet Store Requisition (SR1 – SR31)</p>
+              <div class="grid grid-cols-4 sm:grid-cols-6 gap-1.5 max-h-40 overflow-y-auto p-1.5 rounded-xl border border-[#111111]/30 bg-[var(--content)]">
+            <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-xl border border-[#111111]/40 bg-[var(--card)] cursor-pointer hover:border-[#DC2626] transition-colors text-[11px] font-bold text-[var(--foreground)]"><input type="checkbox" class="clear-sheet-cb accent-[#DC2626] w-3.5 h-3.5" value="SR1" onchange="updateClearSheetsSelectionUI()" /><span>SR1</span></label>
+            <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-xl border border-[#111111]/40 bg-[var(--card)] cursor-pointer hover:border-[#DC2626] transition-colors text-[11px] font-bold text-[var(--foreground)]"><input type="checkbox" class="clear-sheet-cb accent-[#DC2626] w-3.5 h-3.5" value="SR2" onchange="updateClearSheetsSelectionUI()" /><span>SR2</span></label>
+            <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-xl border border-[#111111]/40 bg-[var(--card)] cursor-pointer hover:border-[#DC2626] transition-colors text-[11px] font-bold text-[var(--foreground)]"><input type="checkbox" class="clear-sheet-cb accent-[#DC2626] w-3.5 h-3.5" value="SR3" onchange="updateClearSheetsSelectionUI()" /><span>SR3</span></label>
+            <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-xl border border-[#111111]/40 bg-[var(--card)] cursor-pointer hover:border-[#DC2626] transition-colors text-[11px] font-bold text-[var(--foreground)]"><input type="checkbox" class="clear-sheet-cb accent-[#DC2626] w-3.5 h-3.5" value="SR4" onchange="updateClearSheetsSelectionUI()" /><span>SR4</span></label>
+            <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-xl border border-[#111111]/40 bg-[var(--card)] cursor-pointer hover:border-[#DC2626] transition-colors text-[11px] font-bold text-[var(--foreground)]"><input type="checkbox" class="clear-sheet-cb accent-[#DC2626] w-3.5 h-3.5" value="SR5" onchange="updateClearSheetsSelectionUI()" /><span>SR5</span></label>
+            <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-xl border border-[#111111]/40 bg-[var(--card)] cursor-pointer hover:border-[#DC2626] transition-colors text-[11px] font-bold text-[var(--foreground)]"><input type="checkbox" class="clear-sheet-cb accent-[#DC2626] w-3.5 h-3.5" value="SR6" onchange="updateClearSheetsSelectionUI()" /><span>SR6</span></label>
+            <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-xl border border-[#111111]/40 bg-[var(--card)] cursor-pointer hover:border-[#DC2626] transition-colors text-[11px] font-bold text-[var(--foreground)]"><input type="checkbox" class="clear-sheet-cb accent-[#DC2626] w-3.5 h-3.5" value="SR7" onchange="updateClearSheetsSelectionUI()" /><span>SR7</span></label>
+            <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-xl border border-[#111111]/40 bg-[var(--card)] cursor-pointer hover:border-[#DC2626] transition-colors text-[11px] font-bold text-[var(--foreground)]"><input type="checkbox" class="clear-sheet-cb accent-[#DC2626] w-3.5 h-3.5" value="SR8" onchange="updateClearSheetsSelectionUI()" /><span>SR8</span></label>
+            <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-xl border border-[#111111]/40 bg-[var(--card)] cursor-pointer hover:border-[#DC2626] transition-colors text-[11px] font-bold text-[var(--foreground)]"><input type="checkbox" class="clear-sheet-cb accent-[#DC2626] w-3.5 h-3.5" value="SR9" onchange="updateClearSheetsSelectionUI()" /><span>SR9</span></label>
+            <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-xl border border-[#111111]/40 bg-[var(--card)] cursor-pointer hover:border-[#DC2626] transition-colors text-[11px] font-bold text-[var(--foreground)]"><input type="checkbox" class="clear-sheet-cb accent-[#DC2626] w-3.5 h-3.5" value="SR10" onchange="updateClearSheetsSelectionUI()" /><span>SR10</span></label>
+            <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-xl border border-[#111111]/40 bg-[var(--card)] cursor-pointer hover:border-[#DC2626] transition-colors text-[11px] font-bold text-[var(--foreground)]"><input type="checkbox" class="clear-sheet-cb accent-[#DC2626] w-3.5 h-3.5" value="SR11" onchange="updateClearSheetsSelectionUI()" /><span>SR11</span></label>
+            <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-xl border border-[#111111]/40 bg-[var(--card)] cursor-pointer hover:border-[#DC2626] transition-colors text-[11px] font-bold text-[var(--foreground)]"><input type="checkbox" class="clear-sheet-cb accent-[#DC2626] w-3.5 h-3.5" value="SR12" onchange="updateClearSheetsSelectionUI()" /><span>SR12</span></label>
+            <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-xl border border-[#111111]/40 bg-[var(--card)] cursor-pointer hover:border-[#DC2626] transition-colors text-[11px] font-bold text-[var(--foreground)]"><input type="checkbox" class="clear-sheet-cb accent-[#DC2626] w-3.5 h-3.5" value="SR13" onchange="updateClearSheetsSelectionUI()" /><span>SR13</span></label>
+            <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-xl border border-[#111111]/40 bg-[var(--card)] cursor-pointer hover:border-[#DC2626] transition-colors text-[11px] font-bold text-[var(--foreground)]"><input type="checkbox" class="clear-sheet-cb accent-[#DC2626] w-3.5 h-3.5" value="SR14" onchange="updateClearSheetsSelectionUI()" /><span>SR14</span></label>
+            <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-xl border border-[#111111]/40 bg-[var(--card)] cursor-pointer hover:border-[#DC2626] transition-colors text-[11px] font-bold text-[var(--foreground)]"><input type="checkbox" class="clear-sheet-cb accent-[#DC2626] w-3.5 h-3.5" value="SR15" onchange="updateClearSheetsSelectionUI()" /><span>SR15</span></label>
+            <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-xl border border-[#111111]/40 bg-[var(--card)] cursor-pointer hover:border-[#DC2626] transition-colors text-[11px] font-bold text-[var(--foreground)]"><input type="checkbox" class="clear-sheet-cb accent-[#DC2626] w-3.5 h-3.5" value="SR16" onchange="updateClearSheetsSelectionUI()" /><span>SR16</span></label>
+            <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-xl border border-[#111111]/40 bg-[var(--card)] cursor-pointer hover:border-[#DC2626] transition-colors text-[11px] font-bold text-[var(--foreground)]"><input type="checkbox" class="clear-sheet-cb accent-[#DC2626] w-3.5 h-3.5" value="SR17" onchange="updateClearSheetsSelectionUI()" /><span>SR17</span></label>
+            <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-xl border border-[#111111]/40 bg-[var(--card)] cursor-pointer hover:border-[#DC2626] transition-colors text-[11px] font-bold text-[var(--foreground)]"><input type="checkbox" class="clear-sheet-cb accent-[#DC2626] w-3.5 h-3.5" value="SR18" onchange="updateClearSheetsSelectionUI()" /><span>SR18</span></label>
+            <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-xl border border-[#111111]/40 bg-[var(--card)] cursor-pointer hover:border-[#DC2626] transition-colors text-[11px] font-bold text-[var(--foreground)]"><input type="checkbox" class="clear-sheet-cb accent-[#DC2626] w-3.5 h-3.5" value="SR19" onchange="updateClearSheetsSelectionUI()" /><span>SR19</span></label>
+            <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-xl border border-[#111111]/40 bg-[var(--card)] cursor-pointer hover:border-[#DC2626] transition-colors text-[11px] font-bold text-[var(--foreground)]"><input type="checkbox" class="clear-sheet-cb accent-[#DC2626] w-3.5 h-3.5" value="SR20" onchange="updateClearSheetsSelectionUI()" /><span>SR20</span></label>
+            <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-xl border border-[#111111]/40 bg-[var(--card)] cursor-pointer hover:border-[#DC2626] transition-colors text-[11px] font-bold text-[var(--foreground)]"><input type="checkbox" class="clear-sheet-cb accent-[#DC2626] w-3.5 h-3.5" value="SR21" onchange="updateClearSheetsSelectionUI()" /><span>SR21</span></label>
+            <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-xl border border-[#111111]/40 bg-[var(--card)] cursor-pointer hover:border-[#DC2626] transition-colors text-[11px] font-bold text-[var(--foreground)]"><input type="checkbox" class="clear-sheet-cb accent-[#DC2626] w-3.5 h-3.5" value="SR22" onchange="updateClearSheetsSelectionUI()" /><span>SR22</span></label>
+            <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-xl border border-[#111111]/40 bg-[var(--card)] cursor-pointer hover:border-[#DC2626] transition-colors text-[11px] font-bold text-[var(--foreground)]"><input type="checkbox" class="clear-sheet-cb accent-[#DC2626] w-3.5 h-3.5" value="SR23" onchange="updateClearSheetsSelectionUI()" /><span>SR23</span></label>
+            <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-xl border border-[#111111]/40 bg-[var(--card)] cursor-pointer hover:border-[#DC2626] transition-colors text-[11px] font-bold text-[var(--foreground)]"><input type="checkbox" class="clear-sheet-cb accent-[#DC2626] w-3.5 h-3.5" value="SR24" onchange="updateClearSheetsSelectionUI()" /><span>SR24</span></label>
+            <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-xl border border-[#111111]/40 bg-[var(--card)] cursor-pointer hover:border-[#DC2626] transition-colors text-[11px] font-bold text-[var(--foreground)]"><input type="checkbox" class="clear-sheet-cb accent-[#DC2626] w-3.5 h-3.5" value="SR25" onchange="updateClearSheetsSelectionUI()" /><span>SR25</span></label>
+            <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-xl border border-[#111111]/40 bg-[var(--card)] cursor-pointer hover:border-[#DC2626] transition-colors text-[11px] font-bold text-[var(--foreground)]"><input type="checkbox" class="clear-sheet-cb accent-[#DC2626] w-3.5 h-3.5" value="SR26" onchange="updateClearSheetsSelectionUI()" /><span>SR26</span></label>
+            <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-xl border border-[#111111]/40 bg-[var(--card)] cursor-pointer hover:border-[#DC2626] transition-colors text-[11px] font-bold text-[var(--foreground)]"><input type="checkbox" class="clear-sheet-cb accent-[#DC2626] w-3.5 h-3.5" value="SR27" onchange="updateClearSheetsSelectionUI()" /><span>SR27</span></label>
+            <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-xl border border-[#111111]/40 bg-[var(--card)] cursor-pointer hover:border-[#DC2626] transition-colors text-[11px] font-bold text-[var(--foreground)]"><input type="checkbox" class="clear-sheet-cb accent-[#DC2626] w-3.5 h-3.5" value="SR28" onchange="updateClearSheetsSelectionUI()" /><span>SR28</span></label>
+            <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-xl border border-[#111111]/40 bg-[var(--card)] cursor-pointer hover:border-[#DC2626] transition-colors text-[11px] font-bold text-[var(--foreground)]"><input type="checkbox" class="clear-sheet-cb accent-[#DC2626] w-3.5 h-3.5" value="SR29" onchange="updateClearSheetsSelectionUI()" /><span>SR29</span></label>
+            <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-xl border border-[#111111]/40 bg-[var(--card)] cursor-pointer hover:border-[#DC2626] transition-colors text-[11px] font-bold text-[var(--foreground)]"><input type="checkbox" class="clear-sheet-cb accent-[#DC2626] w-3.5 h-3.5" value="SR30" onchange="updateClearSheetsSelectionUI()" /><span>SR30</span></label>
+            <label class="flex items-center gap-1.5 px-2 py-1.5 rounded-xl border border-[#111111]/40 bg-[var(--card)] cursor-pointer hover:border-[#DC2626] transition-colors text-[11px] font-bold text-[var(--foreground)]"><input type="checkbox" class="clear-sheet-cb accent-[#DC2626] w-3.5 h-3.5" value="SR31" onchange="updateClearSheetsSelectionUI()" /><span>SR31</span></label>
+              </div>
+            </div>
+          </div>
+
+          <label class="flex items-center gap-2 text-[11px] font-semibold text-[var(--foreground)] cursor-pointer">
+            <input id="clearLocalWithSheetsCheckbox" type="checkbox" checked class="accent-[#DC2626] w-3.5 h-3.5" />
+            <span>Ikut kosongkan data lokal (cache) untuk sheet yang dipilih</span>
+          </label>
+
+          <div id="clearSheetsStatusMsg" class="hidden text-[11px] font-bold px-3 py-2 rounded-xl border border-[#111111]/30"></div>
+
+          <button id="btnClearSelectedSheets" type="button" onclick="requestClearSpreadsheetData()" disabled class="w-full py-2.5 px-4 text-xs font-black rounded-full bg-[#DC2626] text-white border-2 border-[#111111] shadow-[2px_2px_0px_#111111] ios-spring cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+            Hapus Data Terpilih (0)
           </button>
         </div>
 
@@ -2837,6 +2950,154 @@ function executeConfirmModal() {
   const cb = pendingConfirmCallback;
   closeConfirmModal();
   if (cb) cb();
+}
+
+function getSelectedSheetsForClear() {
+  return Array.from(document.querySelectorAll('.clear-sheet-cb:checked')).map(el => el.value);
+}
+
+function updateClearSheetsSelectionUI() {
+  const selected = getSelectedSheetsForClear();
+  const btn = document.getElementById('btnClearSelectedSheets');
+  if (!btn) return;
+  btn.textContent = `Hapus Data Terpilih (${selected.length})`;
+  btn.disabled = selected.length === 0;
+}
+
+function selectClearSheetsPreset(mode) {
+  document.querySelectorAll('.clear-sheet-cb').forEach(cb => {
+    if (mode === 'all') cb.checked = true;
+    else if (mode === 'fbm') cb.checked = (cb.value === 'FORM BARANG MASUK');
+    else if (mode === 'sr') cb.checked = cb.value.startsWith('SR');
+    else cb.checked = false;
+  });
+  updateClearSheetsSelectionUI();
+}
+
+function setClearSheetsStatus(msg, type = 'info') {
+  const box = document.getElementById('clearSheetsStatusMsg');
+  if (!box) return;
+  if (!msg) {
+    box.className = 'hidden text-[11px] font-bold px-3 py-2 rounded-xl border border-[#111111]/30';
+    box.textContent = '';
+    return;
+  }
+  const palette = {
+    info: 'bg-blue-500/15 text-blue-700 dark:text-blue-300 border-blue-600/40',
+    success: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-600/40',
+    warning: 'bg-amber-500/15 text-amber-800 dark:text-amber-300 border-amber-600/40',
+    error: 'bg-red-500/15 text-red-700 dark:text-red-300 border-red-600/40'
+  };
+  box.className = `text-[11px] font-bold px-3 py-2 rounded-xl border ${palette[type] || palette.info}`;
+  box.textContent = msg;
+}
+
+function formatClearSheetSummary(sheets) {
+  const hasFbm = sheets.includes('FORM BARANG MASUK');
+  const srs = sheets.filter(s => s.startsWith('SR'));
+  const parts = [];
+  if (hasFbm) parts.push('FORM BARANG MASUK');
+  if (srs.length === 31) parts.push('SR1–SR31');
+  else if (srs.length > 6) parts.push(`${srs.length} sheet SR (${srs.slice(0, 4).join(', ')}, ..., ${srs[srs.length - 1]})`);
+  else if (srs.length > 0) parts.push(srs.join(', '));
+  return parts.join(' & ');
+}
+
+function requestClearSpreadsheetData() {
+  const selected = getSelectedSheetsForClear();
+  if (selected.length === 0) {
+    showToast('Pilih minimal 1 sheet untuk dihapus.', 'warning');
+    return;
+  }
+  requestAdminAccess(() => {
+    const alsoLocal = document.getElementById('clearLocalWithSheetsCheckbox')?.checked ?? true;
+    const summaryLabel = formatClearSheetSummary(selected);
+    const localNote = alsoLocal
+      ? ' Data lokal (cache) untuk sheet tersebut juga akan dikosongkan.'
+      : ' Data lokal tidak akan diubah sampai kamu sinkronisasi ulang.';
+    showConfirmModal(
+      'Hapus Data Spreadsheet?',
+      `Seluruh baris data (baris 2 ke bawah) pada: ${summaryLabel} akan dikosongkan di Google Sheets.${localNote} Header baris 1, kolom F pada SR, rumus, URL, dan PIN Admin tetap aman.`,
+      () => executeClearSpreadsheetData(selected, alsoLocal)
+    );
+  }, 'Verifikasi PIN Admin untuk Hapus Spreadsheet');
+}
+
+async function executeClearSpreadsheetData(sheets, alsoLocal) {
+  const btn = document.getElementById('btnClearSelectedSheets');
+  const origText = btn ? btn.textContent : '';
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = 'Menghapus di Spreadsheet...';
+  }
+  setClearSheetsStatus(`Menghapus ${sheets.length} sheet di Google Sheets...`, 'info');
+
+  const cfg = loadConfig();
+  const targetUrl = (cfg.webAppUrl && cfg.webAppUrl.startsWith('http')) ? cfg.webAppUrl : DEFAULT_WEBAPP_URL;
+
+  try {
+    const res = await fetch(targetUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'clear_sheets_data', sheets: sheets })
+    });
+    const json = await res.json().catch(() => null);
+
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status}`);
+    }
+    if (json && json.status === 'ignored') {
+      const msg = 'Apps Script di server belum mendukung hapus sheet! Salin kode Apps Script terbaru di atas lalu Deploy ulang (Manage deployments > Edit > New version > Deploy).';
+      setClearSheetsStatus(msg, 'warning');
+      showToast('Apps Script belum di-update! Salin & Deploy ulang.', 'warning');
+      return;
+    }
+    if (!json || json.status !== 'success') {
+      throw new Error((json && json.message) || 'Respons tidak dikenal dari Apps Script');
+    }
+
+    const totalCleared = Number(json.totalRowsCleared || 0);
+    if (alsoLocal) {
+      if (sheets.includes('FORM BARANG MASUK')) {
+        formMasukData = [];
+        fbmBatchQueue = [];
+      }
+      sheets.forEach(s => {
+        if (s.startsWith('SR') && srSheetsData[s]) {
+          srSheetsData[s] = [];
+        }
+      });
+      if (Array.isArray(bgSyncQueue) && bgSyncQueue.length > 0) {
+        const sheetSet = new Set(sheets);
+        bgSyncQueue = bgSyncQueue.filter(item => {
+          if (item.action === 'input_fbm' && sheetSet.has('FORM BARANG MASUK')) return false;
+          if (item.action === 'input_sr' && sheetSet.has(item.sheetName || 'SR1')) return false;
+          return true;
+        });
+        savePendingSyncQueue();
+      }
+      saveLocalData();
+      if (typeof buildDynamicColumnFilterBar === 'function') buildDynamicColumnFilterBar();
+      if (typeof filterData === 'function') filterData();
+      if (typeof updateSidebarBadges === 'function') updateSidebarBadges();
+      if (typeof quickSyncSheets === 'function') {
+        try { quickSyncSheets(true); } catch (e) {}
+      }
+    }
+
+    const msg = `Berhasil menghapus ${totalCleared} baris data dari ${sheets.length} sheet (${formatClearSheetSummary(sheets)}).`;
+    setClearSheetsStatus(msg, 'success');
+    showToast(msg, 'success');
+  } catch (err) {
+    const errMsg = `Gagal menghapus data Spreadsheet: ${err.message || err}. Pastikan Apps Script sudah di-deploy ulang dan koneksi internet stabil.`;
+    setClearSheetsStatus(errMsg, 'error');
+    showToast('Gagal menghapus data Spreadsheet!', 'error');
+  } finally {
+    if (btn) {
+      btn.textContent = origText;
+      updateClearSheetsSelectionUI();
+    }
+  }
 }
 
 function confirmDeleteAllLocalData() {
