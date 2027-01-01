@@ -5282,19 +5282,20 @@ function toggleSrItemSuggestions() {
 function onItemSearchInput(val) {
   const q = String(val || '').trim().toLowerCase();
   const sug = document.getElementById('itemSuggestions');
+  const availableItems = inventoryData.filter(it => ((it.stock || 0) - getQueuedOutForKode(it.kodeBarang)) > 0);
   const matches = q
-    ? inventoryData.filter(it =>
+    ? availableItems.filter(it =>
         (it.kodeBarang && it.kodeBarang.toLowerCase().includes(q)) ||
         (it.namaBarang && it.namaBarang.toLowerCase().includes(q)) ||
         (it.divisi && it.divisi.toLowerCase().includes(q)) ||
         (it.satuan && it.satuan.toLowerCase().includes(q)) ||
         (it.tglMasuk && it.tglMasuk.toLowerCase().includes(q))
       )
-    : inventoryData;
+    : availableItems;
 
   const ulEl = sug.querySelector('ul');
   if (!matches.length) {
-    const emptyMsg = `<li class="p-3 text-xs text-center text-[var(--muted-foreground)]">${inventoryData.length ? 'Barang tidak ditemukan di INVENTORY' : 'Database INVENTORY masih kosong'}</li>`;
+    const emptyMsg = `<li class="p-3 text-xs text-center text-[var(--muted-foreground)]">${availableItems.length ? 'Barang dengan stok tersedia tidak ditemukan' : (inventoryData.length ? 'Semua stok barang sedang habis (0)' : 'Database INVENTORY masih kosong')}</li>`;
     if (ulEl) ulEl.innerHTML = emptyMsg; else sug.innerHTML = emptyMsg;
     sug.classList.remove('hidden');
     refreshScrollFade(sug, 60);
@@ -5302,8 +5303,8 @@ function onItemSearchInput(val) {
   }
 
   const headerHtml = `<li class="px-2.5 py-1.5 rounded-md bg-[var(--content)] text-[10px] font-extrabold text-[var(--foreground)] flex items-center justify-between mb-1">
-    <span>Menampilkan ${matches.length} dari ${inventoryData.length} barang</span>
-    ${q ? `<span>Filter: "${escapeHtml(val.trim())}"</span>` : '<span>Semua Database INVENTORY</span>'}
+    <span>Menampilkan ${matches.length} dari ${availableItems.length} barang</span>
+    ${q ? `<span>Filter: "${escapeHtml(val.trim())}"</span>` : '<span>Barang tersedia (stok > 0)</span>'}
   </li>`;
 
   const itemsHtml = matches.map(m => {
