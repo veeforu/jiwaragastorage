@@ -2576,6 +2576,15 @@ function doPost(e) {
     </div>
   </div>
 
+  <!-- ═══ FLOATING SCROLL-FADE DROPDOWN PANEL (FILTER KOLOM) ═══ -->
+  <div id="sfFilterDropdownPanel" class="hidden sf-dropdown-panel" role="listbox" aria-label="Filter Kolom">
+    <div id="sfFilterDropdownFrame" class="scroll-fade-list">
+      <div class="scroll-fade-viewport max-h-72">
+        <ul id="sfFilterDropdownList" class="p-2 space-y-0.5"></ul>
+      </div>
+    </div>
+  </div>
+
   <!-- ═══ MODAL 6B: KONFIRMASI SIMPAN (PREVIEW DATA SEBELUM SIMPAN) ═══ -->
   <div id="modal-confirm-save" class="fixed inset-0 z-[68] hidden flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
     <div class="modal-backdrop fixed inset-0 bg-black/50" onclick="closeSaveConfirmModal()"></div>
@@ -3648,6 +3657,7 @@ function toggleSfSrDropdown(mode, ev) {
     closeSfSrDropdown();
     return;
   }
+  closeSfFilterDropdown();
   closeSfSrDropdown();
   activeSfSrMode = mode;
   renderSfSrDropdownOptions(mode);
@@ -3689,6 +3699,10 @@ window.addEventListener('resize', () => {
   if (activeSfSrMode) {
     const trig = document.getElementById(activeSfSrMode === 'desktop' ? 'desktopSrTrigger' : 'inTargetSrTrigger');
     positionSfSrDropdown(trig);
+  }
+  if (activeSfFilterKey) {
+    const trig = document.getElementById(`sfFilterTrigger-${activeSfFilterKey}`);
+    positionSfFilterDropdown(trig);
   }
 });
 
@@ -3798,6 +3812,7 @@ function updateViewModeUI() {
   document.getElementById('viewModeText').textContent = isTable ? 'Kartu' : 'Tabel';
 }
 function toggleFilterPanel() {
+  closeSfFilterDropdown();
   document.getElementById('filterPanelWrapper').classList.toggle('hidden');
 }
 function jumpToTodaySr() {
@@ -4274,9 +4289,120 @@ function getColumnUniqueValues(colKey) {
   return counts;
 }
 
+let activeSfFilterKey = null;
+let _sfFilterOptionsCache = {};
+
+function closeSfFilterDropdown() {
+  const panel = document.getElementById('sfFilterDropdownPanel');
+  if (panel) panel.classList.add('hidden');
+  document.querySelectorAll('[id^="sfFilterTrigger-"]').forEach(btn => btn.setAttribute('aria-expanded', 'false'));
+  document.querySelectorAll('[id^="sfFilterChevron-"]').forEach(ch => ch.classList.remove('is-open'));
+  activeSfFilterKey = null;
+}
+
+function positionSfFilterDropdown(triggerEl) {
+  const panel = document.getElementById('sfFilterDropdownPanel');
+  if (!panel || !triggerEl) return;
+  const rect = triggerEl.getBoundingClientRect();
+  const margin = 8;
+  const maxPanelH = 296;
+  const spaceBelow = window.innerHeight - rect.bottom - margin;
+  const spaceAbove = rect.top - margin;
+  const width = Math.min(Math.max(rect.width, 210), window.innerWidth - margin * 2);
+  let left = rect.left;
+  if (left + width > window.innerWidth - margin) {
+    left = Math.max(margin, window.innerWidth - width - margin);
+  }
+  panel.style.width = `${width}px`;
+  panel.style.left = `${left}px`;
+
+  const vp = panel.querySelector('.scroll-fade-viewport');
+  if (spaceBelow < 200 && spaceAbove > spaceBelow) {
+    const h = Math.min(maxPanelH, Math.max(140, spaceAbove - 6));
+    if (vp) vp.style.maxHeight = `${h}px`;
+    panel.style.top = 'auto';
+    panel.style.bottom = `${window.innerHeight - rect.top + 6}px`;
+  } else {
+    const h = Math.min(maxPanelH, Math.max(140, spaceBelow - 6));
+    if (vp) vp.style.maxHeight = `${h}px`;
+    panel.style.bottom = 'auto';
+    panel.style.top = `${rect.bottom + 6}px`;
+  }
+}
+
+function toggleSfFilterDropdown(key, ev) {
+  if (ev) ev.stopPropagation();
+  const panel = document.getElementById('sfFilterDropdownPanel');
+  if (!panel) return;
+  if (activeSfFilterKey === key && !panel.classList.contains('hidden')) {
+    closeSfFilterDropdown();
+    return;
+  }
+  closeSfSrDropdown();
+  closeSfFilterDropdown();
+  activeSfFilterKey = key;
+
+  const meta = _sfFilterOptionsCache[key];
+  const listEl = document.getElementById('sfFilterDropdownList');
+  if (!meta || !listEl) return;
+
+  const curVal = columnFilters[key] || '';
+  const itemsHtml = meta.options.map((opt, idx) => {
+    const isSel = (opt.value === curVal);
+    const dotClass = opt.value === ''
+      ? 'bg-[#0E4194]/40 dark:bg-white/40'
+      : (opt.value === 'ada' ? 'bg-[#22C55E]' : (opt.value === 'kosong' ? 'bg-[#DC2626]' : 'bg-[#F25019]/70 dark:bg-[#FFD426]/80'));
+    return `
+      <li>
+        <button type="button" role="option" aria-selected="${isSel ? 'true' : 'false'}"
+          onclick="selectSfFilterOption('${escapeHtml(key)}', ${idx})"
+          class="sf-dropdown-item ${isSel ? 'is-selected' : ''}">
+          <span class="flex items-center gap-2 min-w-0">
+            <span class="w-2 h-2 rounded-full flex-shrink-0 ${isSel ? 'bg-white dark:bg-[#111111]' : dotClass}"></span>
+            <span class="truncate font-extrabold">${escapeHtml(opt.label)}</span>
+          </span>
+          ${isSel
+            ? '<svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>'
+            : (opt.count !== undefined ? `<span class="text-[10px] font-bold opacity-65 flex-shrink-0">${opt.count}</span>` : '')}
+        </button>
+      </li>`;
+  }).join('');
+  listEl.innerHTML = itemsHtml;
+
+  const triggerEl = document.getElementById(`sfFilterTrigger-${key}`);
+  const chevEl = document.getElementById(`sfFilterChevron-${key}`);
+  if (triggerEl) triggerEl.setAttribute('aria-expanded', 'true');
+  if (chevEl) chevEl.classList.add('is-open');
+
+  panel.classList.remove('hidden');
+  positionSfFilterDropdown(triggerEl);
+
+  const frameEl = document.getElementById('sfFilterDropdownFrame');
+  const vp = frameEl ? frameEl.querySelector('.scroll-fade-viewport') : null;
+  if (vp) {
+    const selectedItem = vp.querySelector('.sf-dropdown-item.is-selected');
+    if (selectedItem) {
+      vp.scrollTop = Math.max(0, selectedItem.offsetTop - vp.clientHeight / 2 + selectedItem.offsetHeight / 2);
+    } else {
+      vp.scrollTop = 0;
+    }
+  }
+  refreshScrollFade(frameEl, 56);
+}
+
+function selectSfFilterOption(key, optIdx) {
+  const meta = _sfFilterOptionsCache[key];
+  closeSfFilterDropdown();
+  if (!meta || !meta.options[optIdx]) return;
+  setColumnFilter(key, meta.options[optIdx].value);
+}
+
 function buildDynamicColumnFilterBar() {
   const container = document.getElementById('dynamicColumnFilters');
   if (!container) return;
+  closeSfFilterDropdown();
+  _sfFilterOptionsCache = {};
+
   const filtersToRender = [
     { key:'divisi',    label:'Divisi',      counts: getColumnUniqueValues('divisi') },
     { key:'satuan',    label:'Satuan',      counts: getColumnUniqueValues('satuan') },
@@ -4284,33 +4410,49 @@ function buildDynamicColumnFilterBar() {
     { key:'namaBarang',label:'Nama Barang', counts: getColumnUniqueValues('namaBarang') },
     ...(activeSheet==='SUMMARY SR' ? [{ key:'tglSr', label:'Sheet SR', counts: getColumnUniqueValues('tglSr') }] : [])
   ];
+
   let html = filtersToRender.map(f => {
-    const curVal = columnFilters[f.key]||'';
+    const curVal = columnFilters[f.key] || '';
     const sortedKeys = Object.keys(f.counts).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
-    const optionsHtml = sortedKeys.map(k=>`<option value="${escapeHtml(k)}" ${k===curVal?'selected':''}>${escapeHtml(k)} (${f.counts[k]})</option>`).join('');
+    const options = [
+      { value: '', label: `Semua ${f.label}` },
+      ...sortedKeys.map(k => ({ value: k, label: k, count: f.counts[k] }))
+    ];
+    _sfFilterOptionsCache[f.key] = { label: f.label, options };
+
     const hasActive = Boolean(curVal);
+    const activeLabel = hasActive
+      ? `${curVal} (${f.counts[curVal] || 0})`
+      : `Semua ${f.label}`;
+
     return `
-      <div class="relative">
+      <div class="relative sf-filter-wrap" id="wrap-sf-filter-${f.key}">
         <label class="block text-[10px] font-black uppercase mb-0.5 ${hasActive?'text-[#F25019] dark:text-[#FFD426]':'text-[var(--muted-foreground)]'}">${f.label} ${hasActive?'✓':''}</label>
-        <select onchange="setColumnFilter('${f.key}', this.value)"
-          class="w-full py-1.5 pl-2.5 text-xs font-bold rounded-xl border-2 ${hasActive?'border-[#F25019] bg-[#FFD426]/25':'border-[#111111] bg-[var(--content)]'} text-[var(--foreground)] validation-select cursor-pointer appearance-none transition-all">
-          <option value="">Semua ${f.label}</option>${optionsHtml}
-        </select>
+        <button type="button" id="sfFilterTrigger-${f.key}" onclick="toggleSfFilterDropdown('${f.key}', event)"
+          aria-haspopup="listbox" aria-expanded="false"
+          class="w-full py-1.5 pl-2.5 pr-2 text-xs font-bold rounded-[4px] border-2 ${hasActive?'border-[#F25019] bg-[#FFD426]/25':'border-[#111111] dark:border-white/75 bg-[var(--content)]'} text-[var(--foreground)] flex items-center justify-between gap-1.5 cursor-pointer transition-all shadow-[inset_0_2px_0_rgba(255,255,255,0.55),2px_2px_0_rgba(20,20,20,0.18)]">
+          <span class="truncate">${escapeHtml(activeLabel)}</span>
+          <svg id="sfFilterChevron-${f.key}" class="sf-chevron w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+        </button>
       </div>`;
   }).join('');
 
   const stokOptions = (activeSheet==='INVENTORY'||activeSheet==='TOTAL STOK')
-    ? [{val:'ada',label:'Ada Stok (> 0)'},{val:'kosong',label:'Habis (0)'}]
-    : [{val:'ada',label:'Ada OUT (> 0)'},  {val:'kosong',label:'OUT Nol (0)'}];
-  const curStokVal = columnFilters.stokStatus||'';
+    ? [{ value:'', label:'Semua Status' }, { value:'ada', label:'Ada Stok (> 0)' }, { value:'kosong', label:'Habis (0)' }]
+    : [{ value:'', label:'Semua Status' }, { value:'ada', label:'Ada OUT (> 0)' },  { value:'kosong', label:'OUT Nol (0)' }];
+  _sfFilterOptionsCache['stokStatus'] = { label: 'Status', options: stokOptions };
+  const curStokVal = columnFilters.stokStatus || '';
+  const activeStokObj = stokOptions.find(o => o.value === curStokVal) || stokOptions[0];
+
   html += `
-    <div class="relative">
+    <div class="relative sf-filter-wrap" id="wrap-sf-filter-stokStatus">
       <label class="block text-[10px] font-black uppercase mb-0.5 ${curStokVal?'text-[#F25019] dark:text-[#FFD426]':'text-[var(--muted-foreground)]'}">Status ${curStokVal?'✓':''}</label>
-      <select onchange="setColumnFilter('stokStatus', this.value)"
-        class="w-full py-1.5 pl-2.5 text-xs font-bold rounded-xl border-2 ${curStokVal?'border-[#F25019] bg-[#FFD426]/25':'border-[#111111] bg-[var(--content)]'} text-[var(--foreground)] validation-select cursor-pointer appearance-none transition-all">
-        <option value="">Semua Status</option>
-        ${stokOptions.map(o=>`<option value="${o.val}" ${o.val===curStokVal?'selected':''}>${o.label}</option>`).join('')}
-      </select>
+      <button type="button" id="sfFilterTrigger-stokStatus" onclick="toggleSfFilterDropdown('stokStatus', event)"
+        aria-haspopup="listbox" aria-expanded="false"
+        class="w-full py-1.5 pl-2.5 pr-2 text-xs font-bold rounded-[4px] border-2 ${curStokVal?'border-[#F25019] bg-[#FFD426]/25':'border-[#111111] dark:border-white/75 bg-[var(--content)]'} text-[var(--foreground)] flex items-center justify-between gap-1.5 cursor-pointer transition-all shadow-[inset_0_2px_0_rgba(255,255,255,0.55),2px_2px_0_rgba(20,20,20,0.18)]">
+        <span class="truncate">${escapeHtml(activeStokObj.label)}</span>
+        <svg id="sfFilterChevron-stokStatus" class="sf-chevron w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+      </button>
     </div>`;
   container.innerHTML = html;
 }
@@ -6291,6 +6433,9 @@ document.addEventListener('click', e => {
   if (!e.target.closest('#sfSrDropdownPanel') && !e.target.closest('#wrap-desktop-sr') && !e.target.closest('#wrap-in-target-sr')) {
     closeSfSrDropdown();
   }
+  if (!e.target.closest('#sfFilterDropdownPanel') && !e.target.closest('.sf-filter-wrap')) {
+    closeSfFilterDropdown();
+  }
   const sb = document.getElementById('leftSidebar');
   if (sb && !sb.classList.contains('sidebar-collapsed') && !e.target.closest('#leftSidebar') && !e.target.closest('#sfSrDropdownPanel')) {
     applySidebarState(true);
@@ -6311,6 +6456,7 @@ document.addEventListener('keydown', e => {
     else if (e.key==='Backspace') backspacePinKey();
   }
   if (e.key==='Escape') {
+    if (activeSfFilterKey) { closeSfFilterDropdown(); return; }
     if (activeSfSrMode) { closeSfSrDropdown(); return; }
     const cs = document.getElementById('modal-confirm-save');
     if (cs && !cs.classList.contains('hidden')) { closeSaveConfirmModal(); return; }
