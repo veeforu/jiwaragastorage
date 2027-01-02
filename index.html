@@ -2276,7 +2276,20 @@ function doPost(e) {
   if (data.action === 'input_fbm') {
     var sheet = ss.getSheetByName('FORM BARANG MASUK');
     if (!sheet) sheet = ss.insertSheet('FORM BARANG MASUK');
-    var row = sheet.getLastRow() + 1;
+    var lastFbmRow = sheet.getLastRow();
+    // Cegah duplikasi/overwrite jika antrian offline mengirim ulang data yang sudah ada
+    if (data.timestamp &amp;&amp; lastFbmRow &gt;= 2) {
+      var existFbm = sheet.getRange(2, 3, lastFbmRow - 1, 6).getValues();
+      for (var fi = 0; fi &lt; existFbm.length; fi++) {
+        if (String(existFbm[fi][4] || '').trim() === String(data.timestamp).trim() &amp;&amp;
+            String(existFbm[fi][5] || '').trim() === String(data.device || '-').trim() &amp;&amp;
+            String(existFbm[fi][0] || '').trim().toLowerCase() === String(data.namaBarang || '').trim().toLowerCase()) {
+          var existKode = String(sheet.getRange(fi + 2, 1).getValue() || '').trim();
+          return ContentService.createTextOutput(JSON.stringify({status: 'duplicate_skipped', row: fi + 2, kodeBarang: existKode})).setMimeType(ContentService.MimeType.JSON);
+        }
+      }
+    }
+    var row = lastFbmRow + 1;
     sheet.getRange(row, 2).setValue(data.tglMasuk);
     sheet.getRange(row, 3).setValue(data.namaBarang);
     sheet.getRange(row, 4).setValue(data.satuan);
@@ -2335,7 +2348,19 @@ function doPost(e) {
         finalSrKode = fallbackStockMatch || fallbackMatch;
       }
     }
-    var row = sheet.getLastRow() + 1;
+    var lastSrRow = sheet.getLastRow();
+    // Cegah duplikasi/overwrite jika antrian offline mengirim ulang data yang sudah ada
+    if (data.timestamp &amp;&amp; lastSrRow &gt;= 2) {
+      var existSr = sheet.getRange(2, 2, lastSrRow - 1, 7).getValues();
+      for (var si = 0; si &lt; existSr.length; si++) {
+        if (String(existSr[si][5] || '').trim() === String(data.timestamp).trim() &amp;&amp;
+            String(existSr[si][6] || '').trim() === String(data.device || '-').trim() &amp;&amp;
+            String(existSr[si][0] || '').trim() === finalSrKode) {
+          return ContentService.createTextOutput(JSON.stringify({status: 'duplicate_skipped', row: si + 2})).setMimeType(ContentService.MimeType.JSON);
+        }
+      }
+    }
+    var row = lastSrRow + 1;
     sheet.getRange(row, 2).setValue(finalSrKode);
     sheet.getRange(row, 4).setValue(data.out);
     writeMetaCols(sheet, row, data.timestamp, data.device);
@@ -3930,8 +3955,8 @@ function splitCSVLine(line) {
 
 async function fetchSingleColumnList(sId, sheetName) {
   try {
-    const url = `https://docs.google.com/spreadsheets/d/${sId}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(sheetName)}`;
-    const res = await fetch(url);
+    const url = `https://docs.google.com/spreadsheets/d/${sId}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(sheetName)}&t=${Date.now()}`;
+    const res = await fetch(url, { cache: 'no-store' });
     if (!res.ok) return null;
     const csv = await res.text();
     if (csv.includes('<!DOCTYPE')) return null;
@@ -3966,10 +3991,8 @@ async function quickSyncSheets(isInitial=false) {
     return;
   }
 
-  // Kirim dulu antrian offline yang tertunda sebelum tarik data terbaru
-  if (bgSyncQueue.length > 0 && !bgSyncRunning) {
-    await processBgSyncQueue(false);
-  }
+  // Catatan: Tarik data terbaru dari Spreadsheet TERLEBIH DAHULU agar tidak menimpa
+  // atau menduplikasi data yang baru saja diedit manual di Spreadsheet.
 
   const syncIcon = document.getElementById('syncIcon');
   const statusEl = document.getElementById('syncStatusText');
@@ -4008,6 +4031,13 @@ async function quickSyncSheets(isInitial=false) {
     const now = new Date().toLocaleTimeString('id-ID', { hour:'2-digit', minute:'2-digit' });
     if (statusEl) statusEl.textContent = `Tersinkron • ${now} (${listNamaBarang.length} item master)`;
     if (!isInitial) showToast('Data & Master List berhasil diperbarui dari Google Sheets', 'success');
+    // Setelah data terbaru ditarik, bersihkan antrian yg sudah ada di Sheet lalu kirim sisa yg benar-benar baru
+    if (bgSyncQueue.length > 0 && !bgSyncRunning) {
+      pruneDuplicateBgSyncQueue();
+      if (bgSyncQueue.length > 0) {
+        await processBgSyncQueue(false);
+      }
+    }
   } catch(err) {
     if (statusEl) statusEl.textContent = bgSyncQueue.length > 0 ? `Offline / Menunggu (${bgSyncQueue.length} antrian)` : 'Gagal Sinkron / Privat';
     if (!isInitial) showToast(err.message || 'Gagal sinkron spreadsheet', 'error');
@@ -4078,8 +4108,8 @@ async function fetchSettingsSheet(sId) {
 
 async function fetchInventorySheet(sId) {
   try {
-    const url = `https://docs.google.com/spreadsheets/d/${sId}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent('INVENTORY')}`;
-    const res = await fetch(url);
+    const url = `https://docs.google.com/spreadsheets/d/${sId}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent('INVENTORY')}&t=${Date.now()}`;
+    const res = await fetch(url, { cache: 'no-store' });
     if (!res.ok) return false;
     const csv = await res.text();
     if (csv.includes('<!DOCTYPE')) return false;
@@ -4103,8 +4133,8 @@ async function fetchInventorySheet(sId) {
 
 async function fetchFormMasukSheet(sId) {
   try {
-    const url = `https://docs.google.com/spreadsheets/d/${sId}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent('FORM BARANG MASUK')}`;
-    const res = await fetch(url);
+    const url = `https://docs.google.com/spreadsheets/d/${sId}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent('FORM BARANG MASUK')}&t=${Date.now()}`;
+    const res = await fetch(url, { cache: 'no-store' });
     if (!res.ok) return false;
     const csv = await res.text();
     if (csv.includes('<!DOCTYPE')) return false;
@@ -4132,8 +4162,8 @@ async function fetchFormMasukSheet(sId) {
 
 async function fetchSummarySrSheet(sId) {
   try {
-    const url = `https://docs.google.com/spreadsheets/d/${sId}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent('SUMMARY SR')}`;
-    const res = await fetch(url);
+    const url = `https://docs.google.com/spreadsheets/d/${sId}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent('SUMMARY SR')}&t=${Date.now()}`;
+    const res = await fetch(url, { cache: 'no-store' });
     if (!res.ok) return false;
     const csv = await res.text();
     if (csv.includes('<!DOCTYPE')) return false;
@@ -4163,8 +4193,8 @@ async function fetchSheetCsv(sheetName, triggerRender=true) {
   const sId = parseSpreadsheetId(cfg.sheetUrl);
   if (!sId) return;
   try {
-    const url = `https://docs.google.com/spreadsheets/d/${sId}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(sheetName)}`;
-    const res = await fetch(url);
+    const url = `https://docs.google.com/spreadsheets/d/${sId}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(sheetName)}&t=${Date.now()}`;
+    const res = await fetch(url, { cache: 'no-store' });
     if (!res.ok) return;
     const csv = await res.text();
     if (csv.includes('<!DOCTYPE')) return;
@@ -6006,6 +6036,38 @@ function enqueueBackgroundSync(items, startRect, label, skipFlyer = false) {
   triggerSyncStatusGenie(startRect, `Sync ${items.length} item ke Sheets...`);
 
   if (!bgSyncRunning) processBgSyncQueue(false);
+}
+
+function pruneDuplicateBgSyncQueue() {
+  if (!bgSyncQueue.length) return;
+  const before = bgSyncQueue.length;
+  bgSyncQueue = bgSyncQueue.filter(job => {
+    const p = job && job.payload ? job.payload : {};
+    if (p.action === 'input_fbm') {
+      const exists = formMasukData.some(r =>
+        String(r.timestamp || '').trim() === String(p.timestamp || '').trim() &&
+        String(r.device || '').trim() === String(p.device || '').trim() &&
+        String(r.namaBarang || '').trim().toLowerCase() === String(p.namaBarang || '').trim().toLowerCase() &&
+        Number(r.inQty) === Number(p.inQty)
+      );
+      return !exists;
+    }
+    if (p.action === 'input_sr') {
+      const sh = p.sheetName || 'SR1';
+      const rows = srSheetsData[sh] || [];
+      const exists = rows.some(r =>
+        String(r.timestamp || '').trim() === String(p.timestamp || '').trim() &&
+        String(r.device || '').trim() === String(p.device || '').trim() &&
+        String(r.kodeBarang || '').trim() === String(p.kodeBarang || '').trim() &&
+        Number(r.out) === Number(p.out)
+      );
+      return !exists;
+    }
+    return true;
+  });
+  if (bgSyncQueue.length !== before) {
+    savePendingSyncQueue();
+  }
 }
 
 async function processBgSyncQueue(fromReconnect = false) {
